@@ -812,6 +812,7 @@ a,button,label,[role="button"],[role="checkbox"]{-webkit-tap-highlight-color:tra
 .card .card-head .thumb{margin-top:4px}
 /* sign-in (public site) */
 .fb-google{width:100%;justify-content:center;gap:10px;background:#fff}
+.fb-gate{display:block;margin-top:10px}.fb-gate .fb-google{width:auto;display:inline-flex;margin-right:6px;color:var(--ink)}.fb-gate a{color:inherit}
 .fb-google svg{width:20px;height:20px}
 .fb-email{display:flex;gap:8px}
 .fb-email input{flex:1;min-width:0;width:0;padding:11px 14px;border:var(--b-line);border-radius:999px;background:#fff;color:#161616;font-size:.95rem}
@@ -823,7 +824,6 @@ a,button,label,[role="button"],[role="checkbox"]{-webkit-tap-highlight-color:tra
 footer{color:var(--ink)}
 .pub-only{display:none}
 .public .pub-only{display:inline}
-.public #shareBtn,.public .nav-right[href="#share"]{display:none!important}
 [hidden]{display:none!important}
 .b-badge{position:fixed;left:14px;bottom:14px;z-index:60;background:#161616;color:#fff;border-radius:999px;padding:7px 14px;font:600 .78rem var(--body)}
 </style>
@@ -2878,7 +2878,7 @@ async function fbStart(){
     const app = appM.initializeApp(cfg);
     fbAuth = authM.getAuth(app); fbStore = fsM.getFirestore(app);
     fbAuth.languageCode = navigator.language || "en";
-    FB.ready = true; renderMenu();
+    FB.ready = true; renderMenu(); refreshShareGate();
     authM.getRedirectResult(fbAuth).catch(err => { if (err && err.code) fbSay("Google sign-in didn't finish. Please try again."); });
     // finishing an emailed sign-in link
     if (authM.isSignInWithEmailLink(fbAuth, location.href)){
@@ -2891,7 +2891,7 @@ async function fbStart(){
       history.replaceState(null, "", location.pathname + (location.hash.includes("apiKey") ? "" : location.hash));
     }
     authM.onAuthStateChanged(fbAuth, async u => {
-      FB.user = u; FB.busy = false; if (fbUnsub){ fbUnsub(); fbUnsub = null; }
+      FB.user = u; FB.busy = false; refreshShareGate(); if (fbUnsub){ fbUnsub(); fbUnsub = null; }
       if (!u){ prefsRef = null; prefsLocalOnly = true; renderMenu(); return; }
       const ref = fsM.doc(fbStore, "users", u.uid);
       const local = {favs: [...prefs.favs], searches: prefs.searches, list: prefs.list, kitchen: prefs.kitchen};
@@ -2905,7 +2905,7 @@ async function fbStart(){
       } catch { FB.err = ""; toast("Signed in, but your saved items couldn't sync right now."); }
       renderMenu();
     });
-  } catch { FB.err = "unavailable"; renderMenu(); }
+  } catch { FB.err = "unavailable"; renderMenu(); refreshShareGate(); }
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-fb]"); if (!b || !fbAuth) return;
@@ -2935,6 +2935,25 @@ document.addEventListener("submit", async e => {
     FB.busy = false; FB.sent = email; renderMenu();
   } catch (err){ FB.busy = false; fbSay(err && err.code === "auth/invalid-email" ? "That email address doesn't look right." : "Couldn't send the link right now. Please try again."); }
 });
+/* recipes added on the public site go to Firestore (submissions/) for the owner to review before they're published */
+function shareGate(){
+  if (!FB.ready) return FB.err ? "Adding recipes isn't available right now. Please try again later." : "Loading sign-in…";
+  if (!FB.user) return `Sign in to send us your recipe. We'll review it and publish it on Dado. <span class="fb-gate"><button class="btn fb-google" type="button" data-fb="google">Continue with Google</button> or use the email link in the <a href="#" data-openmenu>☰ menu</a>.</span>`;
+  return `Signed in as <b>${esc(FB.user.displayName || FB.user.email || "you")}</b>. We'll review your recipe before it appears on Dado.`;
+}
+function refreshShareGate(){
+  const n = document.getElementById("shareNote"), b = document.getElementById("submit");
+  if (n) n.innerHTML = shareGate();
+  if (b) b.disabled = !FB.user;
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-openmenu]")){ e.preventDefault(); try { setMenu(true); } catch {} } });
+async function fbSendRecipe(rec){
+  if (!fbStore || !fbAuth.currentUser) throw new Error("not signed in");
+  const u = fbAuth.currentUser;
+  await fbApi.addDoc(fbApi.collection(fbStore, "submissions"), {title: rec.title, summary: rec.summary, category: rec.category, cuisine: rec.cuisine,
+    time: rec.time, serves: rec.serves, ingredients: rec.ingredients.slice(0, 80), steps: rec.steps.slice(0, 60),
+    uid: u.uid, name: u.displayName || "", email: u.email || "", at: fbApi.serverTimestamp()});
+}
 /* contact messages go to Firestore (messages/), which only the project owner can read in the Firebase console */
 async function fbSendMessage(data){
   if (!fbStore) throw new Error("not connected");
@@ -3142,16 +3161,17 @@ function renderDetail(id){
 }
 
 function renderShare(){
-  if (window.DADO_PUBLIC){ location.replace("#"); return; }
-  const ready = db && state.uid && state.canWrite;
-  const reason = !db || state.db === "off" ? "Sign in to Claude to add your recipe. You can still browse everything here."
+  const pub = !!window.DADO_PUBLIC;
+  const ready = pub ? !!FB.user : db && state.uid && state.canWrite;
+  const reason = pub ? shareGate()
+    : !db || state.db === "off" ? "Sign in to Claude to add your recipe. You can still browse everything here."
     : !state.uid ? "Your account can browse recipes but can't share them on this page."
     : !state.canWrite ? "Your access to this page is view-only, so you can browse but not share." : "";
   view.innerHTML = `
     <a class="btn ghost back" href="#">← All recipes</a>
     <form class="form" id="f" novalidate>
       <h2>Add your recipe</h2>
-      ${reason ? `<div class="note">${esc(reason)}</div>` : ""}
+      ${pub ? `<div class="note" id="shareNote">${reason}</div>` : reason ? `<div class="note">${esc(reason)}</div>` : ""}
       <div class="field"><label for="title">Name of the dish</label><input id="title" maxlength="80" placeholder="e.g. Grandma's lemon drizzle cake" required></div>
       <div class="field"><label for="summary">Short description</label><input id="summary" maxlength="200" placeholder="One or two sentences on why it's good"></div>
       <div class="field" id="photoField" ${assetsApi ? "" : "hidden"}><label for="photo">Photo <small>(optional)</small></label>
@@ -3169,7 +3189,7 @@ function renderShare(){
         <textarea id="ingredients" class="mono" placeholder="200 g flour&#10;2 eggs&#10;1/2 tsp salt"></textarea></div>
       <div class="field"><label for="steps">Method</label><small>One step per line.</small>
         <textarea id="steps" placeholder="Heat the oven to 180°C.&#10;Whisk the eggs and sugar until pale."></textarea></div>
-      <div class="form-actions"><button class="btn primary" type="submit" id="submit" ${ready?"":"disabled"}>Publish recipe</button><span class="msg" id="msg"></span></div>
+      <div class="form-actions"><button class="btn primary" type="submit" id="submit" ${ready?"":"disabled"}>${pub ? "Send recipe" : "Publish recipe"}</button><span class="msg" id="msg"></span></div>
     </form>`;
   const photoIn = document.getElementById("photo");
   photoIn.addEventListener("change", () => {
@@ -3188,6 +3208,17 @@ function renderShare(){
     const missing = [!rec.title&&"a name", !rec.time&&"the total time", !rec.serves&&"servings", !rec.ingredients.length&&"ingredients", !rec.steps.length&&"method steps"].filter(Boolean);
     if (missing.length){ msg.className = "msg err"; msg.textContent = "Add " + missing.join(", ").replace(/, ([^,]*)$/, " and $1") + " before publishing."; return; }
     const btn = document.getElementById("submit"); btn.disabled = true; msg.textContent = "Publishing…";
+    if (pub){
+      if (!FB.user){ btn.disabled = false; msg.className = "msg err"; msg.textContent = "Please sign in first."; return; }
+      msg.textContent = "Sending…";
+      try {
+        await fbSendRecipe(rec);
+        document.getElementById("f").innerHTML = `<h2>Thank you!</h2><div class="note">We've received <b>${esc(rec.title)}</b>. We'll try it, add a photo and publish it on Dado soon.</div><div class="form-actions"><a class="btn primary" href="#">Back to recipes</a><a class="btn" href="#share" id="shareAgain">Add another</a></div>`;
+        document.getElementById("shareAgain").onclick = e => { e.preventDefault(); renderShare(); };
+        window.scrollTo(0, 0);
+      } catch { btn.disabled = false; msg.className = "msg err"; msg.textContent = "Couldn't send just now. Check your connection and try again."; }
+      return;
+    }
     const file = photoIn.files[0];
     if (file && assetsApi){
       msg.textContent = "Uploading photo…";

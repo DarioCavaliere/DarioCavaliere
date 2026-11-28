@@ -1,13 +1,21 @@
 rules_version = '2';
 // Dado: each signed-in person can read and write only their own saved items (users/<their uid>).
 // Anyone can send a contact message, but nobody can read, change or delete messages from the website;
-// the owner reads them in the Firebase console.
+// the owner reads them in the Firebase console. Signed-in people can send a recipe (submissions/) for review.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.size() < 900000;
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+    }
+    match /submissions/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.ingredients is list && request.resource.data.ingredients.size() <= 80
+        && request.resource.data.steps is list && request.resource.data.steps.size() <= 60
+        && request.resource.data.keys().size() <= 12;
+      allow read, update, delete: if false;
     }
     match /messages/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'text', 'page', 'uid', 'at'])
