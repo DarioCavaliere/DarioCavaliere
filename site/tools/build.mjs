@@ -48,7 +48,7 @@ function head({ title, description, url, image, imageAlt, type = "website", extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title>
+${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(abs(url))}">
 <meta name="robots" content="index,follow,max-image-preview:large">
