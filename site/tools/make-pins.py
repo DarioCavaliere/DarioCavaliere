@@ -119,7 +119,16 @@ def main():
         rows.append({"Title": r["title"][:100], "Media URL": f"{SITE}/img/pins/{r['slug']}.jpg", "Pinterest board": board_for(r),
                      "Thumbnail": "", "Description": desc[:500], "Link": SITE + r["url"], "Publish date": "", "Keywords": kw})
     os.makedirs(os.path.join(ROOT, "site", "pins"), exist_ok=True)
-    with open(os.path.join(ROOT, "site", "pins", "dado-pins.csv"), "w", newline="", encoding="utf8") as f:
+    csv_path = os.path.join(ROOT, "site", "pins", "dado-pins.csv")
+    # keep publish dates already planned in the CSV (rows are matched by their recipe link)
+    if os.path.exists(csv_path):
+        old = {r["Link"]: r for r in csv.DictReader(open(csv_path, encoding="utf8"))}
+        for r in rows:
+            if r["Link"] in old:
+                r["Publish date"] = old[r["Link"]].get("Publish date", "")
+        order = list(old)
+        rows.sort(key=lambda r: order.index(r["Link"]) if r["Link"] in old else len(order))
+    with open(csv_path, "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     print(f"{len(rows)} pins written to {out}")
 
