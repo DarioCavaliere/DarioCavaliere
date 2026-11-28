@@ -54,8 +54,16 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-h
 .panel h2,.method h2,.more h2{font-size:1.3rem;margin-bottom:6px}
 .small{margin:0 0 10px;font-size:.86rem;color:var(--muted)}
 .ingredients ul{list-style:none;margin:0;padding:0}
-.ingredients li{padding:9px 0;border-bottom:1.5px dashed rgba(22,22,22,.18)}
+.ingredients li{border-bottom:1.5px dashed rgba(22,22,22,.18)}
 .ingredients li:last-child{border-bottom:0}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.ing input{margin-top:6px;width:17px;height:17px;flex:none;accent-color:#161616}
+.ing input:checked + span{opacity:.5;text-decoration:line-through}
+.qty{font-variant-numeric:tabular-nums;font-weight:600}
+.scale{display:flex;align-items:center;gap:10px;margin:2px 0 12px;font-size:.9rem;color:var(--muted)}
+.scale button{width:32px;height:32px;border-radius:50%;border:2px solid #161616;background:transparent;color:var(--ink);font:600 1.05rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0}
+.scale button:hover{background:var(--lime)}
+.scale output{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--ink);border:2.5px solid #161616;display:grid;place-items:center;font-weight:700;font-size:1rem}
 .method ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px;max-width:68ch}
 .method p{margin:0;font-size:1.03rem;line-height:1.7}
 .step-n{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}

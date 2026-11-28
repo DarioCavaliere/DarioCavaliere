@@ -131,8 +131,8 @@ ${topbar()}
     <p class="msg" id="msg" role="status"></p>
   </header>
   <div class="cols">
-    <section class="panel ingredients" aria-labelledby="ing-h"><h2 id="ing-h">Ingredients</h2><p class="small">For ${r.serves} serving${r.serves === 1 ? "" : "s"}</p>
-      <ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>
+    <section class="panel ingredients" aria-labelledby="ing-h"><h2 id="ing-h">Ingredients</h2><div class="scale" data-base="${r.serves}">Cooking for <button type="button" id="minus" aria-label="Fewer servings">−</button><output id="servesOut" aria-live="polite">${r.serves}</output><button type="button" id="plus" aria-label="More servings">+</button></div>
+      <ul class="ing">${r.ingredients.map(i => `<li><label><input type="checkbox"><span data-line="${esc(i)}">${esc(i)}</span></label></li>`).join("")}</ul></section>
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
       <ol>${r.steps.map((s, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${esc(s)}</p></li>`).join("")}</ol>
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
