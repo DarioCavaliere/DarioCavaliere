@@ -89,7 +89,7 @@ ${extra}</head>`;
 }
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="120" height="78"><span>${esc(cfg.tagline)}</span></a>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
-const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a></p>
+const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
     <p><b>Good to know.</b> Recipes on Dado are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Dado · dadofood.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Dado and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
@@ -219,20 +219,58 @@ function privacyPage(){
 ${topbar()}
 <main class="legal-page">
   <header class="rhead"><p class="eyebrow">Last updated ${upd}</p><h1>Privacy policy</h1>
-  <p class="lede">Dado (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible, never sell it, and show no ads.</p></header>
+  <p class="lede">Dado (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible and never sell it.${AD_CLIENT ? " Recipe pages show a few ads, explained below." : " The site shows no ads."}</p></header>
   ${S("Who we are", `<p>Dado is run by its owner as a personal project. For anything about your data, write to <a href="mailto:${esc(mail)}">${esc(mail)}</a> or use the <a href="/#contact">contact form</a>.</p>`)}
   ${S("Without an account", `<p>You can use everything on Dado without signing in. Your favourites, shopping list, kitchen ingredients, recent searches and light/dark choice are then saved only in your own browser (local storage). They never leave your device, and clearing your browser data removes them.</p>`)}
   ${S("If you sign in", `<p>You can sign in with Google or with a link sent to your email. We then store:</p>
     <ul><li>your account details from Google or your email address: name, email address and profile photo, and a technical user ID;</li>
     <li>what you save on Dado: favourites, shopping list, kitchen ingredients and recent searches, so they follow you to other devices.</li></ul>
     <p>Sign-in and storage are provided by Google Firebase (Google Ireland Limited, for users in the EU). Your saved items are kept in a database located in the European Union, and security rules let only you read or change them.</p>`)}
+  ${S("Recipes you send us", `<p>If you send a recipe with the <b>Add your recipe</b> form, we receive the recipe together with your name, email address and user ID from your account, so we can review it and contact you about it. Recipes are stored in the same database, and only we can read them. If we publish a recipe, we don't show your email address. What we may do with a recipe you send is set out in our <a href="/terms/">terms of use</a>.</p>`)}
   ${S("Contact messages", `<p>If you send a message through the contact form, we receive your message and, only if you give them, your name and email address, so we can reply. Messages are stored in the same database and only we can read them.</p>`)}
   ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Dado free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
   ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Dado uses no analytics cookies and does not track you across sites." : "Dado uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Fonts are served from dadofood.com itself. Firebase's sign-in code loads from Google's servers, which see your IP address as part of delivering it. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
   ${S("Why we use your data", `<p>We use your data only to provide the features you ask for: signing in, syncing what you save, and answering your messages (your consent and our legitimate interest in running the site). We keep it until you delete your account or ask us to remove it.</p>`)}
-  ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority.</p>`)}
+  ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority; in the Netherlands, that is the Autoriteit Persoonsgegevens.</p>`)}
   ${S("Children", `<p>Dado is not aimed at children under 16, and we don't knowingly collect their data.</p>`)}
   ${S("Changes", `<p>If we change this policy, we'll update it on this page and change the date at the top.</p>`)}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
+/* ---------- terms of use ---------- */
+function termsPage(){
+  const mail = cfg.contactEmail || "", upd = "29 November 2026";
+  const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
+  return head({ title: `Terms of use – ${cfg.siteName}`, description: "The rules for using Dado: recipes you send us, accounts, our content, health and allergy information, ads and links.", url: "/terms/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<main class="legal-page">
+  <header class="rhead"><p class="eyebrow">Last updated ${upd}</p><h1>Terms of use</h1>
+  <p class="lede">These terms apply when you use Dado (${esc(new URL(BASE).hostname)}). By using the site you agree to them. They're written to be read: if anything is unclear, <a href="/#contact">ask us</a>.</p></header>
+  ${S("Who we are", `<p>Dado is a recipe website run by its owner, based in the Netherlands. You can reach us at <a href="mailto:${esc(mail)}">${esc(mail)}</a> or through the <a href="/#contact">contact form</a>.</p>`)}
+  ${S("Using Dado", `<p>Dado is free to use. You can browse every recipe without an account. Please use the site in a normal, lawful way: don't try to break it, overload it, copy it in bulk with automated tools, or use it to send spam.</p>`)}
+  ${S("Accounts", `<p>Signing in is optional. If you create an account, keep access to your Google account or email secure, and give accurate details. One account per person. We may suspend or remove an account that breaks these terms, for example by sending spam or offensive content. You can delete your account at any time from the menu (☰): <b>Delete my account</b>.</p>`)}
+  ${S("Recipes you send us", `<p>When you send a recipe with the <b>Add your recipe</b> form:</p>
+    <ul><li>you confirm that it's your own recipe, or that you have the right to share it, and that it doesn't copy someone else's text or photos;</li>
+    <li>you keep the recipe: you can still cook it, share it and publish it anywhere else;</li>
+    <li>you give Dado a free, worldwide, non-exclusive and permanent licence to use it: to edit and adapt it (for example to test it, rewrite the method, correct amounts or translate it), to photograph it, and to publish it on Dado and in Dado's newsletter, social media, apps and books;</li>
+    <li>we decide whether and when to publish a recipe, and we don't pay for recipes. Where it fits, we may credit you by your first name;</li>
+    <li>don't send anything unlawful, offensive or dangerous, or other people's personal details.</li></ul>
+    <p>If you'd like a recipe you sent removed from Dado, write to us and we'll take it down from the website.</p>`)}
+  ${S("Our content", `<p>The recipes, texts, photos, illustrations, logo and design of Dado belong to Dado or are used with permission. You're welcome to cook from them, print a recipe for your own use and share links to any page. Please don't copy or republish our recipes, photos or text on other websites, apps or social media without written permission.</p>`)}
+  ${S("Health, allergies and cooking safety", `<p>Recipes are for general information and home cooking. Calories, diet labels (such as vegetarian, vegan or healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have an allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, poultry, fish and eggs, is cooked safely, and take care with knives, hot oil and hot pans.</p>`)}
+  ${S("Ads and links", `<p>${AD_CLIENT ? "Some pages show ads from Google AdSense, which help keep Dado free. " : ""}Dado may link to other websites, including shops. Some links may be affiliate links: if you buy something after clicking one, Dado may earn a small commission at no extra cost to you, and we'll say so near the link. We're not responsible for the content, products or privacy practices of other websites.</p>`)}
+  ${S("Availability and changes", `<p>We work to keep Dado running and accurate, but we can't promise it will always be available or free of errors. We may change, add or remove recipes and features at any time.</p>`)}
+  ${S("Liability", `<p>Dado is provided free of charge and as it is. As far as the law allows, we're not liable for indirect damage or loss arising from the use of the site or its recipes. Nothing in these terms limits liability that can't be limited by law, such as for intent or gross negligence, or your rights as a consumer.</p>`)}
+  ${S("Privacy", `<p>How we handle your personal data is explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
+  ${S("Law and disputes", `<p>These terms are governed by Dutch law. If you have a complaint, please contact us first so we can try to sort it out. Disputes go to the competent court in the Netherlands, unless the law gives you, as a consumer, the right to go to a court where you live.</p>`)}
+  ${S("Changes to these terms", `<p>We may update these terms. The date at the top shows the latest version; if we make important changes, we'll mention it on the site.</p>`)}
 </main>
 ${footer()}
 </div>
@@ -257,12 +295,15 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
+write("terms/index.html", termsPage());
 if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${abs("/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/recipes/")}</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${abs("/privacy/")}</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${abs("/terms/")}</loc><lastmod>${today}</lastmod></url>
 ${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `);

@@ -817,6 +817,7 @@ a,button,label,[role="button"],[role="checkbox"]{-webkit-tap-highlight-color:tra
 .card .card-head .thumb{margin-top:4px}
 /* sign-in (public site) */
 .fb-google{width:100%;justify-content:center;gap:10px;background:#fff}
+.form-terms{margin:12px 0 0;font-size:.82rem;opacity:.9}.form-terms a{color:inherit;text-decoration:underline}
 .fb-gate{display:block;margin-top:10px}.fb-gate .fb-google{width:auto;display:inline-flex;margin-right:6px;color:var(--ink)}.fb-gate a{color:inherit}
 .fb-google svg{width:20px;height:20px}
 .fb-email{display:flex;gap:8px}
@@ -865,7 +866,7 @@ footer{color:var(--ink)}
   <footer><p class="legend" id="legend"></p>
   <div class="fine">
     <p><b>Good to know.</b> Recipes on Dado are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
-    <p>© <span class="fine-year">2026</span> Dado · dadofood.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Dado and may not be copied or republished without permission. You're welcome to share links to any recipe.<span class="pub-only"> · <a href="/privacy/">Privacy policy</a> · <a href="#contact">Contact</a></span></p>
+    <p>© <span class="fine-year">2026</span> Dado · dadofood.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Dado and may not be copied or republished without permission. You're welcome to share links to any recipe.<span class="pub-only"> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a> · <a href="#contact">Contact</a></span></p>
   </div>
   </footer>
 </div>
@@ -3284,6 +3285,7 @@ function renderShare(){
       <div class="field"><label for="steps">Method</label><small>One step per line.</small>
         <textarea id="steps" placeholder="Heat the oven to 180°C.&#10;Whisk the eggs and sugar until pale."></textarea></div>
       <div class="form-actions"><button class="btn primary" type="submit" id="submit" ${ready?"":"disabled"}>${pub ? "Send recipe" : "Publish recipe"}</button><span class="msg" id="msg"></span></div>
+      ${pub ? `<p class="form-terms">By sending a recipe you agree to our <a href="/terms/">terms of use</a>: you confirm it's yours to share and let Dado edit and publish it.</p>` : ""}
     </form>`;
   const photoIn = document.getElementById("photo");
   photoIn.addEventListener("change", () => {
