@@ -31,6 +31,8 @@ jobs:
         run: python3 site/tools/make-images.py site/dist
       - name: Make Pinterest pins
         run: python3 site/tools/make-pins.py site/dist
+      - name: Make the homepage share image
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium && node site/tools/make-share.js site/dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

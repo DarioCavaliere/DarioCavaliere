@@ -165,7 +165,7 @@ function recipesIndex(){
   const groups = KITCHEN_ORDER.map(k => [k, recipes.filter(r => (r.kitchen || "") === k).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, l]) => l.length);
   const list = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: recipes.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: abs(r.url) })) };
   return head({ title: `All recipes – ${cfg.siteName}`, description: clip(`All ${recipes.length} ${cfg.siteName} recipes by kitchen: ${groups.map(([k, l]) => `${kitchenLabel(k)} (${l.length})`).join(", ")}.`, 158),
-      url: "/recipes/", image: `/img/og/${cfg.homeImage}.jpg`, imageAlt: `${cfg.siteName} recipes`, extra: ld(list) }) + `
+      url: "/recipes/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: `${cfg.siteName} recipes`, extra: ld(list) }) + `
 <body>
 <div class="wrap">
 ${topbar()}
@@ -187,7 +187,7 @@ function appPage(){
   const urls = Object.fromEntries(recipes.map(r => [r.id, r.url]));
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: BASE + "/", description: cfg.description };
   const org = { "@context": "https://schema.org", "@type": "Organization", name: cfg.siteName, url: BASE + "/", logo: abs("/icon-512.png") };
-  const h = head({ title: `${cfg.siteName} – Easy Recipes for Every Taste & Mood`, description: cfg.description, url: "/", image: `/img/og/${cfg.homeImage}.jpg`, imageAlt: `${cfg.siteName}: ${cfg.tagline}`,
+  const h = head({ title: `${cfg.siteName} – Easy Recipes for Every Taste & Mood`, description: cfg.description, url: "/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: `${cfg.siteName}: ${cfg.tagline}`,
       extra: ld(site) + ld(org) + `<script>window.DADO_PUBLIC=true;${cfg.contactEndpoint ? `window.DADO_CONTACT=${JSON.stringify(cfg.contactEndpoint)};` : ""}${cfg.firebase ? `window.DADO_FIREBASE=${JSON.stringify(cfg.firebase)};` : ""}window.DADO_URLS=${JSON.stringify(urls)};</script>\n` })
     .replace(/<link rel="stylesheet" href="\/css\/site.css[^"]*">\n/, "")
     .replace(/<\/head>$/, "");
@@ -201,7 +201,7 @@ function appPage(){
 function privacyPage(){
   const mail = cfg.contactEmail || "", upd = "28 November 2026";
   const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
-  return head({ title: `Privacy policy – ${cfg.siteName}`, description: "How Dado handles your data: what we keep when you sign in, what stays in your browser, and how to delete it.", url: "/privacy/", image: `/img/og/${cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+  return head({ title: `Privacy policy – ${cfg.siteName}`, description: "How Dado handles your data: what we keep when you sign in, what stays in your browser, and how to delete it.", url: "/privacy/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
 <body>
 <div class="wrap">
 ${topbar()}
@@ -240,7 +240,7 @@ for (const f of ["site.css"]) write(`css/${f}`, readFileSync(path.join(SITE, "sr
 mkdirSync(path.join(DIST, "img/allergens"), { recursive: true });
 for (const k of Object.values(ALG)) copyFileSync(path.join(ROOT, "assets/allergens", k + ".png"), path.join(DIST, "img/allergens", k + ".png"));
 write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
-write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
+write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);

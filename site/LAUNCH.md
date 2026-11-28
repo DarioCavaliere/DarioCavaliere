@@ -91,3 +91,5 @@ To preview locally: `node site/tools/build.mjs && python3 site/tools/make-images
 `python3 site/tools/make-pins.py site/dist` (after the build) makes a 1000×1500 pin for every recipe in `site/dist/img/pins/`
 (published with the site) and `site/pins/dado-pins.csv` for Pinterest's bulk upload (Create → Create Pins in bulk).
 Create the boards named in the CSV first. Fonts live in `site/tools/fonts` (SIL Open Font License).
+
+The homepage share image (what Reddit, WhatsApp and Facebook show) is made by `node site/tools/make-share.js site/dist`, from the app's own mood chips.
