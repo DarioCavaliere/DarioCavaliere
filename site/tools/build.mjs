@@ -4,9 +4,13 @@
 // Then run:  python3 site/tools/make-images.py site/dist   to add the images and icons.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+// version stamps so browsers fetch the new stylesheet/script after every update instead of an old saved copy
+const stamp = f => createHash("sha1").update(readFileSync(path.join(ROOT, "site/src", f))).digest("hex").slice(0, 8);
+const CSS_V = stamp("site.css"), JS_V = stamp("recipe.js");
 const SITE = path.join(ROOT, "site");
 const DIST = path.join(SITE, "dist");
 const cfg = JSON.parse(readFileSync(path.join(SITE, "site.config.json"), "utf8"));
@@ -66,7 +70,7 @@ function head({ title, description, url, image, imageAlt, type = "website", extr
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 ${extra}</head>`;
 }
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="120" height="78"><span>${esc(cfg.tagline)}</span></a>
@@ -145,7 +149,7 @@ ${topbar()}
 </main>
 ${footer()}
 </div>
-<script src="/js/recipe.js" defer></script>
+<script src="/js/recipe.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
@@ -181,7 +185,7 @@ function appPage(){
   const org = { "@context": "https://schema.org", "@type": "Organization", name: cfg.siteName, url: BASE + "/", logo: abs("/icon-512.png") };
   const h = head({ title: `${cfg.siteName} – Easy Recipes for Every Taste & Mood`, description: cfg.description, url: "/", image: `/img/og/${cfg.homeImage}.jpg`, imageAlt: `${cfg.siteName}: ${cfg.tagline}`,
       extra: ld(site) + ld(org) + `<script>window.DADO_PUBLIC=true;${cfg.contactEndpoint ? `window.DADO_CONTACT=${JSON.stringify(cfg.contactEndpoint)};` : ""}${cfg.firebase ? `window.DADO_FIREBASE=${JSON.stringify(cfg.firebase)};` : ""}window.DADO_URLS=${JSON.stringify(urls)};</script>\n` })
-    .replace(/<link rel="stylesheet" href="\/css\/site.css">\n/, "")
+    .replace(/<link rel="stylesheet" href="\/css\/site.css[^"]*">\n/, "")
     .replace(/<\/head>$/, "");
   // the app file starts with its own <title>, description and og:title; drop those so the built ones win
   app = app.replace(/^\s*<title>[\s\S]*?<\/title>\s*/, "").replace(/<meta name="description"[^>]*>\s*/, "").replace(/<meta property="og:title"[^>]*>\s*/, "");
