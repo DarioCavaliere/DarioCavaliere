@@ -26,7 +26,12 @@ const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerC
 const iso = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return "PT" + (h ? h + "H" : "") + (r || !h ? r + "M" : ""); };
 const fmtTime = m => m < 60 ? m + " min" : `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}`;
 const abs = p => BASE + p;
-const write = (rel, content) => { const f = path.join(DIST, rel); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, content); };
+/* fonts come from dadofood.com itself: swap the Google Fonts links (in the app and the page template) for our own stylesheet */
+const FONTS_LINK = () => `<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/fonts/fonts.css?v=${stamp("fonts/fonts.css")}">\n`;
+const selfFonts = html => { let done = false;
+  return html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, "")
+    .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/[^"]*">\n?/g, () => done ? "" : (done = true, FONTS_LINK())); };
+const write = (rel, content) => { const f = path.join(DIST, rel); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, rel.endsWith(".html") ? selfFonts(content) : content); };
 const clip = (s, n) => (s = String(s || "").replace(/\s+/g, " ").trim()).length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
 
 const seen = new Set();
@@ -223,7 +228,7 @@ ${topbar()}
     <p>Sign-in and storage are provided by Google Firebase (Google Ireland Limited, for users in the EU). Your saved items are kept in a database located in the European Union, and security rules let only you read or change them.</p>`)}
   ${S("Contact messages", `<p>If you send a message through the contact form, we receive your message and, only if you give them, your name and email address, so we can reply. Messages are stored in the same database and only we can read them.</p>`)}
   ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Dado free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
-  ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Dado uses no analytics cookies and does not track you across sites." : "Dado uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Pages load fonts from Google Fonts and Firebase's code from Google's servers, which see your IP address as part of delivering them. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
+  ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Dado uses no analytics cookies and does not track you across sites." : "Dado uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Fonts are served from dadofood.com itself. Firebase's sign-in code loads from Google's servers, which see your IP address as part of delivering it. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
   ${S("Why we use your data", `<p>We use your data only to provide the features you ask for: signing in, syncing what you save, and answering your messages (your consent and our legitimate interest in running the site). We keep it until you delete your account or ask us to remove it.</p>`)}
   ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority.</p>`)}
   ${S("Children", `<p>Dado is not aimed at children under 16, and we don't knowingly collect their data.</p>`)}
@@ -247,6 +252,7 @@ for (const f of readdirSync(path.join(ROOT, "assets/food"))) if (f.endsWith(".we
 for (const f of ["site.css"]) write(`css/${f}`, readFileSync(path.join(SITE, "src", f)));
 mkdirSync(path.join(DIST, "img/allergens"), { recursive: true });
 for (const k of Object.values(ALG)) copyFileSync(path.join(ROOT, "assets/allergens", k + ".png"), path.join(DIST, "img/allergens", k + ".png"));
+for (const f of readdirSync(path.join(SITE, "src/fonts"))) write(`fonts/${f}`, readFileSync(path.join(SITE, "src/fonts", f)));
 write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
@@ -264,5 +270,5 @@ write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: cfg.s
   icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
 write("CNAME", new URL(BASE).hostname + "\n");   // GitHub Pages only; Cloudflare Pages ignores it
 write(".nojekyll", "");
-write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n");   // Cloudflare Pages headers
+write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/fonts/*\n  Cache-Control: public, max-age=31536000\n  Access-Control-Allow-Origin: *\n");   // Cloudflare Pages headers
 console.log(`Built ${recipes.length} recipe pages for ${BASE} into ${path.relative(ROOT, DIST)}`);
