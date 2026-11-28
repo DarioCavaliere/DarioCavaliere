@@ -11,6 +11,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 // version stamps so browsers fetch the new stylesheet/script after every update instead of an old saved copy
 const stamp = f => createHash("sha1").update(readFileSync(path.join(ROOT, "site/src", f))).digest("hex").slice(0, 8);
 const CSS_V = stamp("site.css"), JS_V = stamp("recipe.js");
+// amounts shown inside the method steps (same code the app uses)
+const { mqAnnotate, mqChip } = new Function(readFileSync(path.join(ROOT, "site/src/method-qty.js"), "utf8") + ";return {mqAnnotate, mqChip};")();
 const SITE = path.join(ROOT, "site");
 const DIST = path.join(SITE, "dist");
 const cfg = JSON.parse(readFileSync(path.join(SITE, "site.config.json"), "utf8"));
@@ -138,7 +140,7 @@ ${topbar()}
     <section class="panel ingredients" aria-labelledby="ing-h"><h2 id="ing-h">Ingredients</h2><div class="scale" data-base="${r.serves}">Cooking for <button type="button" id="minus" aria-label="Fewer servings">−</button><output id="servesOut" aria-live="polite">${r.serves}</output><button type="button" id="plus" aria-label="More servings">+</button></div>
       <ul class="ing">${r.ingredients.map(i => `<li><label><input type="checkbox"><span data-line="${esc(i)}">${esc(i)}</span></label></li>`).join("")}</ul></section>
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
-      <ol>${r.steps.map((s, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${esc(s)}</p></li>`).join("")}</ol>
+      <ol>${mqAnnotate(r.steps, r.ingredients).map((parts, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
       <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
     </section>

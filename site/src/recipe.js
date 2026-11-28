@@ -41,6 +41,7 @@
       const q = document.createElement("span"); q.className = "qty"; q.textContent = fmtQty(p.value * serves / base);
       el.append(q, p.rest ? " " + p.rest : "");
     }
+    for (const el of document.querySelectorAll(".method .mq")) el.textContent = fmtQty(Number(el.dataset.q) * serves / base) + (el.dataset.u ? " " + el.dataset.u : "");
     if (add) paint();
   };
   if (scale){
