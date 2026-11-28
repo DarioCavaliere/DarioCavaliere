@@ -38,6 +38,11 @@ const ALG = {Gluten:"gluten",Dairy:"milk",Egg:"egg",Nuts:"treenuts",Peanuts:"pea
 const KITCHEN_ORDER = ["Italian", "Japanese", "Mexican", "Indian", "Middle Eastern", ""];
 // list of recipes for site/tools/make-pins.py (Pinterest images); kept outside dist so it isn't published
 writeFileSync(path.join(ROOT, "site/.pins.json"), JSON.stringify(recipes.map(r => ({id: r.id, slug: r.slug, url: r.url, title: r.title, summary: r.summary, time: r.time, serves: r.serves, kitchen: r.kitchen || "", category: r.category, course: r.course || "", vegetarian: !!r.vegetarian, diet: r.diet || ""})), null, 1));
+/* Google AdSense: only when a publisher ID is set; manual ad units in two fixed places on recipe pages, nothing else */
+const AD = cfg.adsense || {}, AD_CLIENT = /^ca-pub-\d+$/.test(AD.client || "") ? AD.client : "";
+const adHead = () => AD_CLIENT ? `<meta name="google-adsense-account" content="${AD_CLIENT}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}" crossorigin="anonymous"></script>\n` : "";
+const adUnit = name => { const slot = AD_CLIENT && AD.slots && AD.slots[name]; if (!slot || !/^\d+$/.test(slot)) return "";
+  return `<aside class="ad" aria-label="Advertisement"><span class="ad-l">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`; };
 const kitchenSlug = k => k ? slugify(k) : "everyday";
 const kitchenLabel = k => k || "Everyday";
 
@@ -48,7 +53,7 @@ function head({ title, description, url, image, imageAlt, type = "website", extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
+${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(abs(url))}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -147,8 +152,10 @@ ${topbar()}
       <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
     </section>
   </div>
+  ${adUnit("afterRecipe")}
   <section class="more" aria-labelledby="more-h"><h2 id="more-h">More ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</h2>
     <div class="grid">${related(r).map(card).join("")}</div>
+    ${adUnit("moreRecipes")}
     <p><a class="btn" href="/recipes/#${kSlug}">See all ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</a></p></section>
 </main>
 ${footer()}
@@ -215,7 +222,8 @@ ${topbar()}
     <li>what you save on Dado: favourites, shopping list, kitchen ingredients and recent searches, so they follow you to other devices.</li></ul>
     <p>Sign-in and storage are provided by Google Firebase (Google Ireland Limited, for users in the EU). Your saved items are kept in a database located in the European Union, and security rules let only you read or change them.</p>`)}
   ${S("Contact messages", `<p>If you send a message through the contact form, we receive your message and, only if you give them, your name and email address, so we can reply. Messages are stored in the same database and only we can read them.</p>`)}
-  ${S("Cookies and tracking", `<p>Dado uses no advertising or analytics cookies and does not track you across sites. Signing in uses Firebase's own storage in your browser to keep you signed in. Pages load fonts from Google Fonts and Firebase's code from Google's servers, which see your IP address as part of delivering them. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
+  ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Dado free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
+  ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Dado uses no analytics cookies and does not track you across sites." : "Dado uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Pages load fonts from Google Fonts and Firebase's code from Google's servers, which see your IP address as part of delivering them. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
   ${S("Why we use your data", `<p>We use your data only to provide the features you ask for: signing in, syncing what you save, and answering your messages (your consent and our legitimate interest in running the site). We keep it until you delete your account or ask us to remove it.</p>`)}
   ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority.</p>`)}
   ${S("Children", `<p>Dado is not aimed at children under 16, and we don't knowingly collect their data.</p>`)}
@@ -243,6 +251,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
+if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
