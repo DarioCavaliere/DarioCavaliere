@@ -18,6 +18,8 @@ const DIST = path.join(SITE, "dist");
 const cfg = JSON.parse(readFileSync(path.join(SITE, "site.config.json"), "utf8"));
 const BASE = ((process.env.SITE_URL || "").trim() || cfg.siteUrl).replace(/\/+$/, "");
 const recipes = JSON.parse(readFileSync(path.join(SITE, "data/recipes.json"), "utf8"));
+// "Good to know" questions and answers for some recipes (site/data/faqs.json, keyed by recipe id)
+const FAQS = existsSync(path.join(SITE, "data/faqs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/faqs.json"), "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 
 /* ---------- helpers ---------- */
@@ -132,7 +134,7 @@ function recipePage(r){
   const facts = [["Time", fmtTime(r.time)], ["Serves", r.serves], r.kcal && ["Calories", `≈ ${r.kcal} kcal per serving`], r.kitchen && ["Kitchen", r.kitchen], r.course && ["Course", r.course], r.diet && ["Diet", r.diet]].filter(Boolean);
   const tags = [r.spicy && "Spicy", (r.diet === "Vegan" && "Vegan") || (r.vegetarian && "Vegetarian")].filter(Boolean);
   return head({ title, description: desc, url: r.url, image: og, imageAlt: `${r.title}, served`, type: "article",
-      extra: ld(schema) + ld(crumbs) + `<meta property="article:section" content="${esc(kitchenLabel(r.kitchen))} recipes">\n` }) + `
+      extra: ld(schema) + ld(crumbs) + (FAQS[r.id] ? ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS[r.id].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) : "") + `<meta property="article:section" content="${esc(kitchenLabel(r.kitchen))} recipes">\n` }) + `
 <body>
 <div class="wrap">
 ${topbar()}
@@ -157,6 +159,7 @@ ${topbar()}
       <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
     </section>
   </div>
+  ${FAQS[r.id] ? `<section class="panel faq" aria-labelledby="faq-h"><h2 id="faq-h">Good to know</h2>${FAQS[r.id].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>` : ""}
   ${adUnit("afterRecipe")}
   <section class="more" aria-labelledby="more-h"><h2 id="more-h">More ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</h2>
     <div class="grid">${related(r).map(card).join("")}</div>

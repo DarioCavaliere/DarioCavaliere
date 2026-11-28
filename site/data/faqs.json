@@ -1,0 +1,107 @@
+{
+  "h-carbonara": [
+    ["Can I make carbonara without guanciale?", "Yes. Pancetta is the closest swap and works well; smoked bacon also works, but it adds a smoky taste that isn't traditional. Cut it into strips and render it slowly, just as you would guanciale."],
+    ["Why did my carbonara turn into scrambled eggs?", "The pan was too hot when the yolks went in. Take the pan off the heat, let the pasta sit for about 30 seconds, then add the egg mixture and keep tossing, loosening it with pasta water a spoonful at a time."],
+    ["Does real carbonara have cream?", "No. The creaminess comes from egg yolks, pecorino and starchy pasta water whisked together. Cream makes the sauce heavier and hides the flavour of the guanciale and cheese."],
+    ["Can I use whole eggs instead of yolks?", "You can, but the sauce will be runnier and less rich. A good middle ground is 4 yolks and 1 whole egg for 4 people."]
+  ],
+  "i-cacio": [
+    ["Why does my cacio e pepe go clumpy?", "The cheese got too hot. Mix the pecorino with warm, not boiling, pasta water into a smooth cream first, take the pan off the heat, wait a few seconds, then add the cream and toss quickly."],
+    ["Can I use Parmesan instead of pecorino?", "It works, but it's a different dish: milder and less salty. Pecorino romano gives cacio e pepe its sharp, tangy flavour. A mix of the two is a gentler option."],
+    ["What pasta is best for cacio e pepe?", "Tonnarelli is traditional, and spaghetti or spaghettoni are good alternatives. A rough, bronze-cut pasta releases more starch, which helps the sauce turn creamy."]
+  ],
+  "h-aglio": [
+    ["Why did my garlic taste bitter?", "It burned. Start the garlic in cold oil and warm it slowly over low heat, taking it off as soon as it turns pale golden. Brown garlic tastes bitter and spoils the whole dish."],
+    ["How spicy is aglio, olio e peperoncino?", "With half a teaspoon of chili flakes it has a gentle, warming heat. Add more for a real kick, or use a pinch for a milder version."],
+    ["How do I stop it being dry or oily?", "Add a splash of starchy pasta water and toss hard over medium heat. The water and oil come together into a light, silky sauce that clings to the spaghetti."]
+  ],
+  "h-amatriciana": [
+    ["Does amatriciana have onion or garlic?", "Not in the traditional recipe from Amatrice: just guanciale, white wine, tomatoes, chili and pecorino. Many Roman cooks add a little onion; it's a matter of taste."],
+    ["Can I use pancetta instead of guanciale?", "Yes. Pancetta is the easiest swap and still gives a rich sauce, though guanciale has a deeper flavour and more fat."],
+    ["Which pasta goes with amatriciana?", "Bucatini is the classic, but spaghetti and rigatoni are both traditional choices too."]
+  ],
+  "h-tiramisu": [
+    ["Is it safe to use raw eggs in tiramisù?", "Use the freshest eggs you can find, ideally pasteurised. If you're cooking for pregnant women, young children or older people, use pasteurised eggs or make a cooked zabaione-style cream instead."],
+    ["Can I make tiramisù without alcohol?", "Yes. This recipe uses only espresso, so it's alcohol-free already. Some people add a splash of Marsala or rum to the coffee; that's optional."],
+    ["How long does tiramisù need in the fridge?", "At least 4 hours, and it's even better made the day before. It keeps covered in the fridge for up to 2 days."],
+    ["Why is my tiramisù soggy?", "The biscuits were dipped too long. Dip each savoiardo for about a second per side; they keep softening in the fridge."]
+  ],
+  "i-lasagne": [
+    ["Can I make lasagne ahead?", "Yes. Assemble it, cover and keep it in the fridge for up to 1 day, then bake it, adding 10 to 15 minutes to the time. You can also freeze it before or after baking."],
+    ["Can I use dried lasagne sheets?", "Yes. Use no-boil sheets as they are, or briefly cook regular dried sheets first. Make the ragù and béchamel a little looser, as dried pasta absorbs more liquid."],
+    ["Why do I need to rest lasagne before cutting?", "Resting for about 15 minutes lets the layers set, so you get neat slices instead of a sliding pile."]
+  ],
+  "h-milanese": [
+    ["Can I use arborio rice instead of carnaroli?", "Yes. Arborio works well, it's just a little less forgiving. Carnaroli holds its shape better and gives a creamier risotto."],
+    ["What can I use instead of saffron?", "There's no real substitute for saffron's flavour. Turmeric gives the yellow colour but tastes different. If you skip saffron, it becomes a simple risotto in bianco."],
+    ["Do I need to stir risotto all the time?", "Stir often, not constantly. Regular stirring releases starch and makes it creamy; add the hot stock a ladle at a time."]
+  ],
+  "h-pesto": [
+    ["Can I make pesto in a blender?", "Yes. Use short pulses and keep the jug cold, so the basil doesn't heat up and turn dark. A mortar gives the best texture, but a blender is much quicker."],
+    ["How do I stop pesto turning brown?", "Use young, dry basil leaves, don't overwork them, and cover the pesto with a thin layer of olive oil. Never heat it: toss it with the pasta off the heat."],
+    ["Can I make pesto without pine nuts?", "Yes. Walnuts or cashews work well, and sunflower seeds make a nut-free version. Leave the nuts out completely if needed; it'll still taste of basil."],
+    ["How long does fresh pesto keep?", "Covered with a layer of oil in the fridge, about 3 days. It also freezes well for up to 3 months."]
+  ],
+  "h-shakshuka": [
+    ["How do I know when the eggs are done?", "The whites should be set and opaque, and the yolks still soft. With the lid on and the heat low, that takes about 5 to 7 minutes."],
+    ["Can I make shakshuka ahead?", "Make the sauce up to 2 days ahead and keep it in the fridge. Warm it up and cook the eggs just before serving."],
+    ["What do I serve with shakshuka?", "Crusty bread or warm pita to scoop up the sauce. It works for breakfast, brunch or a quick dinner."]
+  ],
+  "me-hummus": [
+    ["How do I make hummus extra smooth?", "Use warm chickpeas, blend them for longer than you think, and add ice-cold water a spoonful at a time with the blender running. For the smoothest result, slip the skins off the chickpeas first."],
+    ["Can I use tinned chickpeas?", "Yes. Warm them in their liquid for a few minutes, then drain. They work almost as well as home-cooked chickpeas."],
+    ["Can I make hummus without tahini?", "You can blend it with olive oil instead, but it won't taste like classic hummus: tahini gives it its nutty, creamy flavour."],
+    ["How long does hummus keep?", "Covered in the fridge for up to 4 days."]
+  ],
+  "me-falafel": [
+    ["Can I use tinned chickpeas for falafel?", "No. Use dried chickpeas that have been soaked but not cooked. Cooked or tinned chickpeas make falafel mushy, and they fall apart in the oil."],
+    ["Why do my falafel fall apart?", "Usually the mixture is too wet or too smooth. Dry the soaked chickpeas well, pulse to a coarse crumb rather than a paste, and press the patties firmly. Make sure the oil is hot (175°C)."],
+    ["Can I bake falafel instead of frying?", "Yes. Brush them with oil and bake at 200°C for about 20 to 25 minutes, turning once. They'll be less crisp than fried falafel, but still good."]
+  ],
+  "n-butter-chicken": [
+    ["What can I use instead of fenugreek leaves?", "Dried fenugreek (kasuri methi) gives butter chicken its typical aroma. If you can't find it, leave it out; a pinch of dried celery leaves or a little extra garam masala is a reasonable stand-in."],
+    ["Can I make butter chicken less spicy?", "Yes. Reduce the chili powder or use mild paprika instead. The cream and butter already make it fairly mild."],
+    ["Can I use chicken breast?", "Yes, but thighs stay juicier. If you use breast, cook it briefly so it doesn't dry out."],
+    ["Can I make it ahead?", "Yes. It tastes even better the next day and keeps in the fridge for up to 3 days."]
+  ],
+  "m-pastor": [
+    ["Can I make tacos al pastor without a spit?", "Yes. That's what this recipe does: thinly sliced, marinated pork seared in batches in a very hot pan gives the same charred edges."],
+    ["What can I use instead of achiote paste?", "Mix sweet paprika with a little extra vinegar, garlic and oregano for colour and tang. It won't taste exactly the same, but it's close."],
+    ["How long should the pork marinate?", "At least 2 hours, ideally overnight in the fridge for the deepest flavour."]
+  ],
+  "m-guacamole": [
+    ["How do I stop guacamole turning brown?", "Press cling film directly onto the surface and add plenty of lime juice. It's still best eaten straight away."],
+    ["How do I pick ripe avocados?", "They should give slightly when you press gently near the stem. Hard avocados ripen in 2 to 3 days at room temperature, faster in a paper bag with a banana."],
+    ["Can I make guacamole without chili?", "Yes. Leave out the serrano, or remove its seeds for gentle heat."]
+  ],
+  "j-tonkotsu": [
+    ["Why does tonkotsu broth take so long?", "The rolling boil breaks down collagen and fat from the bones over many hours. That's what makes the broth creamy, white and rich."],
+    ["Why isn't my broth white and creamy?", "It needs a hard, rolling boil, not a gentle simmer, and topping up with water as it reduces. A gentle simmer gives a clear broth instead."],
+    ["Can I make tonkotsu broth ahead?", "Yes. It keeps in the fridge for up to 3 days and freezes well for up to 3 months, so it's worth making a big batch."]
+  ],
+  "j-shoyu": [
+    ["What is tare in ramen?", "Tare is the concentrated seasoning at the bottom of the bowl. Here it's soy sauce, mirin and sake, which give shoyu ramen its savoury flavour."],
+    ["Can I use store-bought stock?", "Yes. A good chicken stock mixed with dashi works well. Taste it before adding the tare, as some stocks are already salty."],
+    ["What can I use instead of chashu?", "Sliced roast pork, chicken, or crispy tofu all work well."]
+  ],
+  "h-karaage": [
+    ["Why fry karaage twice?", "The first fry cooks the chicken through; the second, at a higher heat, makes the coating extra crisp and keeps it crunchy for longer."],
+    ["What can I use instead of potato starch?", "Cornflour (cornstarch) is the closest swap. Wheat flour works too, but the coating will be less light and crisp."],
+    ["Can I make karaage in an air fryer?", "Yes. Spray the coated pieces with oil and cook at 200°C for about 12 to 15 minutes, turning halfway. It's less crisp than deep-fried, but still tasty."]
+  ],
+  "x-pancakes": [
+    ["Why are my pancakes flat?", "The batter was overmixed or the raising agents were old. Stir only until just combined (a few lumps are fine) and let the batter rest for 5 to 10 minutes."],
+    ["Can I make the batter the night before?", "It's best fresh, because the baking powder loses strength. If needed, mix the dry and wet ingredients separately and combine them in the morning."],
+    ["Can I use buttermilk?", "Yes. Use 300 ml of buttermilk instead of the milk and leave out the lemon juice."]
+  ],
+  "x-banana-bread": [
+    ["Can I use regular flour?", "Yes. Swap the whole-wheat and oat flours for the same weight of plain flour. The loaf will be lighter but a little less filling."],
+    ["Can I leave out the protein powder?", "Yes. Replace it with the same weight of flour and add a little extra sugar, since the powder is sweetened."],
+    ["How do I know when it's done?", "A toothpick pushed into the centre should come out with only a few moist crumbs. If the top browns too fast, cover it loosely with foil."]
+  ],
+  "x-brownies": [
+    ["How do I get fudgy brownies?", "Take them out while a skewer in the middle still comes out with moist crumbs. They keep setting as they cool."],
+    ["Why do brownies get a shiny, crackly top?", "From whisking the eggs and sugar hard for 3 to 4 minutes until pale and thick. That's what forms the thin, glossy crust."],
+    ["How long do brownies keep?", "In an airtight tin for up to 4 days, or frozen for up to 3 months."]
+  ]
+}
