@@ -85,3 +85,9 @@ To preview locally: `node site/tools/build.mjs && python3 site/tools/make-images
 - **Privacy.** The site sets no cookies and has no analytics. It loads fonts from Google Fonts; in the EU some sites self-host fonts instead to avoid sending visitors' IP addresses to Google. If you add analytics later, you'll likely need a cookie notice and a privacy page.
 - **Legal pages.** Depending on your country, a privacy policy and an imprint/contact page may be required.
 - **Photos.** Every recipe page keeps the note that food images are visual representations of the recipe.
+
+## Pinterest pins
+
+`python3 site/tools/make-pins.py site/dist` (after the build) makes a 1000×1500 pin for every recipe in `site/dist/img/pins/`
+(published with the site) and `site/pins/dado-pins.csv` for Pinterest's bulk upload (Create → Create Pins in bulk).
+Create the boards named in the CSV first. Fonts live in `site/tools/fonts` (SIL Open Font License).
