@@ -128,12 +128,12 @@ function recipePage(r){
 ${topbar()}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <a href="/recipes/#${kSlug}">${esc(kitchenLabel(r.kitchen))}</a> › <span aria-current="page">${esc(r.title)}</span></nav>
 <main class="recipe">
-  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
+  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Dado logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
   <header class="rhead">
     <p class="eyebrow">${esc([r.course || r.category, r.kitchen].filter(Boolean).join(" · "))}</p>
     <h1>${esc(r.title)}</h1>
     <p class="lede">${esc(r.summary)}</p>
-    ${tags.length || r.allergens.length ? `<p class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${r.allergens.length ? `<span class="alg-h">Contains</span>${r.allergens.map(a => `<span class="tag soft alg">${ALG[a] ? `<img src="/img/allergens/${ALG[a]}.png" alt="" width="24" height="24">` : ""}${esc(a)}</span>`).join("")}` : ""}</p>` : ""}
+    ${tags.length || r.allergens.length ? `<p class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${r.allergens.length ? `<span class="alg-h">Contains</span>${r.allergens.map(a => `<span class="tag soft alg">${ALG[a] ? `<img src="/img/allergens/${ALG[a]}.png" alt="${esc(a)} allergen icon" width="24" height="24"><span aria-hidden="true">${esc(a)}</span>` : esc(a)}</span>`).join("")}` : ""}</p>` : ""}
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     <div class="actions"><button class="btn primary" type="button" id="addList" data-id="${esc(r.id)}" data-serves="${r.serves}">Add to shopping list</button><a class="btn" href="/#list" id="viewList" hidden>Open your list</a><button class="btn" type="button" id="shareIt" data-url="${esc(abs(r.url))}" data-title="${esc(r.title)}">Share recipe</button></div>
     <p class="msg" id="msg" role="status"></p>
@@ -158,7 +158,7 @@ ${footer()}
 </html>
 `;
 }
-const card = r => `<a class="card" href="${r.url}"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="" width="1200" height="670" loading="lazy"><span class="ct">${esc(r.title)}</span><span class="cm">${esc(fmtTime(r.time))} · serves ${r.serves}</span></a>`;
+const card = r => `<a class="card" href="${r.url}"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"><span class="ct" aria-hidden="true">${esc(r.title)}</span><span class="cm">${esc(fmtTime(r.time))} · serves ${r.serves}</span></a>`;
 
 /* ---------- recipes index ---------- */
 function recipesIndex(){
