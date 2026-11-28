@@ -21,8 +21,11 @@
   },
   "contactEmail": "hello@dadofood.com",
   "adsense": {
-    "client": "",
-    "slots": { "afterRecipe": "", "moreRecipes": "" }
+    "client": "ca-pub-3430341345465539",
+    "slots": {
+      "afterRecipe": "",
+      "moreRecipes": ""
+    }
   },
   "_adsenseHelp": "client = your AdSense publisher ID (ca-pub-…). Each slot = the ID of a manual 'Display' ad unit. Empty = no ads anywhere. Ads appear only on recipe pages, in the two places named."
 }
