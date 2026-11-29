@@ -1,0 +1,19 @@
+{
+  "_about": "Cuisine for search engines (Recipe structured data) for recipes that have no kitchen. Doesn't change which board or category a recipe appears in on the site.",
+  "h-shakshuka": "Middle Eastern",
+  "h-lentil": "Turkish",
+  "h-chickpea": "Mediterranean",
+  "x-med-salad": "Mediterranean",
+  "x-greek-prep": "Greek",
+  "x-chicken-wrap": "Mediterranean",
+  "x-quinoa-bowl": "Fusion",
+  "x-protein-bowl": "Fusion",
+  "x-salmon-bowl": "Asian fusion",
+  "x-pancakes": "American",
+  "x-brownies": "American",
+  "x-banana-bread": "American",
+  "x-overnight-oats": "American",
+  "x-cheesecake": "British",
+  "x-mousse": "French",
+  "x-apple-cake": "International"
+}

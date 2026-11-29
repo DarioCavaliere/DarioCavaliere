@@ -19,6 +19,8 @@ const cfg = JSON.parse(readFileSync(path.join(SITE, "site.config.json"), "utf8")
 const BASE = ((process.env.SITE_URL || "").trim() || cfg.siteUrl).replace(/\/+$/, "");
 const recipes = JSON.parse(readFileSync(path.join(SITE, "data/recipes.json"), "utf8"));
 // "Good to know" questions and answers for some recipes (site/data/faqs.json, keyed by recipe id)
+// cuisine for search engines when a recipe has no kitchen (site/data/recipe-cuisines.json); boards and categories are unaffected
+const CUISINES = existsSync(path.join(SITE, "data/recipe-cuisines.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/recipe-cuisines.json"), "utf8")) : {};
 const FAQS = existsSync(path.join(SITE, "data/faqs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/faqs.json"), "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 
@@ -123,7 +125,7 @@ function recipePage(r){
     publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } },
     datePublished: cfg.published, dateModified: today,
     totalTime: iso(r.time), recipeYield: [String(r.serves), `${r.serves} servings`],
-    recipeCategory: r.category, recipeCuisine: r.kitchen || undefined,
+    recipeCategory: r.category, recipeCuisine: r.kitchen || CUISINES[r.id] || undefined,
     keywords: [r.kitchen, r.course, r.category, r.diet, r.spicy ? "spicy" : "", r.vegetarian ? "vegetarian" : ""].filter(Boolean).join(", "),
     recipeIngredient: r.ingredients,
     recipeInstructions: r.steps.map((t, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: t, url: abs(`${r.url}#step-${i + 1}`) })),
