@@ -118,3 +118,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .faq summary::after{content:"+";flex:none;width:26px;height:26px;border:2px solid #161616;border-radius:50%;display:grid;place-items:center;font-weight:600;line-height:1;transition:transform .2s}
 .faq details[open] summary::after{content:"−";background:var(--lime)}
 .faq details p{margin:0 0 14px;line-height:1.65}
+/* favourite heart on recipe pages (same list as the homepage) */
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.fav{flex:none;width:52px;height:52px;margin-top:4px;border-radius:50%;border:var(--line);background:var(--cream);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9}
+.fav:hover{transform:scale(1.06)}
+.fav:active{transform:scale(.92)}
+.fav[aria-pressed="true"]{background:var(--pink)}
+.fav[aria-pressed="true"] svg{fill:#e5484d;stroke:#e5484d}
+.fav.pop{animation:fav-pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fav-pop{40%{transform:scale(1.25)}}
+@media (hover:none){.fav:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.fav.pop{animation:none}}

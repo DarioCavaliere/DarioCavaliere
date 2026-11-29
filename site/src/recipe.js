@@ -64,6 +64,25 @@
       paint();
     });
   }
+  // favourite heart: shares the homepage's list (dado-prefs.favs). Removals are also noted in favsRemoved,
+  // so the homepage doesn't bring them back when it syncs a signed-in account.
+  const fav = document.getElementById("favBtn");
+  if (fav){
+    const id = fav.dataset.id;
+    const isFav = () => { const p = read(); return Array.isArray(p.favs) && p.favs.includes(id); };
+    const paintFav = () => { const on = isFav(); fav.setAttribute("aria-pressed", on); fav.setAttribute("aria-label", (on ? "Remove from" : "Save to") + " favourites"); };
+    paintFav();
+    fav.addEventListener("click", () => {
+      const p = read();
+      const favs = new Set(Array.isArray(p.favs) ? p.favs : []), removed = new Set(Array.isArray(p.favsRemoved) ? p.favsRemoved : []);
+      if (favs.has(id)){ favs.delete(id); removed.add(id); say("Removed from your favourites."); }
+      else { favs.add(id); removed.delete(id); say("Saved to your favourites. Find them in the menu (☰) on the homepage."); fav.classList.remove("pop"); void fav.offsetWidth; fav.classList.add("pop"); }
+      p.favs = [...favs]; p.favsRemoved = [...removed];
+      try { localStorage.setItem("dado-prefs", JSON.stringify(p)); } catch { say("Couldn't save favourites in this browser."); }
+      paintFav();
+    });
+    addEventListener("pageshow", paintFav);   // coming back with the browser's Back button
+  }
   if (share){
     share.addEventListener("click", async () => {
       const url = share.dataset.url, title = share.dataset.title;

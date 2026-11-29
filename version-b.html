@@ -2930,6 +2930,9 @@ async function fbStart(){
       try {
         const snap = await fsM.getDoc(ref);
         const merged = fbMerge(snap.exists() ? snap.data() : {}, local);
+        // hearts removed on the website's recipe pages stay removed when the account's list is merged in
+        let removed = []; try { removed = JSON.parse(localStorage.getItem("dado-prefs") || "{}").favsRemoved || []; } catch {}
+        if (removed.length) merged.favs = merged.favs.filter(x => !removed.includes(x));
         applyPrefs(merged);
         prefsRef = {set: body => fsM.setDoc(ref, {...body, updatedAt: fsM.serverTimestamp()})}; prefsLocalOnly = false;
         savePrefs();

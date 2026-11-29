@@ -149,7 +149,7 @@ ${topbar()}
   ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Daddolo logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
   <header class="rhead">
     <p class="eyebrow">${esc([r.course || r.category, r.kitchen].filter(Boolean).join(" · "))}</p>
-    <h1>${esc(r.title)}</h1>
+    <div class="title-row"><h1>${esc(r.title)}</h1><button class="fav" type="button" id="favBtn" data-id="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.title)} to favourites"><svg viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button></div>
     <p class="lede">${esc(r.summary)}</p>
     ${tags.length || r.allergens.length ? `<p class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${r.allergens.length ? `<span class="alg-h">Contains</span>${r.allergens.map(a => `<span class="tag soft alg">${ALG[a] ? `<img src="/img/allergens/${ALG[a]}.png" alt="${esc(a)} allergen icon" width="24" height="24"><span aria-hidden="true">${esc(a)}</span>` : esc(a)}</span>`).join("")}` : ""}</p>` : ""}
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
