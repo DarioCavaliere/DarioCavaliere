@@ -2921,7 +2921,8 @@ async function fbStart(){
       history.replaceState(null, "", location.pathname + (location.hash.includes("apiKey") ? "" : location.hash));
     }
     authM.onAuthStateChanged(fbAuth, async u => {
-      FB.user = u; FB.busy = false; refreshShareGate(); if (fbUnsub){ fbUnsub(); fbUnsub = null; }
+      FB.user = u; FB.busy = false; refreshShareGate();
+      try { u ? localStorage.setItem("dado-signed-in", "1") : localStorage.removeItem("dado-signed-in"); } catch {}   // lets the website's other pages keep you signed in if (fbUnsub){ fbUnsub(); fbUnsub = null; }
       if (!u){ prefsRef = null; prefsLocalOnly = true; renderMenu(); return; }
       const ref = fsM.doc(fbStore, "users", u.uid);
       const local = {favs: [...prefs.favs], searches: prefs.searches, list: prefs.list, kitchen: prefs.kitchen};
@@ -3588,6 +3589,9 @@ const Hero = (() => {
   requestAnimationFrame(arm);
 })();
 window.addEventListener("hashchange", route);
+/* a search started from the menu on the website's recipe pages arrives as /?q=… */
+(() => { let q = ""; try { q = new URLSearchParams(location.search).get("q") || ""; } catch {}
+  if (q){ state.q = q.slice(0, 80); const i = document.getElementById("q"); if (i) i.value = state.q; history.replaceState(null, "", location.pathname + location.hash); } })();
 route();
 
 /* ---------- shared store ---------- */

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 // version stamps so browsers fetch the new stylesheet/script after every update instead of an old saved copy
 const stamp = f => createHash("sha1").update(readFileSync(path.join(ROOT, "site/src", f))).digest("hex").slice(0, 8);
-const CSS_V = stamp("site.css"), JS_V = stamp("recipe.js");
+const CSS_V = stamp("site.css"), JS_V = stamp("recipe.js"), MENU_V = stamp("menu.js");
 // amounts shown inside the method steps (same code the app uses)
 const { mqAnnotate, mqChip } = new Function(readFileSync(path.join(ROOT, "site/src/method-qty.js"), "utf8") + ";return {mqAnnotate, mqChip};")();
 const SITE = path.join(ROOT, "site");
@@ -102,7 +102,9 @@ const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</
     <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
   </div>
-</footer>`;
+</footer>
+<script>window.DADO_FIREBASE=${cfg.firebase ? JSON.stringify(cfg.firebase) : "null"};</script>
+<script src="/js/menu.js?v=${MENU_V}" defer></script>`;
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>\n`;
 
 /* ---------- recipe pages ---------- */
@@ -300,6 +302,8 @@ for (const f of ["site.css"]) write(`css/${f}`, readFileSync(path.join(SITE, "sr
 mkdirSync(path.join(DIST, "img/allergens"), { recursive: true });
 for (const k of Object.values(ALG)) copyFileSync(path.join(ROOT, "assets/allergens", k + ".png"), path.join(DIST, "img/allergens", k + ".png"));
 for (const f of readdirSync(path.join(SITE, "src/fonts"))) write(`fonts/${f}`, readFileSync(path.join(SITE, "src/fonts", f)));
+write("js/menu.js", readFileSync(path.join(SITE, "src/menu.js")));
+write("js/recipe-list.json", JSON.stringify(recipes.map(r => ({ i: r.id, t: r.title, u: r.url }))));
 write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);

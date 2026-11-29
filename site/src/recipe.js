@@ -80,8 +80,10 @@
       p.favs = [...favs]; p.favsRemoved = [...removed];
       try { localStorage.setItem("dado-prefs", JSON.stringify(p)); } catch { say("Couldn't save favourites in this browser."); }
       paintFav();
+      document.dispatchEvent(new CustomEvent("dado:favs"));   // the menu updates, and syncs the account when signed in
     });
-    addEventListener("pageshow", paintFav);   // coming back with the browser's Back button
+    addEventListener("pageshow", paintFav);
+    document.addEventListener("dado:prefs", paintFav);   // after signing in, the account's favourites arrive   // coming back with the browser's Back button
   }
   if (share){
     share.addEventListener("click", async () => {
