@@ -1,4 +1,4 @@
-# Launching the Dado website
+# Launching the Daddolo website
 
 Everything below the "Your steps" line is ready in this repository. Nothing is public yet: the site only goes live when you run the deploy workflow by hand.
 
@@ -8,7 +8,7 @@ Everything below the "Your steps" line is ready in this repository. Nothing is p
   - the boxed photo, title, summary, time, servings, calories, kitchen, course, diet and allergens
   - the ingredients and every method step written into the page (readable by Google without running any code)
   - **Schema.org Recipe** data: name, description, three image sizes (1:1, 4:3, 16:9), ingredients, numbered steps, total time, servings, cuisine, category, calories, vegetarian/vegan diet
-  - breadcrumb data (Dado › Recipes › Italian › Carbonara)
+  - breadcrumb data (Daddolo › Recipes › Italian › Carbonara)
   - title, description and canonical link
   - **Open Graph and Twitter/X tags** with the dish's own 1200×630 photo, so WhatsApp, Facebook, LinkedIn, Pinterest and X show a proper preview
   - "Add to shopping list" (shares the list with the app in the same browser) and "Share recipe"
@@ -21,10 +21,10 @@ Everything below the "Your steps" line is ready in this repository. Nothing is p
 ## Your steps
 
 ### 1. Buy the domain
-Any registrar works (Cloudflare, Namecheap, Porkbun, Google/Squarespace Domains…). Check that `dadofood.com` or your preferred name is free.
+Any registrar works (Cloudflare, Namecheap, Porkbun, Google/Squarespace Domains…). Check that `daddolo.com` or your preferred name is free.
 
 ### 2. Tell the site its address
-Edit `site/site.config.json` and set `"siteUrl"` to your real address, for example `"https://dadofood.com"`. (Or, in GitHub, add a repository variable `SITE_URL`: Settings → Secrets and variables → Actions → Variables.)
+Edit `site/site.config.json` and set `"siteUrl"` to your real address, for example `"https://daddolo.com"`. (Or, in GitHub, add a repository variable `SITE_URL`: Settings → Secrets and variables → Actions → Variables.)
 
 ### 3. Turn on GitHub Pages
 In the GitHub repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -32,7 +32,7 @@ In the GitHub repository: **Settings → Pages → Build and deployment → Sour
 If you'd rather keep the website in its own repository (recommended, since this one is your profile repository), create a new repository and copy in: `index.html`, `assets/` (only `assets/food/*.webp` and `assets/logo-artboard-6-original.png` are needed), `site/` and `.github/workflows/deploy-site.yml`.
 
 ### 4. Publish
-**Actions → Deploy Dado website → Run workflow.** It takes about two minutes. The first time, GitHub shows the site at `https://<your-username>.github.io/...` until the domain is connected.
+**Actions → Deploy Daddolo website → Run workflow.** It takes about two minutes. The first time, GitHub shows the site at `https://<your-username>.github.io/...` until the domain is connected.
 
 ### 5. Connect the domain
 At your registrar, add these DNS records:

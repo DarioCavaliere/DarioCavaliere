@@ -1,4 +1,4 @@
-// Builds the public Dado website into site/dist (no dependencies, Node 18+).
+// Builds the public Daddolo website into site/dist (no dependencies, Node 18+).
 //   node site/tools/build.mjs            uses site/site.config.json
 //   SITE_URL=https://example.com node site/tools/build.mjs   overrides the domain
 // Then run:  python3 site/tools/make-images.py site/dist   to add the images and icons.
@@ -28,7 +28,7 @@ const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerC
 const iso = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return "PT" + (h ? h + "H" : "") + (r || !h ? r + "M" : ""); };
 const fmtTime = m => m < 60 ? m + " min" : `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}`;
 const abs = p => BASE + p;
-/* fonts come from dadofood.com itself: swap the Google Fonts links (in the app and the page template) for our own stylesheet */
+/* fonts come from daddolo.com itself: swap the Google Fonts links (in the app and the page template) for our own stylesheet */
 const FONTS_LINK = () => `<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/fonts/fonts.css?v=${stamp("fonts/fonts.css")}">\n`;
 const selfFonts = html => { let done = false;
   return html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, "")
@@ -45,6 +45,10 @@ const ALG = {Gluten:"gluten",Dairy:"milk",Egg:"egg",Nuts:"treenuts",Peanuts:"pea
 const KITCHEN_ORDER = ["Italian", "Japanese", "Mexican", "Indian", "Middle Eastern", ""];
 // list of recipes for site/tools/make-pins.py (Pinterest images); kept outside dist so it isn't published
 writeFileSync(path.join(ROOT, "site/.pins.json"), JSON.stringify(recipes.map(r => ({id: r.id, slug: r.slug, url: r.url, title: r.title, summary: r.summary, time: r.time, serves: r.serves, kitchen: r.kitchen || "", category: r.category, course: r.course || "", vegetarian: !!r.vegetarian, diet: r.diet || ""})), null, 1));
+/* old domains (and the bare domain) send visitors to the same page on the main address. Cloudflare redirect rules
+   do this properly with a 301; this is the fallback until they're in place. */
+const MAIN_HOST = new URL(BASE).hostname;
+const moveScript = () => `<script>(function(){var h=location.hostname;if(h!==${JSON.stringify(MAIN_HOST)}&&/(^|\\.)(${[...(cfg.oldDomains || []).map(d => d.replace(/^www\./, "")), MAIN_HOST.replace(/^www\./, "")].filter((v, i, a) => a.indexOf(v) === i).map(d => d.replace(/\./g, "\\.")).join("|")})$/.test(h))location.replace("https://${MAIN_HOST}"+location.pathname+location.search+location.hash)})()</script>\n`;
 /* Google AdSense: only when a publisher ID is set; manual ad units in two fixed places on recipe pages, nothing else */
 const AD = cfg.adsense || {}, AD_CLIENT = /^ca-pub-\d+$/.test(AD.client || "") ? AD.client : "";
 const adHead = () => AD_CLIENT ? `<meta name="google-adsense-account" content="${AD_CLIENT}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}" crossorigin="anonymous"></script>\n` : "";
@@ -60,7 +64,7 @@ function head({ title, description, url, image, imageAlt, type = "website", extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
+${moveScript()}${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(abs(url))}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -89,12 +93,12 @@ ${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.
 <link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 ${extra}</head>`;
 }
-const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="120" height="78"><span>${esc(cfg.tagline)}</span></a>
+const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="209" height="78"><span>${esc(cfg.tagline)}</span></a>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
 const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
-    <p><b>Good to know.</b> Recipes on Dado are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
-    <p>© ${Math.max(2026, new Date().getFullYear())} Dado · dadofood.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Dado and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
+    <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
+    <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
   </div>
 </footer>`;
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>\n`;
@@ -140,7 +144,7 @@ function recipePage(r){
 ${topbar()}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <a href="/recipes/#${kSlug}">${esc(kitchenLabel(r.kitchen))}</a> › <span aria-current="page">${esc(r.title)}</span></nav>
 <main class="recipe">
-  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Dado logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
+  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Daddolo logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
   <header class="rhead">
     <p class="eyebrow">${esc([r.course || r.category, r.kitchen].filter(Boolean).join(" · "))}</p>
     <h1>${esc(r.title)}</h1>
@@ -216,26 +220,26 @@ function appPage(){
 function privacyPage(){
   const mail = cfg.contactEmail || "", upd = "28 November 2026";
   const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
-  return head({ title: `Privacy policy – ${cfg.siteName}`, description: "How Dado handles your data: what we keep when you sign in, what stays in your browser, and how to delete it.", url: "/privacy/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+  return head({ title: `Privacy policy – ${cfg.siteName}`, description: "How Daddolo handles your data: what we keep when you sign in, what stays in your browser, and how to delete it.", url: "/privacy/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
 <body>
 <div class="wrap">
 ${topbar()}
 <main class="legal-page">
   <header class="rhead"><p class="eyebrow">Last updated ${upd}</p><h1>Privacy policy</h1>
-  <p class="lede">Dado (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible and never sell it.${AD_CLIENT ? " Recipe pages show a few ads, explained below." : " The site shows no ads."}</p></header>
-  ${S("Who we are", `<p>Dado is run by its owner as a personal project. For anything about your data, write to <a href="mailto:${esc(mail)}">${esc(mail)}</a> or use the <a href="/#contact">contact form</a>.</p>`)}
-  ${S("Without an account", `<p>You can use everything on Dado without signing in. Your favourites, shopping list, kitchen ingredients, recent searches and light/dark choice are then saved only in your own browser (local storage). They never leave your device, and clearing your browser data removes them.</p>`)}
+  <p class="lede">Daddolo (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible and never sell it.${AD_CLIENT ? " Recipe pages show a few ads, explained below." : " The site shows no ads."}</p></header>
+  ${S("Who we are", `<p>Daddolo is run by its owner as a personal project. For anything about your data, write to <a href="mailto:${esc(mail)}">${esc(mail)}</a> or use the <a href="/#contact">contact form</a>.</p>`)}
+  ${S("Without an account", `<p>You can use everything on Daddolo without signing in. Your favourites, shopping list, kitchen ingredients, recent searches and light/dark choice are then saved only in your own browser (local storage). They never leave your device, and clearing your browser data removes them.</p>`)}
   ${S("If you sign in", `<p>You can sign in with Google or with a link sent to your email. We then store:</p>
     <ul><li>your account details from Google or your email address: name, email address and profile photo, and a technical user ID;</li>
-    <li>what you save on Dado: favourites, shopping list, kitchen ingredients and recent searches, so they follow you to other devices.</li></ul>
+    <li>what you save on Daddolo: favourites, shopping list, kitchen ingredients and recent searches, so they follow you to other devices.</li></ul>
     <p>Sign-in and storage are provided by Google Firebase (Google Ireland Limited, for users in the EU). Your saved items are kept in a database located in the European Union, and security rules let only you read or change them.</p>`)}
   ${S("Recipes you send us", `<p>If you send a recipe with the <b>Add your recipe</b> form, we receive the recipe together with your name, email address and user ID from your account, so we can review it and contact you about it. Recipes are stored in the same database, and only we can read them. If we publish a recipe, we don't show your email address. What we may do with a recipe you send is set out in our <a href="/terms/">terms of use</a>.</p>`)}
   ${S("Contact messages", `<p>If you send a message through the contact form, we receive your message and, only if you give them, your name and email address, so we can reply. Messages are stored in the same database and only we can read them.</p>`)}
-  ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Dado free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
-  ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Dado uses no analytics cookies and does not track you across sites." : "Dado uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Fonts are served from dadofood.com itself. Firebase's sign-in code loads from Google's servers, which see your IP address as part of delivering it. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
+  ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Daddolo free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
+  ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Daddolo uses no analytics cookies and does not track you across sites." : "Daddolo uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Fonts are served from daddolo.com itself. Firebase's sign-in code loads from Google's servers, which see your IP address as part of delivering it. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
   ${S("Why we use your data", `<p>We use your data only to provide the features you ask for: signing in, syncing what you save, and answering your messages (your consent and our legitimate interest in running the site). We keep it until you delete your account or ask us to remove it.</p>`)}
   ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority; in the Netherlands, that is the Autoriteit Persoonsgegevens.</p>`)}
-  ${S("Children", `<p>Dado is not aimed at children under 16, and we don't knowingly collect their data.</p>`)}
+  ${S("Children", `<p>Daddolo is not aimed at children under 16, and we don't knowingly collect their data.</p>`)}
   ${S("Changes", `<p>If we change this policy, we'll update it on this page and change the date at the top.</p>`)}
 </main>
 ${footer()}
@@ -249,28 +253,28 @@ ${footer()}
 function termsPage(){
   const mail = cfg.contactEmail || "", upd = "29 November 2026";
   const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
-  return head({ title: `Terms of use – ${cfg.siteName}`, description: "The rules for using Dado: recipes you send us, accounts, our content, health and allergy information, ads and links.", url: "/terms/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+  return head({ title: `Terms of use – ${cfg.siteName}`, description: "The rules for using Daddolo: recipes you send us, accounts, our content, health and allergy information, ads and links.", url: "/terms/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
 <body>
 <div class="wrap">
 ${topbar()}
 <main class="legal-page">
   <header class="rhead"><p class="eyebrow">Last updated ${upd}</p><h1>Terms of use</h1>
-  <p class="lede">These terms apply when you use Dado (${esc(new URL(BASE).hostname)}). By using the site you agree to them. They're written to be read: if anything is unclear, <a href="/#contact">ask us</a>.</p></header>
-  ${S("Who we are", `<p>Dado is a recipe website run by its owner, based in the Netherlands. You can reach us at <a href="mailto:${esc(mail)}">${esc(mail)}</a> or through the <a href="/#contact">contact form</a>.</p>`)}
-  ${S("Using Dado", `<p>Dado is free to use. You can browse every recipe without an account. Please use the site in a normal, lawful way: don't try to break it, overload it, copy it in bulk with automated tools, or use it to send spam.</p>`)}
+  <p class="lede">These terms apply when you use Daddolo (${esc(new URL(BASE).hostname)}). By using the site you agree to them. They're written to be read: if anything is unclear, <a href="/#contact">ask us</a>.</p></header>
+  ${S("Who we are", `<p>Daddolo is a recipe website run by its owner, based in the Netherlands. You can reach us at <a href="mailto:${esc(mail)}">${esc(mail)}</a> or through the <a href="/#contact">contact form</a>.</p>`)}
+  ${S("Using Daddolo", `<p>Daddolo is free to use. You can browse every recipe without an account. Please use the site in a normal, lawful way: don't try to break it, overload it, copy it in bulk with automated tools, or use it to send spam.</p>`)}
   ${S("Accounts", `<p>Signing in is optional. If you create an account, keep access to your Google account or email secure, and give accurate details. One account per person. We may suspend or remove an account that breaks these terms, for example by sending spam or offensive content. You can delete your account at any time from the menu (☰): <b>Delete my account</b>.</p>`)}
   ${S("Recipes you send us", `<p>When you send a recipe with the <b>Add your recipe</b> form:</p>
     <ul><li>you confirm that it's your own recipe, or that you have the right to share it, and that it doesn't copy someone else's text or photos;</li>
     <li>you keep the recipe: you can still cook it, share it and publish it anywhere else;</li>
-    <li>you give Dado a free, worldwide, non-exclusive and permanent licence to use it: to edit and adapt it (for example to test it, rewrite the method, correct amounts or translate it), to photograph it, and to publish it on Dado and in Dado's newsletter, social media, apps and books;</li>
+    <li>you give Daddolo a free, worldwide, non-exclusive and permanent licence to use it: to edit and adapt it (for example to test it, rewrite the method, correct amounts or translate it), to photograph it, and to publish it on Daddolo and in Daddolo's newsletter, social media, apps and books;</li>
     <li>we decide whether and when to publish a recipe, and we don't pay for recipes. Where it fits, we may credit you by your first name;</li>
     <li>don't send anything unlawful, offensive or dangerous, or other people's personal details.</li></ul>
-    <p>If you'd like a recipe you sent removed from Dado, write to us and we'll take it down from the website.</p>`)}
-  ${S("Our content", `<p>The recipes, texts, photos, illustrations, logo and design of Dado belong to Dado or are used with permission. You're welcome to cook from them, print a recipe for your own use and share links to any page. Please don't copy or republish our recipes, photos or text on other websites, apps or social media without written permission.</p>`)}
+    <p>If you'd like a recipe you sent removed from Daddolo, write to us and we'll take it down from the website.</p>`)}
+  ${S("Our content", `<p>The recipes, texts, photos, illustrations, logo and design of Daddolo belong to Daddolo or are used with permission. You're welcome to cook from them, print a recipe for your own use and share links to any page. Please don't copy or republish our recipes, photos or text on other websites, apps or social media without written permission.</p>`)}
   ${S("Health, allergies and cooking safety", `<p>Recipes are for general information and home cooking. Calories, diet labels (such as vegetarian, vegan or healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have an allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, poultry, fish and eggs, is cooked safely, and take care with knives, hot oil and hot pans.</p>`)}
-  ${S("Ads and links", `<p>${AD_CLIENT ? "Some pages show ads from Google AdSense, which help keep Dado free. " : ""}Dado may link to other websites, including shops. Some links may be affiliate links: if you buy something after clicking one, Dado may earn a small commission at no extra cost to you, and we'll say so near the link. We're not responsible for the content, products or privacy practices of other websites.</p>`)}
-  ${S("Availability and changes", `<p>We work to keep Dado running and accurate, but we can't promise it will always be available or free of errors. We may change, add or remove recipes and features at any time.</p>`)}
-  ${S("Liability", `<p>Dado is provided free of charge and as it is. As far as the law allows, we're not liable for indirect damage or loss arising from the use of the site or its recipes. Nothing in these terms limits liability that can't be limited by law, such as for intent or gross negligence, or your rights as a consumer.</p>`)}
+  ${S("Ads and links", `<p>${AD_CLIENT ? "Some pages show ads from Google AdSense, which help keep Daddolo free. " : ""}Daddolo may link to other websites, including shops. Some links may be affiliate links: if you buy something after clicking one, Daddolo may earn a small commission at no extra cost to you, and we'll say so near the link. We're not responsible for the content, products or privacy practices of other websites.</p>`)}
+  ${S("Availability and changes", `<p>We work to keep Daddolo running and accurate, but we can't promise it will always be available or free of errors. We may change, add or remove recipes and features at any time.</p>`)}
+  ${S("Liability", `<p>Daddolo is provided free of charge and as it is. As far as the law allows, we're not liable for indirect damage or loss arising from the use of the site or its recipes. Nothing in these terms limits liability that can't be limited by law, such as for intent or gross negligence, or your rights as a consumer.</p>`)}
   ${S("Privacy", `<p>How we handle your personal data is explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
   ${S("Law and disputes", `<p>These terms are governed by Dutch law. If you have a complaint, please contact us first so we can try to sort it out. Disputes go to the competent court in the Netherlands, unless the law gives you, as a consumer, the right to go to a court where you live.</p>`)}
   ${S("Changes to these terms", `<p>We may update these terms. The date at the top shows the latest version; if we make important changes, we'll mention it on the site.</p>`)}

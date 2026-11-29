@@ -12,7 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FONTS = os.path.join(ROOT, "site", "tools", "fonts")
 W, H = 1000, 1500
 PURPLE, CREAM, INK, LIME, ORANGE = "#a48cf4", "#fffdf8", "#161616", "#d8f26e", "#ffc27a"
-SITE = "https://www.dadofood.com"
+SITE = "https://www.daddolo.com"
 
 def font(name, size, var=None):
     f = ImageFont.truetype(os.path.join(FONTS, name), size)
@@ -49,7 +49,7 @@ def make_pin(r, logo):
     d = ImageDraw.Draw(im)
 
     # logo and tagline
-    lg = logo.copy(); lg.thumbnail((250, 160), Image.LANCZOS)
+    lg = logo.copy(); lg.thumbnail((380, 150), Image.LANCZOS)
     im.paste(lg, ((W - lg.width) // 2, 46), lg)
     tag = font("Poppins-Medium.ttf", 30)
     t = "Food for every mood"
@@ -80,7 +80,7 @@ def make_pin(r, logo):
     facts = " · ".join(x for x in [fmt_time(r["time"]), f"Serves {r['serves']}", r["kitchen"]] if x and x != "Serves 0")
     ff = font("Poppins-Medium.ttf", 32)
     pill = font("Poppins-SemiBold.ttf", 30)
-    url = "dadofood.com"
+    url = "daddolo.com"
     block = len(lines) * lh + 22 + 44 + 30 + 58
     y = cy + (cy1 - cy - block) / 2
     for ln in lines:
@@ -98,15 +98,15 @@ def make_pin(r, logo):
 def board_for(r):
     k = r["kitchen"]
     if r["category"] in ("Desserts", "Baking"):
-        return "Dado – Desserts & baking"
-    return f"Dado – {k} recipes" if k else "Dado – Everyday recipes"
+        return "Daddolo – Desserts & baking"
+    return f"Daddolo – {k} recipes" if k else "Daddolo – Everyday recipes"
 
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     dist = sys.argv[1]
     recipes = json.load(open(os.path.join(ROOT, "site", ".pins.json"), encoding="utf8"))
-    logo = Image.open(os.path.join(ROOT, "assets", "logo-artboard-6-original.png")).convert("RGBA")
+    logo = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-lime.png")).convert("RGBA")
     logo = logo.crop(logo.getbbox())
     out = os.path.join(dist, "img", "pins"); os.makedirs(out, exist_ok=True)
     rows = []
@@ -114,7 +114,7 @@ def main():
         if not os.path.exists(os.path.join(ROOT, "assets", "food", f"{r['id']}-original.jpg")):
             continue
         make_pin(r, logo).save(os.path.join(out, f"{r['slug']}.jpg"), "JPEG", quality=84, optimize=True, progressive=True)
-        desc = f"{r['summary']} Ready in {fmt_time(r['time'])}, serves {r['serves']}. Full recipe, scalable ingredients and shopping list on Dado."
+        desc = f"{r['summary']} Ready in {fmt_time(r['time'])}, serves {r['serves']}. Full recipe, scalable ingredients and shopping list on Daddolo."
         kw = ", ".join(x for x in [r["kitchen"], r["category"], "vegetarian" if r["vegetarian"] else "", "easy recipe", "dinner ideas" if r["category"] == "Mains" else ""] if x)
         rows.append({"Title": r["title"][:100], "Media URL": f"{SITE}/img/pins/{r['slug']}.jpg", "Pinterest board": board_for(r),
                      "Thumbnail": "", "Description": desc[:500], "Link": SITE + r["url"], "Publish date": "", "Keywords": kw})
@@ -122,12 +122,14 @@ def main():
     csv_path = os.path.join(ROOT, "site", "pins", "dado-pins.csv")
     # keep publish dates already planned in the CSV (rows are matched by their recipe link)
     if os.path.exists(csv_path):
-        old = {r["Link"]: r for r in csv.DictReader(open(csv_path, encoding="utf8"))}
+        from urllib.parse import urlparse
+        path = lambda link: urlparse(link).path          # match by page path, so a domain change keeps the schedule
+        old = {path(r["Link"]): r for r in csv.DictReader(open(csv_path, encoding="utf8"))}
         for r in rows:
-            if r["Link"] in old:
-                r["Publish date"] = old[r["Link"]].get("Publish date", "")
+            if path(r["Link"]) in old:
+                r["Publish date"] = old[path(r["Link"])].get("Publish date", "")
         order = list(old)
-        rows.sort(key=lambda r: order.index(r["Link"]) if r["Link"] in old else len(order))
+        rows.sort(key=lambda r: order.index(path(r["Link"])) if path(r["Link"]) in old else len(order))
     with open(csv_path, "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     print(f"{len(rows)} pins written to {out}")

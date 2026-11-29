@@ -29,16 +29,16 @@ def main():
         sq = crop(im, 1); s = min(1080, sq.size[0])
         sq.resize((s, s), Image.LANCZOS).save(os.path.join(DIST, "img", "1x1", rid + ".webp"), "WEBP", quality=78, method=6)
         n += 1
-    logo = Image.open(os.path.join(ROOT, "assets", "logo-artboard-6-original.png")).convert("RGBA")
-    logo = logo.crop(logo.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
+    logo = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-lime.png")).convert("RGBA")
+    hat = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-hat-lime.png")).convert("RGBA")   # square icons show the chef hat only
     lw = 600; logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS).save(os.path.join(DIST, "img", "logo.png"), optimize=True)
-    ph = Image.new("RGBA", (1200, 670), (255, 253, 248, 255)); l = logo.copy(); l.thumbnail((420, 300), Image.LANCZOS)
+    ph = Image.new("RGBA", (1200, 670), (255, 253, 248, 255)); l = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-purple.png")).convert("RGBA"); l.thumbnail((420, 300), Image.LANCZOS)
     ph.alpha_composite(l, ((1200 - l.width) // 2, (670 - l.height) // 2)); ph.convert("RGB").save(os.path.join(DIST, "img", "placeholder.png"), optimize=True)
     def icon(size, radius_ratio=.22):
         base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         m = Image.new("L", (size, size), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, size - 1, size - 1), radius=round(size * radius_ratio), fill=255)
         bg = Image.new("RGBA", (size, size), PURPLE + (255,)); base.paste(bg, (0, 0), m)
-        inner = round(size * .78); l = logo.copy(); l.thumbnail((inner, inner), Image.LANCZOS)
+        inner = round(size * .72); l = hat.copy(); l.thumbnail((inner, inner), Image.LANCZOS)
         base.alpha_composite(l, ((size - l.width) // 2, (size - l.height) // 2)); return base
     icon(512).save(os.path.join(DIST, "icon-512.png")); icon(192).save(os.path.join(DIST, "icon-192.png"))
     icon(180, 0).convert("RGB").save(os.path.join(DIST, "apple-touch-icon.png"))

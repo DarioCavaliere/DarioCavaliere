@@ -1,4 +1,4 @@
-/* Dado public pages: same look as the app (purple ground, cream outlined panels, Unbounded + Poppins) */
+/* Daddolo public pages: same look as the app (purple ground, cream outlined panels, Unbounded + Poppins) */
 :root{
   --ink:#161616; --muted:#3b3346; --bg:#a48cf4; --cream:#fffdf8; --lime:#d8f26e; --orange:#ffc27a; --pink:#f6b2ef; --coral:#f2765c; --sky:#a6d6f5;
   --line:2.5px solid #161616; --display:"Unbounded","Poppins",system-ui,sans-serif; --body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;

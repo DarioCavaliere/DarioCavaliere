@@ -41,7 +41,7 @@ h1{font:800 46px/1.08 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 22px
 .count b{font:800 30px Unbounded;margin-right:6px;vertical-align:-2px}
 </style>
 <div class="share">
-  <div class="top"><div class="sb"><img src="${logo}" alt=""><span>Food for every mood</span></div><div class="right"><span class="cnt"><b>${count}</b>recipes · 7 kitchens</span><div class="pill">dadofood.com</div></div></div>
+  <div class="top"><div class="sb"><img src="${logo}" alt=""><span>Food for every mood</span></div><div class="right"><span class="cnt"><b>${count}</b>recipes · 7 kitchens</span><div class="pill">daddolo.com</div></div></div>
   <div class="card">
     <h1><span class="hi">Ciao!</span> What are you in the mood for today?</h1>
     ${moods}${kitchens}
@@ -52,7 +52,7 @@ h1{font:800 46px/1.08 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 22px
     </div>
   </div>
 </div>`;
-  }, { F: "file://" + FONTS, count, logo: url("assets/logo-artboard-6-original.png"),
+  }, { F: "file://" + FONTS, count, logo: url("assets/logo-daddolo-lime.png"),
        photos: ["i-cacio", "j-shoyu", "h-tiramisu"].map(id => url(`assets/food/${id}-original.jpg`)) });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
   fs.mkdirSync(path.join(dist, "img/og"), { recursive: true });

@@ -1,6 +1,6 @@
 {
-  "siteUrl": "https://www.dadofood.com",
-  "siteName": "Dado",
+  "siteUrl": "https://www.daddolo.com",
+  "siteName": "Daddolo",
   "tagline": "Food for every mood",
   "description": "Easy recipes for every taste and mood: Italian classics, ramen, Mexican, Indian and Middle Eastern dishes, with a shopping list and a what's-in-your-kitchen finder.",
   "language": "en",
@@ -19,7 +19,7 @@
     "messagingSenderId": "710806478973",
     "appId": "1:710806478973:web:9ec03cec479f87abae5114"
   },
-  "contactEmail": "hello@dadofood.com",
+  "contactEmail": "hello@daddolo.com",
   "adsense": {
     "client": "ca-pub-3430341345465539",
     "slots": {
@@ -27,5 +27,9 @@
       "moreRecipes": ""
     }
   },
-  "_adsenseHelp": "client = your AdSense publisher ID (ca-pub-…). Each slot = the ID of a manual 'Display' ad unit. Empty = no ads anywhere. Ads appear only on recipe pages, in the two places named."
+  "_adsenseHelp": "client = your AdSense publisher ID (ca-pub-…). Each slot = the ID of a manual 'Display' ad unit. Empty = no ads anywhere. Ads appear only on recipe pages, in the two places named.",
+  "oldDomains": [
+    "dadofood.com",
+    "www.dadofood.com"
+  ]
 }

@@ -1,4 +1,4 @@
-// Recipe pages: add the recipe to the Dado shopping list (shared with the app through this browser) and share the page.
+// Recipe pages: add the recipe to the Daddolo shopping list (shared with the app through this browser) and share the page.
 (() => {
   const add = document.getElementById("addList"), view = document.getElementById("viewList"), share = document.getElementById("shareIt"), msg = document.getElementById("msg");
   const say = t => { if (msg) msg.textContent = t; };
