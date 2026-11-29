@@ -1,3 +1,5 @@
+# NOTE: the site now uses the hand-made logos in assets/logo-daddolo-{navy,lime,pink,purple}.png; this script only
+# writes "generated" copies (and the hat used for the square icons), so it never overwrites them.
 """Daddolo wordmark: the original chef hat over "Daddolo" set in Modak (the font of the original logo).
 Writes assets/logo-daddolo-<colour>.png for lime (site), ink and white. Usage: python3 site/tools/make-logo.py"""
 import os
@@ -37,7 +39,7 @@ def make(colour, path):
     return out
 
 for name, col in [("lime", "#d8f26e"), ("navy", "#1f1a33"), ("purple", "#a48cf4"), ("ink", "#161616"), ("white", "#ffffff")]:
-    make(col, os.path.join(ROOT, "assets", f"logo-daddolo-{name}.png"))
+    make(col, os.path.join(ROOT, "assets", f"logo-daddolo-generated-{name}.png"))
 # the hat alone, for small square icons
 tint = Image.new("RGBA", hat.size, "#d8f26e"); tint.putalpha(hat.getchannel("A")); tint.save(os.path.join(ROOT, "assets", "logo-daddolo-hat-lime.png"), optimize=True)
 print("logos written")
