@@ -133,6 +133,21 @@ def main():
     with open(csv_path, "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     print(f"{len(rows)} pins written to {out}")
+    # recipe-card pins (photo, title, steps, ingredients, tip) in their own folder, with their own CSV
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pin_styles", os.path.join(ROOT, "site", "tools", "pin-styles.py"))
+    ps = importlib.util.module_from_spec(spec); spec.loader.exec_module(ps)
+    cout = os.path.join(dist, "img", "pins-card"); os.makedirs(cout, exist_ok=True)
+    card_rows = []
+    for r in recipes:
+        src = os.path.join(ROOT, "assets", "food", f"{r['id']}-original.jpg")
+        if not os.path.exists(src): continue
+        ps.style_card(r, ps.load(r["id"]), logo).save(os.path.join(cout, f"{r['slug']}.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
+        row = next(x for x in rows if x["Link"].endswith(r["url"]))
+        card_rows.append({**row, "Media URL": f"{SITE}/img/pins-card/{r['slug']}.jpg", "Title": (r["title"] + " – easy recipe card")[:100], "Publish date": ""})
+    with open(os.path.join(ROOT, "site", "pins", "daddolo-recipe-cards.csv"), "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=list(card_rows[0].keys())); w.writeheader(); w.writerows(card_rows)
+    print(f"{len(card_rows)} recipe-card pins written to {cout}")
 
 if __name__ == "__main__":
     main()

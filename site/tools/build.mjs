@@ -48,7 +48,7 @@ for (const r of recipes){
 const ALG = {Gluten:"gluten",Dairy:"milk",Egg:"egg",Nuts:"treenuts",Peanuts:"peanut",Soy:"soy",Fish:"fish",Crustaceans:"crustaceans",Molluscs:"molluscs",Sesame:"sesame",Celery:"celery",Mustard:"mustard",Sulphites:"sulphites",Lupin:"lupin"};
 const KITCHEN_ORDER = ["Italian", "Japanese", "Mexican", "Indian", "Middle Eastern", ""];
 // list of recipes for site/tools/make-pins.py (Pinterest images); kept outside dist so it isn't published
-writeFileSync(path.join(ROOT, "site/.pins.json"), JSON.stringify(recipes.map(r => ({id: r.id, slug: r.slug, url: r.url, title: r.title, summary: r.summary, time: r.time, serves: r.serves, kitchen: r.kitchen || "", category: r.category, course: r.course || "", vegetarian: !!r.vegetarian, diet: r.diet || ""})), null, 1));
+writeFileSync(path.join(ROOT, "site/.pins.json"), JSON.stringify(recipes.map(r => ({id: r.id, slug: r.slug, url: r.url, title: r.title, summary: r.summary, time: r.time, serves: r.serves, kitchen: r.kitchen || "", category: r.category, course: r.course || "", vegetarian: !!r.vegetarian, diet: r.diet || "", kcal: r.kcal || 0, ingredients: (r.ingredients || []).length, ing: r.ingredients || [], steps: r.steps || [], keep: r.keep || ""})), null, 1));
 /* old domains (and the bare domain) send visitors to the same page on the main address. Cloudflare redirect rules
    do this properly with a 301; this is the fallback until they're in place. */
 const MAIN_HOST = new URL(BASE).hostname;
