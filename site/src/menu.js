@@ -151,6 +151,44 @@
   // the heart on recipe pages changed the favourites: update the menu and, when signed in, the account
   document.addEventListener("dado:favs", () => { pushFavs(); render(); });
 
+  /* ---------- search bar: matches appear as you type; Enter opens the full results on the homepage ---------- */
+  const form = top.querySelector(".search"), input = form && form.querySelector("input"), sugg = form && form.querySelector(".sugg");
+  if (form && input && sugg){
+    const remember = q => {
+      q = (q || "").trim(); if (q.length < 2) return;
+      const p = read(); p.searches = [q, ...(p.searches || []).filter(s => s.toLowerCase() !== q.toLowerCase())].slice(0, 8); write(p);
+      if (fbAuth && fbAuth.currentUser) api.setDoc(docRef(), {searches: p.searches}, {merge: true}).catch(() => {});
+    };
+    let active = -1;
+    const items = () => [...sugg.querySelectorAll("a")];
+    const close = () => { sugg.hidden = true; active = -1; input.setAttribute("aria-expanded", "false"); };
+    const show = async () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2){ close(); return; }
+      const all = await loadRecipes();
+      const hits = all.filter(r => (r.t + " " + (r.s || "")).toLowerCase().includes(q));
+      // dishes whose name matches come first
+      hits.sort((a, b) => (b.t.toLowerCase().includes(q) ? 1 : 0) - (a.t.toLowerCase().includes(q) ? 1 : 0));
+      const more = `<a class="sugg-all" href="/?q=${encodeURIComponent(input.value.trim())}">${hits.length ? `See all ${hits.length} result${hits.length === 1 ? "" : "s"} for “${esc(input.value.trim())}”` : `No dishes match “${esc(input.value.trim())}”. Search on the homepage`}</a>`;
+      sugg.innerHTML = hits.slice(0, 6).map(r => `<a href="${esc(r.u)}" role="option"><img src="/img/1x1/${esc(r.i)}.webp" alt="" width="36" height="36" loading="lazy"><span>${esc(r.t)}</span></a>`).join("") + more;
+      sugg.hidden = false; active = -1; input.setAttribute("aria-expanded", "true");
+    };
+    input.setAttribute("aria-controls", "sugg"); input.setAttribute("aria-expanded", "false");
+    input.addEventListener("input", show);
+    input.addEventListener("focus", () => { if (input.value.trim().length >= 2) show(); });
+    input.addEventListener("keydown", e => {
+      const list = items(); if (sugg.hidden || !list.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+        e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+        list.forEach((a, i) => a.classList.toggle("on", i === active));
+      } else if (e.key === "Enter" && active >= 0){ e.preventDefault(); remember(input.value); location.href = list[active].href; }
+      else if (e.key === "Escape") close();
+    });
+    sugg.addEventListener("click", e => { if (e.target.closest("a")) remember(input.value); });
+    form.addEventListener("submit", e => { const q = input.value.trim(); if (!q){ e.preventDefault(); return; } remember(q); });
+    document.addEventListener("click", e => { if (!form.contains(e.target)) close(); });
+  }
+
   // keep signed-in people signed in, and finish an emailed sign-in link, without loading anything for everyone else
   let signedIn = false; try { signedIn = localStorage.getItem(SIGNED) === "1"; } catch {}
   if (signedIn || /[?&](oobCode|apiKey)=/.test(location.search)) startFirebase();

@@ -96,6 +96,7 @@ ${moveScript()}${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" 
 ${extra}</head>`;
 }
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="209" height="78"><span>${esc(cfg.tagline)}</span></a>
+<form class="search" role="search" action="/" method="get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" maxlength="80"><div class="sugg" id="sugg" role="listbox" hidden></div></form>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
 const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
@@ -303,7 +304,8 @@ mkdirSync(path.join(DIST, "img/allergens"), { recursive: true });
 for (const k of Object.values(ALG)) copyFileSync(path.join(ROOT, "assets/allergens", k + ".png"), path.join(DIST, "img/allergens", k + ".png"));
 for (const f of readdirSync(path.join(SITE, "src/fonts"))) write(`fonts/${f}`, readFileSync(path.join(SITE, "src/fonts", f)));
 write("js/menu.js", readFileSync(path.join(SITE, "src/menu.js")));
-write("js/recipe-list.json", JSON.stringify(recipes.map(r => ({ i: r.id, t: r.title, u: r.url }))));
+// s = the same text the homepage search looks through: description, region, kitchen and ingredients
+write("js/recipe-list.json", JSON.stringify(recipes.map(r => ({ i: r.id, t: r.title, u: r.url, s: [r.summary, r.region, r.kitchen, ...(r.ingredients || [])].filter(Boolean).join(" ").toLowerCase() }))));
 write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);

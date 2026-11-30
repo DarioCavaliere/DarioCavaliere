@@ -162,3 +162,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 .fb-email .btn{flex:none;padding:10px 16px}
 .fb-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.fb-del{color:#c0392b}
 .fb-msg,.fb-small{margin:0;font-size:.84rem;line-height:1.45}
+/* search bar on the website's own pages */
+.top .search{position:relative;order:2;flex:1 1 260px;max-width:460px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:var(--line);border-radius:999px;padding:0 18px;height:50px}
+.top .search svg{flex:none;opacity:.7}
+.top .search input{flex:1;min-width:0;width:0;border:0;outline:0;background:none;font:16px var(--body);color:var(--ink)}
+.top .search input::-webkit-search-cancel-button{cursor:pointer}
+.top .search:focus-within{box-shadow:3px 3px 0 #161616}
+.top .nav{order:2}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;background:var(--cream);border:var(--line);border-radius:22px;padding:8px;box-shadow:5px 5px 0 #161616;display:grid;gap:2px}
+.sugg[hidden]{display:none}
+.sugg a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink)}
+.sugg a:hover,.sugg a.on{background:rgba(22,22,22,.07)}
+.sugg img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #161616;flex:none}
+.sugg .sugg-all{font-weight:500;font-size:.86rem;text-decoration:underline;justify-content:center;padding:10px 8px}
+@media (max-width:640px){.top .search{order:2;flex-basis:100%;max-width:none}.top .nav{order:3}}
+/* top bar order: logo · search · links · menu on wide screens; logo · search · menu, then the links, on tablets;
+   logo · menu, then search, then the links, on phones */
+.top .brand{order:0}.top .search{order:1}.top .nav{order:2;margin-left:auto}.top .menu-btn{order:3}
+@media (max-width:1100px){.top .search{order:1;flex:1 1 220px;max-width:none}.top .menu-btn{order:2}.top .nav{order:3;flex-basis:100%;margin-left:0}}
+@media (max-width:640px){.top .menu-btn{order:1;margin-left:auto}.top .search{order:2;flex-basis:100%}.top .nav{order:3}}
