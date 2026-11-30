@@ -345,6 +345,7 @@ footer{border-top:1.5px solid var(--line)}
 .brand .h1like{font-size:2.1rem!important;line-height:1;letter-spacing:.01em;color:#9572dc}
 .mood-pick h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;letter-spacing:-.03em;max-width:20ch}
 .mood-chips{display:flex;flex-wrap:wrap;gap:10px}
+.mood-count{margin:16px 0 0;font-size:.95rem}.mood-count b{font-family:var(--display);font-size:1.15rem}.mood-hint{opacity:.85;font-size:.88rem}
 .mchip{display:inline-flex;align-items:center;gap:10px;background:var(--accent-soft);border:0;border-radius:999px;padding:5px 18px 5px 5px;cursor:pointer;color:var(--ink);font-size:.95rem;transition:background .2s,color .2s}
 .mchip svg{width:34px;height:34px}
 .mchip:hover{background:var(--line)}
@@ -1972,7 +1973,7 @@ function kitchenTiles(){
   }).join("");
 }
 
-const state = {community:[], cat:"All", q:"", mood:null, uid:null, isOwner:false, db:"loading", names:{}, canWrite:true};
+const state = {community:[], cat:"All", q:"", moods:new Set(), uid:null, isOwner:false, db:"loading", names:{}, canWrite:true};
 let db = null, user = null, assetsApi = null, writeChain = Promise.resolve();
 const view = document.getElementById("view");
 
@@ -2054,6 +2055,30 @@ const MEALS = [
   {key:"vegetarian", label:"Vegetarian", title:"Vegetarian dishes", cls:"diet-veg",   test:r => traits(r).veg},
   {key:"vegan",      label:"Vegan",      title:"Vegan dishes",      cls:"diet-vegan", test:r => r.diet === "Vegan" || (traits(r).veg && !traits(r).allergens.some(a => a === "Dairy" || a === "Egg") && !/honey|gelatin/i.test((r.ingredients || []).join(" ")))}
 ];
+/* combine the chosen chips into one filter, with a title that names them */
+const DIETS = new Set(["vegetarian", "vegan"]);
+function moodSelection(){
+  if (!state.moods.size) return null;
+  const groups = {mood: [], meal: [], diet: [], kitchen: []}, names = {mood: [], meal: [], diet: [], kitchen: []};
+  for (const key of state.moods){
+    if (key.startsWith("k:")){ const k = kitchenOf(key.slice(2)); if (k){ groups.kitchen.push(r => r.cuisine === k.key); names.kitchen.push(k.name); } continue; }
+    const m = [...MOODS, ...MEALS, ...QUIZ].find(x => x.key === key); if (!m) continue;
+    const g = DIETS.has(key) ? "diet" : MEALS.includes(m) ? "meal" : "mood";
+    groups[g].push(m.test); names[g].push(m.label || m.title);
+  }
+  const active = Object.values(groups).filter(g => g.length);
+  if (!active.length) return null;
+  const only = state.moods.size === 1 ? [...state.moods][0] : null;
+  const single = only && !only.startsWith("k:") ? [...MOODS, ...MEALS, ...QUIZ].find(x => x.key === only) : null;
+  const kOnly = only && only.startsWith("k:") ? kitchenOf(only.slice(2)) : null;
+  return {
+    // "Dinner · Starving · Vegan · Italian or Indian": different groups all apply, same-group choices are either/or
+    title: single ? single.title : kOnly ? `${kOnly.name} kitchen` : Object.values(names).filter(n => n.length).map(n => n.join(" or ")).join(" · "),
+    kitchen: kOnly ? kOnly.key : null,
+    rank: state.moods.has("healthy") ? r => healthyRank(r) : null,
+    test: r => active.every(g => g.some(t => t(r)))
+  };
+}
 const QUIZ = [
   {key:"over30",  title:"Worth the wait: over 30 minutes", test:r => r.time > 30},
   {key:"under30", title:"On the table in 30 minutes",      test:r => r.time > 0 && r.time <= 30}
@@ -2085,9 +2110,9 @@ function renderHome(){
     ? (community.length ? community.map(card).join("")
        : `<div class="empty">${state.community.length ? "No shared recipes match that search." : "No one has shared a recipe yet. <a href=\"#share\">Be the first.</a>"}</div>`)
     : "";
-  const kSel = state.mood && state.mood.startsWith("k:") ? kitchenOf(state.mood.slice(2)) : null;
-  const moodSel = kSel ? {key: state.mood, title: `${kSel.name} kitchen`, kitchen: kSel.key, test: r => r.cuisine === kSel.key}
-    : state.mood ? [...MOODS, ...MEALS, ...QUIZ].find(m => m.key === state.mood) : null;
+  /* the chips combine: choices in different groups (mood, meal, diet, kitchen) must all match;
+     two choices in the same group (say Italian and Japanese) mean either one */
+  const moodSel = moodSelection();
   const all = allRecipes(), moodList = moodSel ? all.filter(moodSel.test) : [];
   if (moodSel && moodSel.rank) moodList.sort((a, b) => (courseW(a) === 2) - (courseW(b) === 2) || moodSel.rank(b) - moodSel.rank(a) || courseW(a) - courseW(b));
   else moodList.splice(0, moodList.length, ...mainFirst(moodList));
@@ -2124,13 +2149,14 @@ function renderHome(){
       <section class="mh-card mood-pick" id="moods">
         <span class="eyebrow-s">${esc(today)}</span>
         <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> What are you in the mood for today?</h1>
-        <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.mood === m.key}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div>
-        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.mood === m.key}">${m.label}</button>`).join("")}</div>
-        <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.mood === "k:" + k.key}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
+        <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div>
+        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${m.label}</button>`).join("")}</div>
+        <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
+        ${moodSel ? `<p class="mood-count" aria-live="polite"><b>${moodList.length}</b> dish${moodList.length === 1 ? "" : "es"} match${moodList.length === 1 ? "es" : ""}${state.moods.size > 1 ? " all your choices" : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button></p>` : `<p class="mood-count mood-hint">Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.</p>`}
       </section>
     </section>
     ${moodSel ? `<section class="mood-results" id="moodResults"><div class="section-h"><h3>${esc(moodSel.title)}</h3><span>${moodList.length} dish${moodList.length === 1 ? "" : "es"}${moodSel.kitchen ? ` · <a href="#k-${moodSel.kitchen}">Open the kitchen</a>` : ""} · <button class="linkish" type="button" id="clearMood">Clear</button></span></div>
-      <div class="grid">${moodList.length ? moodList.map(cardHTML).join("") : `<div class="empty">Nothing fits that mood yet. <a href="#share">Add your recipe.</a></div>`}</div></section>` : ""}
+      <div class="grid">${moodList.length ? moodList.map(cardHTML).join("") : `<div class="empty">${state.moods.size > 1 ? "No dish matches all of these yet. Try removing one." : `Nothing fits that mood yet. <a href="#share">Add your recipe.</a>`}</div>`}</div></section>` : ""}
     <section class="bento">
       ${timerTileHTML()}
     </section>
@@ -2156,12 +2182,12 @@ function renderHome(){
   kitWire();
   view.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { state.cat = b.dataset.cat; renderHome(); }));
   view.querySelectorAll("[data-mood]").forEach(b => b.addEventListener("click", () => {
-    state.mood = state.mood === b.dataset.mood ? null : b.dataset.mood;
-    renderHome();
-    const res = document.getElementById("moodResults");
-    if (res) res.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"});
+    const k = b.dataset.mood; state.moods.has(k) ? state.moods.delete(k) : state.moods.add(k);
+    renderHome();   // results update below; no jump, so more chips can be combined
   }));
-  const cm = document.getElementById("clearMood"); if (cm) cm.onclick = () => { state.mood = null; renderHome(); };
+  const sm = document.getElementById("seeMood"); if (sm) sm.onclick = () => { const res = document.getElementById("moodResults"); if (res) res.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"}); };
+  const cm2 = document.getElementById("clearMood2"); if (cm2) cm2.onclick = () => { state.moods.clear(); renderHome(); };
+  const cm = document.getElementById("clearMood"); if (cm) cm.onclick = () => { state.moods.clear(); renderHome(); };
   initTimer();
 }
 /* ---------- dials: how much time and how many calories (knob + slider), filtering one shared list ---------- */
