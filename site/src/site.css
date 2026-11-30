@@ -183,3 +183,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:640px){.top .menu-btn{order:1;margin-left:auto}.top .search{order:2;flex-basis:100%}.top .nav{order:3}}
 /* dark mode: the menu's account box and counter sit on the dark background, so their text turns off-white */
 @media (prefers-color-scheme:dark){.m-acct,.m-count{color:#fffdf8}.m-acct .m-avatar{color:var(--ink)}}
+/* Pinterest Save button on recipe pages */
+.btn.pin-save svg{width:20px;height:20px}

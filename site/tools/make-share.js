@@ -56,7 +56,8 @@ h1{font:800 46px/1.08 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 22px
        photos: ["i-cacio", "j-shoyu", "h-tiramisu"].map(id => url(`assets/food/${id}-original.jpg`)) });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
   fs.mkdirSync(path.join(dist, "img/og"), { recursive: true });
-  const out = path.join(dist, "img/og/dado-share.jpg");
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site/site.config.json"), "utf8"));
+  const out = path.join(dist, `img/og/${cfg.shareImage || "daddolo-share"}.jpg`);
   await p.screenshot({ path: out, type: "jpeg", quality: 90 });
   await b.close();
   console.log("share image:", out);

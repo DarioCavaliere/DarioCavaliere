@@ -7,7 +7,7 @@
   "locale": "en_GB",
   "published": "2026-11-27",
   "homeImage": "h-carbonara",
-  "shareImage": "dado-share",
+  "shareImage": "daddolo-share",
   "pinterestVerify": "b3d2db79858dfc9d7cf2131268095bf7",
   "contactEndpoint": "",
   "_contactEndpointHelp": "Paste the Formspree (or similar) form endpoint here, e.g. https://formspree.io/f/abcdwxyz. Messages are emailed to you; your address is never shown on the site.",
