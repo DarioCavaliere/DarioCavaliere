@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 // version stamps so browsers fetch the new stylesheet/script after every update instead of an old saved copy
 const stamp = f => createHash("sha1").update(readFileSync(path.join(ROOT, "site/src", f))).digest("hex").slice(0, 8);
+// version code for the official icons, so browsers fetch new ones instead of a cached old favicon
+const ICON_V = (() => { const h = createHash("sha1"); for (const f of ["favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"]) { const p = path.join(ROOT, "assets/icons", f); if (existsSync(p)) h.update(readFileSync(p)); } return h.digest("hex").slice(0, 8); })();
 const CSS_V = stamp("site.css"), JS_V = stamp("recipe.js"), MENU_V = stamp("menu.js");
 // amounts shown inside the method steps (same code the app uses)
 const { mqAnnotate, mqChip } = new Function(readFileSync(path.join(ROOT, "site/src/method-qty.js"), "utf8") + ";return {mqAnnotate, mqChip};")();
@@ -85,9 +87,9 @@ ${moveScript()}${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" 
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(abs(image))}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=${ICON_V}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=${ICON_V}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${ICON_V}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,7 +325,7 @@ ${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastm
 </urlset>
 `);
 write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: cfg.siteName, description: cfg.description, start_url: "/", display: "standalone", background_color: "#a48cf4", theme_color: "#a48cf4",
-  icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
+  icons: [{ src: `/icon-192.png?v=${ICON_V}`, sizes: "192x192", type: "image/png" }, { src: `/icon-512.png?v=${ICON_V}`, sizes: "512x512", type: "image/png" }] }, null, 2));
 write("CNAME", new URL(BASE).hostname + "\n");   // GitHub Pages only; Cloudflare Pages ignores it
 write(".nojekyll", "");
 write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/fonts/*\n  Cache-Control: public, max-age=31536000\n  Access-Control-Allow-Origin: *\n");   // Cloudflare Pages headers

@@ -2,7 +2,7 @@
 Usage: python3 site/tools/make-images.py <dist-folder>   (needs Pillow: pip install pillow)
 Per recipe: og/<id>.jpg 1200x630 (social previews), 4x3/<id>.webp 1200x900, 1x1/<id>.webp 1080x1080 (Google rich results).
 Also icons: favicon.ico, favicon-32.png, apple-touch-icon.png (180), icon-192.png, icon-512.png, logo.png."""
-import os, sys, glob
+import shutil, os, sys, glob
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -40,10 +40,17 @@ def main():
         bg = Image.new("RGBA", (size, size), PURPLE + (255,)); base.paste(bg, (0, 0), m)
         inner = round(size * .72); l = hat.copy(); l.thumbnail((inner, inner), Image.LANCZOS)
         base.alpha_composite(l, ((size - l.width) // 2, (size - l.height) // 2)); return base
-    icon(512).save(os.path.join(DIST, "icon-512.png")); icon(192).save(os.path.join(DIST, "icon-192.png"))
-    icon(180, 0).convert("RGB").save(os.path.join(DIST, "apple-touch-icon.png"))
-    icon(32).save(os.path.join(DIST, "favicon-32.png"))
-    icon(64).save(os.path.join(DIST, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    # the official icons (assets/icons) are copied as they are; any that are missing are drawn from the logo
+    official = os.path.join(ROOT, "assets", "icons")
+    def place(name, make):
+        src = os.path.join(official, name)
+        if os.path.exists(src): shutil.copyfile(src, os.path.join(DIST, name))
+        else: make()
+    place("icon-512.png", lambda: icon(512).save(os.path.join(DIST, "icon-512.png")))
+    place("icon-192.png", lambda: icon(192).save(os.path.join(DIST, "icon-192.png")))
+    place("apple-touch-icon.png", lambda: icon(180, 0).convert("RGB").save(os.path.join(DIST, "apple-touch-icon.png")))
+    place("favicon-32.png", lambda: icon(32).save(os.path.join(DIST, "favicon-32.png")))
+    place("favicon.ico", lambda: icon(64).save(os.path.join(DIST, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48), (64, 64)]))
     print(f"Made images for {n} recipes and the site icons in {DIST}")
 
 main()
