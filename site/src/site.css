@@ -66,7 +66,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-h
 .scale output{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--ink);border:2.5px solid #161616;display:grid;place-items:center;font-weight:700;font-size:1rem}
 .method ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px;max-width:68ch}
 .method p{margin:0;font-size:1.03rem;line-height:1.7}
-.step-n{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.step-n{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.88}
 .keep{margin-top:20px;background:var(--cream);color:var(--ink);border:2.5px dashed #161616;border-radius:22px;padding:16px 18px;max-width:68ch}
 .keep h3{font-size:.95rem;margin-bottom:4px}
 .keep p{margin:0;font-size:.98rem}
@@ -181,3 +181,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 .top .brand{order:0}.top .search{order:1}.top .nav{order:2;margin-left:auto}.top .menu-btn{order:3}
 @media (max-width:1100px){.top .search{order:1;flex:1 1 220px;max-width:none}.top .menu-btn{order:2}.top .nav{order:3;flex-basis:100%;margin-left:0}}
 @media (max-width:640px){.top .menu-btn{order:1;margin-left:auto}.top .search{order:2;flex-basis:100%}.top .nav{order:3}}
+/* dark mode: the menu's account box and counter sit on the dark background, so their text turns off-white */
+@media (prefers-color-scheme:dark){.m-acct,.m-count{color:#fffdf8}.m-acct .m-avatar{color:var(--ink)}}

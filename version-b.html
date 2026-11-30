@@ -502,7 +502,7 @@ footer{border-top:0}
 /* ===================== VERSION B: bold outlines, flat candy colours, chunky type ===================== */
 :root,:root[data-theme="light"]{
   --b-ink:#161616; --b-purple:#a48cf4; --b-orange:#ffc27a; --b-lime:#d8f26e; --b-pink:#f6b2ef; --b-coral:#f2765c; --b-sky:#a6d6f5; --b-white:#fffdf8;
-  --bg:var(--b-purple); --surface:var(--b-white); --ink:var(--b-ink); --muted:#3b3346; --line:var(--b-ink);
+  --bg:var(--b-purple); --surface:var(--b-white); --ink:var(--b-ink); --muted:#2e2838; --line:var(--b-ink);
   --accent:var(--b-ink); --accent-ink:#fff; --accent-soft:var(--b-white);
   --plate:#fffdf8; --plate-rim:#161616; --art-bg:#fffdf8;
   --sh-dark:transparent; --sh-light:transparent; --neu:none; --neu-sm:none; --neu-in:none;
@@ -518,7 +518,7 @@ footer{border-top:0}
   --sh-dark:transparent; --sh-light:transparent}
 
 /* coloured boxes always carry dark ink, in both modes */
-.mh-card,.card,.dial-tile,.menu-panel,.b-ink{--ink:#161616;--muted:#3b3346;--line:#161616;color:#161616}
+.mh-card,.card,.dial-tile,.menu-panel,.b-ink{--ink:#161616;--muted:#2e2838;--line:#161616;color:#161616}
 
 /* type */
 h1,h2,h3,.section-h h3,.mood-pick h1{font-family:var(--display);font-weight:800;letter-spacing:-.01em}
@@ -582,11 +582,11 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .mchip.kchip{background-image:none;box-shadow:none;border:var(--b-line);font-weight:600}
 .mchip.meal-chip{padding:9px 20px}
 .mchip.meal-chip.diet-veg,.chip.diet-veg,.chip.diet-veg:hover{background:#d8f26e;color:#161616}
-.chip.diet-vegan,.chip.diet-vegan:hover{background:#4f9a45;color:#fff}
+.chip.diet-vegan,.chip.diet-vegan:hover{background:#3b7f33;color:#fff}
 .chip.diet-veg[aria-pressed="true"],.chip.diet-vegan[aria-pressed="true"]{background:#161616;color:#fff}
-.mchip.meal-chip.diet-vegan{background:#4f9a45;color:#fff}
+.mchip.meal-chip.diet-vegan{background:#3b7f33;color:#fff}
 .mchip.meal-chip.diet-veg:hover{background:#d8f26e}
-.mchip.meal-chip.diet-vegan:hover{background:#4f9a45}
+.mchip.meal-chip.diet-vegan:hover{background:#3b7f33}
 .mchip.meal-chip.diet-veg[aria-pressed="true"],.mchip.meal-chip.diet-vegan[aria-pressed="true"]{background:#161616;color:#fff}
 .mchip.kchip:hover{box-shadow:3px 3px 0 #161616}
 .mchip.kchip[aria-pressed="true"]{background-color:#161616!important;color:#fff;box-shadow:none}
@@ -594,6 +594,11 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .fav[aria-pressed="true"]{background:var(--b-coral);box-shadow:none}
 .fav[aria-pressed="true"] svg{fill:#161616;stroke:#161616}
 .empty,.keep{border:2.5px dashed var(--b-ink);box-shadow:none;background:var(--b-white);color:#161616}
+.keep{--muted:#3b3346}   /* the leftovers box is cream in both modes, so its heading stays dark */
+.mh-card,.card,.dial-tile{--muted:#2e2838}   /* small grey text on the coloured cards: dark enough on coral and pink too */
+/* dark mode: the menu's account box and counters sit on the dark background, so their text turns off-white */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .m-acct,:root:not([data-theme="light"]) .m-count{color:#fffdf8;--muted:#e7e1f5}}
+:root[data-theme="dark"] .m-acct,:root[data-theme="dark"] .m-count{color:#fffdf8;--muted:#e7e1f5}
 .status{color:var(--ink)}
 
 /* the combined time and calorie box */
@@ -899,8 +904,9 @@ footer{color:var(--ink)}
 
 <script>
 if (window.DADO_PUBLIC) document.documentElement.classList.add("public");
-/* "Hello!" gets a random colour from the palette on every load: a slightly deeper shade in light mode so it stays readable, the pastel itself in dark mode */
-const HELLO = [["#9572dc", "#c3a3f0"], ["#c98a3e", "#efc898"], ["#bf62c9", "#e3a3e8"], ["#d26f55", "#eea48f"], ["#6a7fdb", "#a9b8f0"], ["#c9637f", "#eba2b8"]];
+/* "Hello!" gets a random colour from the palette on every load. It sits on the orange card in both modes, so every
+   colour is deep enough to read on that orange (at least 3:1, the minimum for large text) */
+const HELLO = [["#7a4fd6", "#7a4fd6"], ["#8a5a1c", "#8a5a1c"], ["#b0479a", "#b0479a"], ["#b4472c", "#b4472c"], ["#4a5fd0", "#4a5fd0"], ["#b83a63", "#b83a63"]];
 let helloIdx = -1;
 function pickHello(){
   let i; do { i = Math.floor(Math.random() * HELLO.length); } while (i === helloIdx && HELLO.length > 1);
