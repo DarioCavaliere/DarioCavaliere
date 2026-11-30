@@ -145,7 +145,15 @@ def main():
         ps.style_card(r, ps.load(r["id"]), logo).save(os.path.join(cout, f"{r['slug']}.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
         row = next(x for x in rows if x["Link"].endswith(r["url"]))
         card_rows.append({**row, "Media URL": f"{SITE}/img/pins-card/{r['slug']}.jpg", "Title": (r["title"] + " – easy recipe card")[:100], "Publish date": ""})
-    with open(os.path.join(ROOT, "site", "pins", "daddolo-recipe-cards.csv"), "w", newline="", encoding="utf8") as f:
+    card_csv = os.path.join(ROOT, "site", "pins", "daddolo-recipe-cards.csv")
+    if os.path.exists(card_csv):   # keep the planned schedule and order
+        from urllib.parse import urlparse
+        pth = lambda link: urlparse(link).path
+        prev = {pth(x["Link"]): x for x in csv.DictReader(open(card_csv, encoding="utf8"))}
+        for x in card_rows:
+            if pth(x["Link"]) in prev: x["Publish date"] = prev[pth(x["Link"])].get("Publish date", "")
+        order = list(prev); card_rows.sort(key=lambda x: order.index(pth(x["Link"])) if pth(x["Link"]) in prev else len(order))
+    with open(card_csv, "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=list(card_rows[0].keys())); w.writeheader(); w.writerows(card_rows)
     print(f"{len(card_rows)} recipe-card pins written to {cout}")
 
