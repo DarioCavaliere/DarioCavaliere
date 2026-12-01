@@ -189,6 +189,30 @@
     document.addEventListener("click", e => { if (!form.contains(e.target)) close(); });
   }
 
+  /* ---------- top bar hides while scrolling down, comes back slimmer when scrolling up; ↑ button after one screen ---------- */
+  {
+    const up = document.createElement("button");
+    up.className = "to-top"; up.type = "button"; up.setAttribute("aria-label", "Back to top");
+    up.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+    const smooth = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    up.addEventListener("click", () => window.scrollTo({top: 0, behavior: smooth() ? "smooth" : "auto"}));
+    document.body.appendChild(up);
+    let last = scrollY, ticking = false;
+    const busy = () => !panel.hidden || (top.contains(document.activeElement) && document.activeElement.matches("input"));
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, scrollY), dy = y - last;
+      top.classList.toggle("bar-slim", y > 140);
+      if (y < 140 || busy()) top.classList.remove("bar-hide");
+      else if (dy > 6) top.classList.add("bar-hide");
+      else if (dy < -6) top.classList.remove("bar-hide");
+      if (Math.abs(dy) > 6 || y < 140) last = y;
+      up.classList.toggle("on", y > innerHeight);
+    };
+    addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
+    update();
+  }
+
   // keep signed-in people signed in, and finish an emailed sign-in link, without loading anything for everyone else
   let signedIn = false; try { signedIn = localStorage.getItem(SIGNED) === "1"; } catch {}
   if (signedIn || /[?&](oobCode|apiKey)=/.test(location.search)) startFirebase();

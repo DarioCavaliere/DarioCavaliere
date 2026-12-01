@@ -746,6 +746,23 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* top bar: everything on the right as tall as the search pill (desktop) */
 @media (min-width:901px){#topbar .menu-btn{width:51px;height:51px}#topbar #shareBtn{height:51px;padding-block:0;display:inline-flex;align-items:center}#topbar .menu-btn svg{width:22px;height:22px}}
+/* top bar: stays at the top; slides away while scrolling down, comes back slimmer when scrolling up */
+#topbar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1),padding .2s}
+#topbar.bar-hide{transform:translateY(-115%)}
+#topbar.bar-slim{padding-block:8px}
+#topbar.bar-slim .brand span:last-child{display:none}
+#topbar.bar-slim .brand .logo{height:40px}
+#topbar.bar-slim .menu-btn{width:42px!important;height:42px!important}
+#topbar.bar-slim #shareBtn{height:42px!important}
+#topbar.bar-slim .top-search{height:44px}
+@media (max-width:900px){#topbar.bar-slim{gap:8px 10px}}
+/* back to top */
+.to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;background:var(--b-lime);color:#161616;border:var(--b-line);box-shadow:3px 3px 0 #161616;display:grid;place-items:center;cursor:pointer;padding:0;
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.on{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:24px;height:24px}
+.to-top:active{transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){#topbar,.to-top{transition:none}}
 /* what's in your kitchen */
 .kt-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;margin-top:16px;background:var(--b-pink);border:var(--b-line);border-radius:36px;padding:clamp(20px,4vw,36px);--ink:#161616;--muted:#3b3346;color:#161616}
 @media (max-width:820px){.kt-home{grid-template-columns:minmax(0,1fr)}}
@@ -3671,6 +3688,30 @@ const Hero = (() => {
   new MutationObserver(() => requestAnimationFrame(arm)).observe(document.getElementById("view"), {childList: true});
   addEventListener("hashchange", () => { if (!isHome()){ on = false; io.disconnect(); document.querySelectorAll(".rv").forEach(el => el.classList.remove("rv", "rv-in")); } });
   requestAnimationFrame(arm);
+})();
+/* top bar hides while scrolling down and comes back slimmer when scrolling up; a lime ↑ button appears after one screen */
+(() => {
+  const bar = document.getElementById("topbar"); if (!bar) return;
+  const up = document.createElement("button");
+  up.className = "to-top"; up.type = "button"; up.setAttribute("aria-label", "Back to top");
+  up.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+  up.addEventListener("click", () => window.scrollTo({top: 0, behavior: reduceMotion() ? "auto" : "smooth"}));
+  document.body.appendChild(up);
+  let last = scrollY, ticking = false;
+  const busy = () => !document.getElementById("menuPanel")?.hidden || bar.contains(document.activeElement) && document.activeElement.matches("input");
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY), dy = y - last;
+    bar.classList.toggle("bar-slim", y > 140);
+    if (y < 140 || busy()) bar.classList.remove("bar-hide");
+    else if (dy > 6) bar.classList.add("bar-hide");
+    else if (dy < -6) bar.classList.remove("bar-hide");
+    if (Math.abs(dy) > 6 || y < 140) last = y;
+    up.classList.toggle("on", y > innerHeight);
+  };
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
+  addEventListener("hashchange", () => { bar.classList.remove("bar-hide"); });
+  update();
 })();
 window.addEventListener("hashchange", route);
 /* a search started from the menu on the website's recipe pages arrives as /?q=… */

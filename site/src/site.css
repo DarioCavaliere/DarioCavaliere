@@ -185,3 +185,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (prefers-color-scheme:dark){.m-acct,.m-count{color:#fffdf8}.m-acct .m-avatar{color:var(--ink)}}
 /* Pinterest Save button on recipe pages */
 .btn.pin-save svg{width:20px;height:20px}
+/* top bar: stays at the top; slides away while scrolling down, comes back slimmer when scrolling up */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1),padding .2s}
+.top.bar-hide{transform:translateY(-115%)}
+.top.bar-slim{padding-block:8px}
+.top.bar-slim .brand span{display:none}
+.top.bar-slim .brand img{height:40px}
+.top.bar-slim .menu-btn{width:42px;height:42px}
+.top.bar-slim .search{height:44px}
+@media (max-width:640px){.top.bar-slim .nav{display:none}}
+/* back to top */
+.to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;width:54px;height:54px;border-radius:50%;background:var(--lime);color:#161616;border:var(--line);box-shadow:3px 3px 0 #161616;display:grid;place-items:center;cursor:pointer;padding:0;
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.on{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:24px;height:24px}
+@media (prefers-reduced-motion:reduce){.top,.to-top{transition:none}}
