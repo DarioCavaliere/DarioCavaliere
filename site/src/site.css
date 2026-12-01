@@ -191,3 +191,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 .to-top.on{opacity:1;transform:none;pointer-events:auto}
 .to-top svg{width:24px;height:24px}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+/* one corner radius for every box on the site */
+.panel,.card,.hero,.keep,.menu-panel,.sugg,.faq,.m-acct{border-radius:36px!important}
