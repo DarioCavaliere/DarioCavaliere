@@ -197,18 +197,36 @@
     const smooth = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
     up.addEventListener("click", () => window.scrollTo({top: 0, behavior: smooth() ? "smooth" : "auto"}));
     document.body.appendChild(up);
-    let last = scrollY, ticking = false;
     const busy = () => !panel.hidden || (top.contains(document.activeElement) && document.activeElement.matches("input"));
+    let last = scrollY, ticking = false, full = 0, slim = 0, gapKeep = 0;
+    // the bar's space in the page stays the same when it turns slim (a bottom margin makes up the difference),
+    // so the content below never moves and the bar can't flick between slim and full
+    const measure = () => {
+      const was = top.classList.contains("bar-slim");
+      top.style.marginBottom = ""; top.classList.remove("bar-slim"); full = top.offsetHeight;
+      // the gap between the bar and the content below (margins can merge into it), measured as it really is
+      const next = top.nextElementSibling;
+      if (next && scrollY < 2 && !top.classList.contains("bar-hide")) gapKeep = Math.max(0, next.getBoundingClientRect().top - top.getBoundingClientRect().bottom);
+      const gapBelow = gapKeep;
+      top.classList.add("bar-slim"); slim = top.offsetHeight; top.classList.toggle("bar-slim", was);
+      top.style.setProperty("--slim-gap", Math.max(0, full - slim + gapBelow) + "px");
+    };
     const update = () => {
       ticking = false;
-      const y = Math.max(0, scrollY), dy = y - last;
-      top.classList.toggle("bar-slim", y > 140);
-      if (y < 140 || busy()) top.classList.remove("bar-hide");
-      else if (dy > 6) top.classList.add("bar-hide");
-      else if (dy < -6) top.classList.remove("bar-hide");
-      if (Math.abs(dy) > 6 || y < 140) last = y;
+      const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      const y = Math.min(Math.max(0, scrollY), max), dy = y - last;   // ignore iPhone's bounce past the top and bottom
+      if (y > 160) top.classList.add("bar-slim"); else if (y < 40) top.classList.remove("bar-slim");
+      if (y < 160 || busy()) top.classList.remove("bar-hide");
+      else if (dy > 12) top.classList.add("bar-hide");
+      else if (dy < -12) top.classList.remove("bar-hide");
+      if (Math.abs(dy) > 12 || y < 160) last = y;
       up.classList.toggle("on", y > innerHeight);
     };
+    measure();
+    // measure again once fonts and the logo have loaded; on resize only when the width changes (iPhone resizes as its address bar moves)
+    let lastW = innerWidth;
+    addEventListener("load", measure); if (document.fonts) document.fonts.ready.then(measure);
+    addEventListener("resize", () => { if (innerWidth !== lastW){ lastW = innerWidth; measure(); update(); } });
     addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
     update();
   }

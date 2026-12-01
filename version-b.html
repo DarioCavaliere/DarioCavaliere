@@ -747,9 +747,9 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 /* top bar: everything on the right as tall as the search pill (desktop) */
 @media (min-width:901px){#topbar .menu-btn{width:51px;height:51px}#topbar #shareBtn{height:51px;padding-block:0;display:inline-flex;align-items:center}#topbar .menu-btn svg{width:22px;height:22px}}
 /* top bar: stays at the top; slides away while scrolling down, comes back slimmer when scrolling up */
-#topbar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1),padding .2s}
+#topbar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 #topbar.bar-hide{transform:translateY(-115%)}
-#topbar.bar-slim{padding-block:8px}
+#topbar.bar-slim{padding-block:8px;margin-bottom:var(--slim-gap,0px)}
 #topbar.bar-slim .brand span:last-child{display:none}
 #topbar.bar-slim .brand .logo{height:40px}
 #topbar.bar-slim .menu-btn{width:42px!important;height:42px!important}
@@ -3697,18 +3697,36 @@ const Hero = (() => {
   up.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
   up.addEventListener("click", () => window.scrollTo({top: 0, behavior: reduceMotion() ? "auto" : "smooth"}));
   document.body.appendChild(up);
-  let last = scrollY, ticking = false;
   const busy = () => !document.getElementById("menuPanel")?.hidden || bar.contains(document.activeElement) && document.activeElement.matches("input");
+  let last = scrollY, ticking = false, full = 0, slim = 0, gapKeep = 0;
+  // the bar's space in the page stays the same when it turns slim (a bottom margin makes up the difference),
+  // so the content below never moves and the bar can't flick between slim and full
+  const measure = () => {
+    const was = bar.classList.contains("bar-slim");
+    bar.style.marginBottom = ""; bar.classList.remove("bar-slim"); full = bar.offsetHeight;
+    // the gap between the bar and the content below (margins can merge into it), measured as it really is
+    const next = bar.nextElementSibling;
+      if (next && scrollY < 2 && !bar.classList.contains("bar-hide")) gapKeep = Math.max(0, next.getBoundingClientRect().top - bar.getBoundingClientRect().bottom);
+      const gapBelow = gapKeep;
+    bar.classList.add("bar-slim"); slim = bar.offsetHeight; bar.classList.toggle("bar-slim", was);
+    bar.style.setProperty("--slim-gap", Math.max(0, full - slim + gapBelow) + "px");
+  };
   const update = () => {
     ticking = false;
-    const y = Math.max(0, scrollY), dy = y - last;
-    bar.classList.toggle("bar-slim", y > 140);
-    if (y < 140 || busy()) bar.classList.remove("bar-hide");
-    else if (dy > 6) bar.classList.add("bar-hide");
-    else if (dy < -6) bar.classList.remove("bar-hide");
-    if (Math.abs(dy) > 6 || y < 140) last = y;
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const y = Math.min(Math.max(0, scrollY), max), dy = y - last;   // ignore iPhone's bounce past the top and bottom
+    if (y > 160) bar.classList.add("bar-slim"); else if (y < 40) bar.classList.remove("bar-slim");
+    if (y < 160 || busy()) bar.classList.remove("bar-hide");
+    else if (dy > 12) bar.classList.add("bar-hide");
+    else if (dy < -12) bar.classList.remove("bar-hide");
+    if (Math.abs(dy) > 12 || y < 160) last = y;
     up.classList.toggle("on", y > innerHeight);
   };
+  measure();
+    // measure again once fonts and the logo have loaded; on resize only when the width changes (iPhone resizes as its address bar moves)
+    let lastW = innerWidth;
+    addEventListener("load", measure); if (document.fonts) document.fonts.ready.then(measure);
+    addEventListener("resize", () => { if (innerWidth !== lastW){ lastW = innerWidth; measure(); update(); } });
   addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
   addEventListener("hashchange", () => { bar.classList.remove("bar-hide"); });
   update();

@@ -186,9 +186,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* Pinterest Save button on recipe pages */
 .btn.pin-save svg{width:20px;height:20px}
 /* top bar: stays at the top; slides away while scrolling down, comes back slimmer when scrolling up */
-.top{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1),padding .2s}
+.top{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -40px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .top.bar-hide{transform:translateY(-115%)}
-.top.bar-slim{padding-block:8px}
+.top.bar-slim{padding-block:8px;margin-bottom:var(--slim-gap,0px)}
 .top.bar-slim .brand span{display:none}
 .top.bar-slim .brand img{height:40px}
 .top.bar-slim .menu-btn{width:42px;height:42px}
