@@ -353,7 +353,8 @@ footer{border-top:1.5px solid var(--line)}
 .brand .h1like{font-size:2.1rem!important;line-height:1;letter-spacing:.01em;color:#9572dc}
 .mood-pick h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;letter-spacing:-.03em;max-width:20ch}
 .mood-chips{display:flex;flex-wrap:wrap;gap:10px}
-.mood-count{margin:16px 0 0;font-size:.95rem}.mood-count b{font-family:var(--display);font-size:1.15rem}.mood-hint{opacity:.85;font-size:.88rem}
+.mood-count{margin:16px 0 0;font-size:.95rem;line-height:1.55;min-height:48px;box-sizing:content-box}.mood-count b{line-height:1}
+@media (max-width:640px){.mood-count{min-height:72px}}   /* room for two lines, so the boxes don't grow as the count changes */.mood-count b{font-family:var(--display);font-size:1.15rem;line-height:1}.mood-hint{opacity:.85;font-size:.88rem}
 .mchip{display:inline-flex;align-items:center;gap:10px;background:var(--accent-soft);border:0;border-radius:999px;padding:5px 18px 5px 5px;cursor:pointer;color:var(--ink);font-size:.95rem;transition:background .2s,color .2s}
 .mchip svg{width:34px;height:34px}
 .mchip:hover{background:var(--line)}
@@ -442,7 +443,7 @@ footer{border-top:0}
 .dial-name{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
 .dial-name svg{width:16px;height:16px}
 .dial:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
-.combo-result{margin:0;text-align:center;font-size:1.02rem;color:var(--muted)}
+.combo-result{margin:0;text-align:center;font-size:1.02rem;color:var(--muted);min-height:64px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:2px}
 .combo-result b{font-size:2rem;font-weight:600;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums;vertical-align:-2px}
 /* page-load entrance: boxes fade in and rise a little, one after another (first load only) */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -2262,6 +2263,7 @@ function dialWords(){
   if (dialOn("kcal") && !dialAny("kcal")) parts.push(`under ${c} kcal`);
   return parts;
 }
+const dialShort = () => { const p = []; if (dialOn("time") && !dialAny("time")) p.push(`≤ ${state.dial.time} min`); if (dialOn("kcal") && !dialAny("kcal")) p.push(`≤ ${state.dial.kcal} kcal`); return p.join(" · "); };
 function paintDialResults(){
   ["time", "kcal"].forEach(k => { const w = document.getElementById("wrap-" + k); if (w) w.toggleAttribute("data-off", !dialOn(k)); });
   document.querySelectorAll(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", b.dataset.mode === state.dialMode));
@@ -2275,9 +2277,9 @@ function paintDialResults(){
     const what = state.dialMode === "both" ? (dialAny("time") && dialAny("kcal") ? "in total" : `${tPart}${dialAny("kcal") ? "" : ` and ${cPart}`}`)
       : state.dialMode === "time" ? (dialAny("time") ? "with any cooking time" : `ready in ${t} minutes or less`)
       : (dialAny("kcal") ? "with any calories" : `under ${c} kcal per serving`);
-    if (res) res.innerHTML = !n ? `No dishes ${esc(what)} yet. Turn a dial up a little.`
-      : dialAny("time") && dialAny("kcal") ? `<b>${n}</b> dishes in total. Turn a dial to find what fits your time and calories`
-      : `<b>${n}</b> dish${n === 1 ? "" : "es"} ${esc(what)}`;
+    if (res) res.innerHTML = !n ? `No dishes fit. Turn a dial up a little`
+      : !dialShort() ? `<b>${n}</b> dishes · turn a dial to filter`
+      : `<b>${n}</b> dish${n === 1 ? "" : "es"} · ${esc(dialShort())}`;
     if (count){ count.className = "mood-count mood-hint"; count.innerHTML = `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`; }
     if (!box) return;
     const shown = state.timeAll ? list : list.slice(0, 6);
@@ -2293,9 +2295,9 @@ function paintDialResults(){
   else list.splice(0, list.length, ...mainFirst(list));
   const label = [sel.title, ...words].join(" · ");
   const dishes = x => `dish${x === 1 ? "" : "es"}`;
-  if (res) res.innerHTML = !useDials ? `Turn a dial to narrow these <b>${base.length}</b> ${dishes(base.length)} by time or calories`
-    : n ? `<b>${n}</b> ${dishes(n)} match your moods${words.length ? `, ${esc(words.join(" and "))}` : ""}` : `No dishes fit your moods ${esc(words.join(" and "))}. Turn a dial up a little.`;
-  if (count){ count.className = "mood-count"; count.innerHTML = `<b>${n}</b> ${dishes(n)} match${state.moods.size > 1 || words.length ? `: ${esc(label)}` : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button>`; }
+  if (res) res.innerHTML = !useDials ? `<b>${base.length}</b> ${dishes(base.length)} · turn a dial to narrow`
+    : n ? `<b>${n}</b> ${dishes(n)} · ${esc(dialShort())}` : `No dishes fit. Turn a dial up a little`;
+  if (count){ count.className = "mood-count"; count.innerHTML = `<b>${n}</b> ${dishes(n)} match${n === 1 ? "es" : ""}${state.moods.size > 1 || words.length ? `: ${esc(label)}` : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button>`; }
   if (box) box.innerHTML = `<div class="section-h"><h3>${esc(label)}</h3><span>${n} ${dishes(n)}${sel.kitchen ? ` · <a href="#k-${sel.kitchen}">Open the kitchen</a>` : ""} · <button class="linkish" type="button" id="clearAll">Clear all</button></span></div>
     <div class="grid">${n ? list.map(cardHTML).join("") : `<div class="empty">${useDials && base.length ? "Nothing fits these moods with the dials where they are. Turn a dial up a little." : state.moods.size > 1 ? "No dish matches all of these yet. Try removing one." : `Nothing fits that mood yet. <a href="#share">Add your recipe.</a>`}</div>`}</div>`;
   const sm = document.getElementById("seeMood"); if (sm) sm.onclick = () => box && box.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"});
@@ -2334,7 +2336,12 @@ function initDial(k){
   };
   knob.addEventListener("keydown", e => {
     const big = d.step * 4, map = {ArrowRight:d.step, ArrowUp:d.step, ArrowLeft:-d.step, ArrowDown:-d.step, PageUp:big, PageDown:-big};
-    if (e.key in map){ e.preventDefault(); set(state.dial[k] + map[e.key]); }
+    if (e.key in map){
+      e.preventDefault(); let v = state.dial[k] + map[e.key];
+      if (v > d.max) v = state.dial[k] >= d.max ? d.min : d.max;      // loop round, like turning the ring
+      else if (v < d.min) v = state.dial[k] <= d.min ? d.max : d.min;
+      set(v);
+    }
     else if (e.key === "Home"){ e.preventDefault(); set(d.min); }
     else if (e.key === "End"){ e.preventDefault(); set(d.max); }
   });
@@ -2342,8 +2349,7 @@ function initDial(k){
     const b = knob.getBoundingClientRect(), x = e.clientX - (b.left + b.width / 2), y = e.clientY - (b.top + b.height / 2);
     let a = Math.atan2(x, -y) * 180 / Math.PI; if (a < 0) a += 360;
     let v = d.min + a / 360 * (d.max - d.min);
-    // don't jump across the top of the ring: stop at the ends instead
-    if (Math.abs(v - state.dial[k]) > (d.max - d.min) / 2) v = state.dial[k] > (d.min + d.max) / 2 ? d.max : d.min;
+    // the ring has no end: turning on past "No limit" carries on from the start, and back again
     set(v);
   };
   // iPhone only allows a tap at touch-down and lift-off, not while the finger slides, so tap there too
