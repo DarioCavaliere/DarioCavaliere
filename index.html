@@ -313,7 +313,7 @@ footer{border-top:1.5px solid var(--line)}
   .top-pair > .mh-card{display:flex;flex-direction:column;justify-content:center}
   .top-pair > .dial-tile{margin:0;justify-content:center}
   .top-pair .combo-dials{flex-wrap:nowrap;gap:18px}
-  .top-pair .dial{width:min(185px,15vw)}
+  .top-pair .dial{width:clamp(170px,16vw,200px)}
 }
 .combo-results{margin-top:22px}
 .top{flex-wrap:nowrap}
@@ -486,6 +486,12 @@ footer{border-top:0}
 .orb-unit{font-size:.72rem;opacity:.8}
 .orb-val{display:flex;justify-content:center;align-items:center;min-height:1em}
 .orb-inf{width:1.45em;height:.72em;display:block}
+/* the text inside a dial scales with the dial, so it always stays inside the circle */
+.dial{container-type:inline-size}
+.dial-orb{padding:0 10%;box-sizing:border-box}
+.orb-cap{font-size:clamp(.5rem,5.2cqi,.66rem)!important;letter-spacing:.14em!important;white-space:nowrap}
+.orb-unit{font-size:clamp(.56rem,6.4cqi,.78rem)!important;white-space:nowrap}
+.orb-val{font-size:clamp(1.6rem,21cqi,2.9rem)!important}
 .dial-count{color:var(--muted);opacity:1}
 .dial-tile .neu-range{max-width:320px;background:linear-gradient(90deg,var(--o2),var(--o3)) 0 0/var(--p) 100% no-repeat,var(--bg);box-shadow:var(--neu-in)}
 .dial-tile .neu-range::-webkit-slider-thumb{background:var(--bg);box-shadow:0 0 0 3px var(--o2),3px 3px 8px var(--sh-dark),-3px -3px 8px var(--sh-light)}
