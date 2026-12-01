@@ -308,6 +308,14 @@ footer{border-top:1.5px solid var(--line)}
 
 .mh-card{background:var(--surface);border-radius:32px;padding:clamp(22px,4vw,44px);min-width:0}
 .mood-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
+@media (min-width:980px){
+  .top-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;gap:20px}
+  .top-pair > .mh-card{display:flex;flex-direction:column;justify-content:center}
+  .top-pair > .dial-tile{margin:0;justify-content:center}
+  .top-pair .combo-dials{flex-wrap:nowrap;gap:18px}
+  .top-pair .dial{width:min(185px,15vw)}
+}
+.combo-results{margin-top:22px}
 .top{flex-wrap:nowrap}
 .top .brand{flex:none}
 .top-search{flex:1 1 auto;max-width:520px;margin-inline:auto}
@@ -2041,8 +2049,7 @@ function healthyRank(r){
 const courseW = r => r.category === "Mains" ? 0 : (r.category === "Desserts" || r.category === "Baking") ? 2 : 1;
 const mainFirst = list => list.map((r, i) => [r, i]).sort((a, b) => courseW(a[0]) - courseW(b[0]) || a[1] - b[1]).map(x => x[0]);
 const MOODS = [
-  {key:"cosy",    label:"Cosy",        shape:"circle",   color:"#dccdf7", pos:[2,4,36,-6],  hint:"warm soups and slow dishes",   title:"Cosy dishes for a slow evening", test:r => r.category === "Soups" || (r.category === "Mains" && r.time >= 35)},
-  {key:"curious", label:"Curious",     shape:"swirl",    color:"#c3a3f0", pos:[58,0,32,8],  hint:"something new to try",         title:"Something new to try",           test:r => r.cuisine === "middleeast" || r.cuisine === "japanese"},
+  {key:"cosy",    label:"A warm hug",        shape:"circle",   color:"#dccdf7", pos:[2,4,36,-6],  hint:"warm soups and slow dishes",   title:"A warm hug: comforting dishes", test:r => r.category === "Soups" || (r.category === "Mains" && r.time >= 35)},
   {key:"hungry",  label:"Starving",    shape:"square",   color:"#efc898", pos:[62,30,30,10], hint:"big, filling plates",         title:"Big plates for big appetites",   test:r => r.category === "Mains" && r.serves >= 4},
   {key:"quick",   label:"In a rush",   shape:"bolt",     color:"#f5dcb8", pos:[34,28,28,-4], hint:"ready in 25 minutes or less", title:"Ready in 25 minutes or less",    test:r => r.time > 0 && r.time <= 25},
   {key:"sweet",   label:"Sweet tooth", shape:"round",    color:"#e3a3e8", pos:[0,44,30,4],  hint:"desserts and bakes",           title:"Desserts and bakes",             test:r => r.category === "Desserts" || r.category === "Baking"},
@@ -2147,22 +2154,18 @@ function renderHome(){
   const healthy = all.filter(r => r.healthy);
   const picksShown = state.picks.map(id => byId.get(id)).filter(Boolean).slice(0, cols * pickRows);
   view.innerHTML = `
-    <section class="mood-hero">
+    <section class="mood-hero top-pair">
       <section class="mh-card mood-pick" id="moods">
         <span class="eyebrow-s">${esc(today)}</span>
         <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> What are you in the mood for today?</h1>
         <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div>
         <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${m.label}</button>`).join("")}</div>
         <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
-        ${moodSel ? `<p class="mood-count" aria-live="polite"><b>${moodList.length}</b> dish${moodList.length === 1 ? "" : "es"} match${moodList.length === 1 ? "es" : ""}${state.moods.size > 1 ? " all your choices" : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button></p>` : `<p class="mood-count mood-hint">Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.</p>`}
+        <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`}</p>
       </section>
-    </section>
-    ${moodSel ? `<section class="mood-results" id="moodResults"><div class="section-h"><h3>${esc(moodSel.title)}</h3><span>${moodList.length} dish${moodList.length === 1 ? "" : "es"}${moodSel.kitchen ? ` · <a href="#k-${moodSel.kitchen}">Open the kitchen</a>` : ""} · <button class="linkish" type="button" id="clearMood">Clear</button></span></div>
-      <div class="grid">${moodList.length ? moodList.map(cardHTML).join("") : `<div class="empty">${state.moods.size > 1 ? "No dish matches all of these yet. Try removing one." : `Nothing fits that mood yet. <a href="#share">Add your recipe.</a>`}</div>`}</div></section>` : ""}
-    <section class="bento">
       ${timerTileHTML()}
     </section>
-    <section id="timeResults" class="mood-results"></section>
+    <section id="comboResults" class="mood-results combo-results"></section>
     ${kitHomeHTML()}
     <div class="section-h"><h3>Chef's picks</h3><span>A fresh mix from every kitchen on each visit</span></div>
     <div class="grid">${picksShown.map(cardHTML).join("")}</div>
@@ -2187,9 +2190,8 @@ function renderHome(){
     const k = b.dataset.mood; state.moods.has(k) ? state.moods.delete(k) : state.moods.add(k);
     renderHome();   // results update below; no jump, so more chips can be combined
   }));
-  const sm = document.getElementById("seeMood"); if (sm) sm.onclick = () => { const res = document.getElementById("moodResults"); if (res) res.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"}); };
-  const cm2 = document.getElementById("clearMood2"); if (cm2) cm2.onclick = () => { state.moods.clear(); renderHome(); };
-  const cm = document.getElementById("clearMood"); if (cm) cm.onclick = () => { state.moods.clear(); renderHome(); };
+
+
   initTimer();
 }
 /* ---------- dials: how much time and how many calories (knob + slider), filtering one shared list ---------- */
@@ -2253,22 +2255,52 @@ function dialMatches(){
   return allRecipes().filter(r => (!dialOn("time") || DIALS.time.fit(r, t)) && (!dialOn("kcal") || DIALS.kcal.fit(r, c)))
     .sort((a, b) => courseW(a) - courseW(b) || (dialOn("time") ? b.time - a.time : 0) || kcal(a) - kcal(b) || a.title.localeCompare(b.title));
 }
+/* one result list for the moods box and the dials. With chips chosen, the chips decide the dishes and the dials narrow
+   them further once they've been turned (so a fresh "Sweet tooth" still shows the long bakes). With no chips, the dials work alone. */
+const dialFit = r => (!dialOn("time") || DIALS.time.fit(r, state.dial.time)) && (!dialOn("kcal") || DIALS.kcal.fit(r, state.dial.kcal));
+function dialWords(){
+  const t = state.dial.time, c = state.dial.kcal, parts = [];
+  if (dialOn("time") && !dialAny("time")) parts.push(`ready in ${t} min`);
+  if (dialOn("kcal") && !dialAny("kcal")) parts.push(`under ${c} kcal`);
+  return parts;
+}
 function paintDialResults(){
-  const t = state.dial.time, c = state.dial.kcal, list = dialMatches(), n = list.length;
-  const tPart = dialAny("time") ? "with any cooking time" : `ready in ${t} min`;
-  const cPart = dialAny("kcal") ? "any calories" : `under ${c} kcal`;
-  const what = state.dialMode === "both" ? (dialAny("time") && dialAny("kcal") ? "in total" : `${tPart}${dialAny("kcal") ? "" : ` and ${cPart}`}`)
-    : state.dialMode === "time" ? (dialAny("time") ? "with any cooking time" : `ready in ${t} minutes or less`)
-    : (dialAny("kcal") ? "with any calories" : `under ${c} kcal per serving`);
-  const res = document.getElementById("comboResult");
-  if (res) res.innerHTML = n ? `<b>${n}</b> dish${n === 1 ? "" : "es"} ${esc(what)}` : `No dishes ${esc(what)} yet. Turn a dial up a little.`;
   ["time", "kcal"].forEach(k => { const w = document.getElementById("wrap-" + k); if (w) w.toggleAttribute("data-off", !dialOn(k)); });
   document.querySelectorAll(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", b.dataset.mode === state.dialMode));
-  const box = document.getElementById("timeResults"); if (!box) return;
-  const shown = state.timeAll ? list : list.slice(0, 6);   // at most 6 under the dials, to keep the page short
-  box.innerHTML = n ? `<div class="grid">${shown.map(cardHTML).join("")}</div>
-    ${n > 6 ? `<div class="look-actions"><button class="btn" type="button" id="timeAll">${state.timeAll ? "Show fewer" : `Show all ${n}`}</button></div>` : ""}` : "";
-  const ta = document.getElementById("timeAll"); if (ta) ta.onclick = () => { const was = state.timeAll; state.timeAll = !state.timeAll; paintDialResults(); if (was) box.scrollIntoView({block: "nearest", behavior: "smooth"}); };
+  const sel = moodSelection(), res = document.getElementById("comboResult"), count = document.getElementById("moodCount"), box = document.getElementById("comboResults");
+  const t = state.dial.time, c = state.dial.kcal;
+  if (!sel){
+    // dials on their own, as before: at most 6 dishes, with "Show all"
+    const list = dialMatches(), n = list.length;
+    const tPart = dialAny("time") ? "with any cooking time" : `ready in ${t} min`;
+    const cPart = dialAny("kcal") ? "any calories" : `under ${c} kcal`;
+    const what = state.dialMode === "both" ? (dialAny("time") && dialAny("kcal") ? "in total" : `${tPart}${dialAny("kcal") ? "" : ` and ${cPart}`}`)
+      : state.dialMode === "time" ? (dialAny("time") ? "with any cooking time" : `ready in ${t} minutes or less`)
+      : (dialAny("kcal") ? "with any calories" : `under ${c} kcal per serving`);
+    if (res) res.innerHTML = n ? `<b>${n}</b> dish${n === 1 ? "" : "es"} ${esc(what)}` : `No dishes ${esc(what)} yet. Turn a dial up a little.`;
+    if (count){ count.className = "mood-count mood-hint"; count.innerHTML = `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`; }
+    if (!box) return;
+    const shown = state.timeAll ? list : list.slice(0, 6);
+    box.innerHTML = n ? `<div class="grid">${shown.map(cardHTML).join("")}</div>
+      ${n > 6 ? `<div class="look-actions"><button class="btn" type="button" id="timeAll">${state.timeAll ? "Show fewer" : `Show all ${n}`}</button></div>` : ""}` : "";
+    const ta = document.getElementById("timeAll"); if (ta) ta.onclick = () => { const was = state.timeAll; state.timeAll = !state.timeAll; paintDialResults(); if (was) box.scrollIntoView({block: "nearest", behavior: "smooth"}); };
+    return;
+  }
+  // chips chosen: chips first, then the dials if they've been used
+  const base = allRecipes().filter(sel.test), useDials = !!state.dialTouched, words = useDials ? dialWords() : [];
+  const list = useDials ? base.filter(dialFit) : base.slice(), n = list.length;
+  if (sel.rank) list.sort((a, b) => (courseW(a) === 2) - (courseW(b) === 2) || sel.rank(b) - sel.rank(a) || courseW(a) - courseW(b));
+  else list.splice(0, list.length, ...mainFirst(list));
+  const label = [sel.title, ...words].join(" · ");
+  const dishes = x => `dish${x === 1 ? "" : "es"}`;
+  if (res) res.innerHTML = !useDials ? `Turn a dial to narrow these <b>${base.length}</b> ${dishes(base.length)} by time or calories`
+    : n ? `<b>${n}</b> ${dishes(n)} match your moods${words.length ? `, ${esc(words.join(" and "))}` : ""}` : `No dishes fit your moods ${esc(words.join(" and "))}. Turn a dial up a little.`;
+  if (count){ count.className = "mood-count"; count.innerHTML = `<b>${n}</b> ${dishes(n)} match${state.moods.size > 1 || words.length ? `: ${esc(label)}` : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button>`; }
+  if (box) box.innerHTML = `<div class="section-h"><h3>${esc(label)}</h3><span>${n} ${dishes(n)}${sel.kitchen ? ` · <a href="#k-${sel.kitchen}">Open the kitchen</a>` : ""} · <button class="linkish" type="button" id="clearAll">Clear all</button></span></div>
+    <div class="grid">${n ? list.map(cardHTML).join("") : `<div class="empty">${useDials && base.length ? "Nothing fits these moods with the dials where they are. Turn a dial up a little." : state.moods.size > 1 ? "No dish matches all of these yet. Try removing one." : `Nothing fits that mood yet. <a href="#share">Add your recipe.</a>`}</div>`}</div>`;
+  const sm = document.getElementById("seeMood"); if (sm) sm.onclick = () => box && box.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"});
+  const c2 = document.getElementById("clearMood2"); if (c2) c2.onclick = () => { state.moods.clear(); renderHome(); };
+  const ca = document.getElementById("clearAll"); if (ca) ca.onclick = () => { state.moods.clear(); state.dialTouched = false; state.dialMode = "both"; state.dial = {time: DIALS.time.def, kcal: DIALS.kcal.def}; renderHome(); };
 }
 /* touch feedback while turning a dial: a light tap on every step, a firmer one at either end.
    Android uses the vibration API; iPhone (Safari 18+) gets its tap from toggling a hidden switch. */
@@ -2295,6 +2327,7 @@ function initDial(k){
   const d = DIALS[k], knob = document.getElementById("dial-" + k); if (!knob) return;
   const set = v => {
     if (!dialOn(k)) state.dialMode = "both";   // using a switched-off dial turns it back on
+    state.dialTouched = true;                  // from now on the dials also narrow the mood results
     v = Math.round(Math.min(d.max, Math.max(d.min, v)) / d.step) * d.step;
     if (v !== state.dial[k]) { state.dial[k] = v; paintDial(k); dialTick(k, v === d.min || v === d.max); }
     paintDialResults();
@@ -2321,7 +2354,7 @@ function initDial(k){
 }
 function initTimer(){
   initDial("time"); initDial("kcal");
-  document.querySelectorAll(".seg [data-mode]").forEach(b => b.addEventListener("click", () => { state.dialMode = b.dataset.mode; paintDialResults(); }));
+  document.querySelectorAll(".seg [data-mode]").forEach(b => b.addEventListener("click", () => { state.dialMode = b.dataset.mode; state.dialTouched = true; paintDialResults(); }));
   paintDialResults();
 }
 const timerTileHTML = comboHTML;
