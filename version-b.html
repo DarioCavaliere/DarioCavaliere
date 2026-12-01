@@ -2196,9 +2196,9 @@ function renderHome(){
 }
 /* ---------- dials: how much time and how many calories (knob + slider), filtering one shared list ---------- */
 const DIALS = {
-  time: {min:10, max:120, step:5, def:30, unit:"min", word:"minutes", cap:"Ready in", long:"minutes", label:"How much time do you have?", icon:() => ICON.clock, cls:"d-time", aria:"Minutes you have to cook",
+  time: {min:10, max:120, step:5, def:120, unit:"min", word:"minutes", cap:"Ready in", long:"minutes", label:"How much time do you have?", icon:() => ICON.clock, cls:"d-time", aria:"Minutes you have to cook",
          fit:(r, v) => v >= 120 || (Number(r.time) > 0 && r.time <= v), none:"Nothing that quick yet", ok:n => `${n} dish${n === 1 ? "" : "es"} ready in time`},
-  kcal: {min:100, max:1200, step:50, def:600, unit:"kcal", word:"kcal", cap:"Up to", long:"kcal / serving", label:"How many calories per serving?", icon:() => ICON.flame, cls:"d-kcal", aria:"Maximum calories per serving",
+  kcal: {min:100, max:1200, step:50, def:1200, unit:"kcal", word:"kcal", cap:"Up to", long:"kcal / serving", label:"How many calories per serving?", icon:() => ICON.flame, cls:"d-kcal", aria:"Maximum calories per serving",
          fit:(r, v) => v >= 1200 || (kcal(r) > 0 && kcal(r) <= v), none:"Nothing that light yet", ok:n => `${n} dish${n === 1 ? "" : "es"} at or under`}
 };
 state.dial = state.dial || {time: DIALS.time.def, kcal: DIALS.kcal.def};
@@ -2255,8 +2255,8 @@ function dialMatches(){
   return allRecipes().filter(r => (!dialOn("time") || DIALS.time.fit(r, t)) && (!dialOn("kcal") || DIALS.kcal.fit(r, c)))
     .sort((a, b) => courseW(a) - courseW(b) || (dialOn("time") ? b.time - a.time : 0) || kcal(a) - kcal(b) || a.title.localeCompare(b.title));
 }
-/* one result list for the moods box and the dials. With chips chosen, the chips decide the dishes and the dials narrow
-   them further once they've been turned (so a fresh "Sweet tooth" still shows the long bakes). With no chips, the dials work alone. */
+/* one result list for the moods box and the dials. Both dials start at "No limit", so they hide nothing until turned;
+   then they narrow the chip results too. With no chips, the dials work alone. */
 const dialFit = r => (!dialOn("time") || DIALS.time.fit(r, state.dial.time)) && (!dialOn("kcal") || DIALS.kcal.fit(r, state.dial.kcal));
 function dialWords(){
   const t = state.dial.time, c = state.dial.kcal, parts = [];
@@ -2277,7 +2277,9 @@ function paintDialResults(){
     const what = state.dialMode === "both" ? (dialAny("time") && dialAny("kcal") ? "in total" : `${tPart}${dialAny("kcal") ? "" : ` and ${cPart}`}`)
       : state.dialMode === "time" ? (dialAny("time") ? "with any cooking time" : `ready in ${t} minutes or less`)
       : (dialAny("kcal") ? "with any calories" : `under ${c} kcal per serving`);
-    if (res) res.innerHTML = n ? `<b>${n}</b> dish${n === 1 ? "" : "es"} ${esc(what)}` : `No dishes ${esc(what)} yet. Turn a dial up a little.`;
+    if (res) res.innerHTML = !n ? `No dishes ${esc(what)} yet. Turn a dial up a little.`
+      : dialAny("time") && dialAny("kcal") ? `<b>${n}</b> dishes in total. Turn a dial to find what fits your time and calories`
+      : `<b>${n}</b> dish${n === 1 ? "" : "es"} ${esc(what)}`;
     if (count){ count.className = "mood-count mood-hint"; count.innerHTML = `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`; }
     if (!box) return;
     const shown = state.timeAll ? list : list.slice(0, 6);
@@ -2287,8 +2289,8 @@ function paintDialResults(){
     return;
   }
   // chips chosen: chips first, then the dials if they've been used
-  const base = allRecipes().filter(sel.test), useDials = !!state.dialTouched, words = useDials ? dialWords() : [];
-  const list = useDials ? base.filter(dialFit) : base.slice(), n = list.length;
+  const base = allRecipes().filter(sel.test), words = dialWords(), useDials = words.length > 0;
+  const list = base.filter(dialFit), n = list.length;
   if (sel.rank) list.sort((a, b) => (courseW(a) === 2) - (courseW(b) === 2) || sel.rank(b) - sel.rank(a) || courseW(a) - courseW(b));
   else list.splice(0, list.length, ...mainFirst(list));
   const label = [sel.title, ...words].join(" · ");
