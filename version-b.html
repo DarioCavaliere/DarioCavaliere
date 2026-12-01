@@ -615,6 +615,13 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .seg{background:#fff;border:var(--b-line);box-shadow:none;padding:4px}
 .seg button{color:#161616;font-weight:600}
 .seg button[aria-checked="true"]{background:#161616;color:#fff;box-shadow:none}
+/* the question and the Both / Time / Calories / None switch, centred in the box; the switch always fits on one line */
+.combo-head{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.combo-head .t-label{align-self:center;justify-content:center;display:block}.combo-head .t-label svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+.seg{max-width:100%}
+@media (max-width:460px){.seg button{padding:8px 12px;font-size:.84rem}}
+@media (max-width:640px){.combo-result{min-height:78px}}
+@media (max-width:360px){.seg button{padding:7px 9px;font-size:.8rem}}
 .dial{background:#fff;border:var(--b-line);box-shadow:none}
 .dial-wrap.d-time{--o1:#ffc27a;--o2:#ffc27a;--o3:#f2765c;--orb-ink:#161616}
 .dial-wrap.d-kcal{--o1:#f6b2ef;--o2:#f6b2ef;--o3:#a48cf4;--orb-ink:#161616}
@@ -2232,7 +2239,7 @@ function dialBlock(k){
     </div>`;
 }
 function comboHTML(){
-  const opts = [["both", "Both"], ["time", "Time"], ["kcal", "Calories"]];
+  const opts = [["both", "Both"], ["time", "Time"], ["kcal", "Calories"], ["none", "None"]];   // None: both dials off, nothing filtered
   return `<div class="tile dial-tile combo">
       <div class="combo-head">
         <span class="t-label">${ICON.clock} How much time and how many calories?</span>
@@ -2279,7 +2286,8 @@ function paintDialResults(){
     const what = state.dialMode === "both" ? (dialAny("time") && dialAny("kcal") ? "in total" : `${tPart}${dialAny("kcal") ? "" : ` and ${cPart}`}`)
       : state.dialMode === "time" ? (dialAny("time") ? "with any cooking time" : `ready in ${t} minutes or less`)
       : (dialAny("kcal") ? "with any calories" : `under ${c} kcal per serving`);
-    if (res) res.innerHTML = !n ? `No dishes fit. Turn a dial up a little`
+    if (res) res.innerHTML = state.dialMode === "none" ? `<b>${n}</b> dishes · dials off`
+      : !n ? `No dishes fit. Turn a dial up a little`
       : !dialShort() ? `<b>${n}</b> dishes · turn a dial to filter`
       : `<b>${n}</b> dish${n === 1 ? "" : "es"} · ${esc(dialShort())}`;
     if (count){ count.className = "mood-count mood-hint"; count.innerHTML = `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`; }
@@ -2297,7 +2305,8 @@ function paintDialResults(){
   else list.splice(0, list.length, ...mainFirst(list));
   const label = [sel.title, ...words].join(" · ");
   const dishes = x => `dish${x === 1 ? "" : "es"}`;
-  if (res) res.innerHTML = !useDials ? `<b>${base.length}</b> ${dishes(base.length)} · turn a dial to narrow`
+  if (res) res.innerHTML = state.dialMode === "none" ? `<b>${n}</b> ${dishes(n)} · dials off`
+    : !useDials ? `<b>${base.length}</b> ${dishes(base.length)} · turn a dial to narrow`
     : n ? `<b>${n}</b> ${dishes(n)} · ${esc(dialShort())}` : `No dishes fit. Turn a dial up a little`;
   if (count){ count.className = "mood-count"; count.innerHTML = `<b>${n}</b> ${dishes(n)} match${n === 1 ? "es" : ""}${state.moods.size > 1 || words.length ? `: ${esc(label)}` : ""} · <button class="linkish" type="button" id="seeMood">See them ↓</button> · <button class="linkish" type="button" id="clearMood2">Clear</button>`; }
   if (box) box.innerHTML = `<div class="section-h"><h3>${esc(label)}</h3><span>${n} ${dishes(n)}${sel.kitchen ? ` · <a href="#k-${sel.kitchen}">Open the kitchen</a>` : ""} · <button class="linkish" type="button" id="clearAll">Clear all</button></span></div>
