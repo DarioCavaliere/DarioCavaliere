@@ -644,6 +644,8 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .dotd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dotd-meta{font-family:var(--mono);font-size:.82rem;color:#2e2838}
 .dotd-go{pointer-events:none}
+.dotd-late{display:none}
+@media (max-width:979px){.dotd-moved .top-side > .dotd{display:none}.dotd-moved .dotd-late{display:block;margin-top:16px}}
 /* one corner radius for every box on the site */
 .mh-card,.dial-tile,.tile,.card,.panel,.kt-home,.kitchen,.sl-panel,.sl-rec,.hero-box,.look-art.look-box,.menu-panel,.empty,.keep,.form,.dotd{border-radius:36px!important}
 @media (max-width:360px){.seg button{padding:7px 9px;font-size:.8rem}}
@@ -1049,6 +1051,7 @@ const PHOTOS = {
   "x-brownies": {src:"assets/food/x-brownies.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
   "me-hummus": {src:"assets/food/me-hummus.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
   "h-oyakodon": {src:"assets/food/h-oyakodon.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
+  "h-tamago-sando": {src:"assets/food/h-tamago-sando.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
   "r-polpettine-verde": {src:"assets/food/r-polpettine-verde.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
   "r-torta-salmone": {src:"assets/food/r-torta-salmone.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
   "m-chilaquiles": {src:"assets/food/m-chilaquiles.webp", w:480, h:480, cx:240, cy:240, rx:240, ry:240},
@@ -2341,10 +2344,19 @@ function dialWords(){
   return parts;
 }
 const dialShort = () => { const p = []; if (dialOn("time") && !dialAny("time")) p.push(`≤ ${state.dial.time} min`); if (dialOn("kcal") && !dialAny("kcal")) p.push(`≤ ${state.dial.kcal} kcal`); return p.join(" · "); };
+// on phones, once someone picks a chip or turns a dial, the dish of the day moves below the results
+function placeDotd(active, box){
+  let late = document.getElementById("dotdLate");
+  document.body.classList.toggle("dotd-moved", active);
+  if (!active || !box){ if (late) late.remove(); return; }
+  if (!late){ const html = dishOfDayHTML(); if (!html) return; late = document.createElement("div"); late.id = "dotdLate"; late.className = "dotd-late"; late.innerHTML = html; }
+  if (box.nextElementSibling !== late) box.after(late);
+}
 function paintDialResults(){
   ["time", "kcal"].forEach(k => { const w = document.getElementById("wrap-" + k); if (w) w.toggleAttribute("data-off", !dialOn(k)); });
   document.querySelectorAll(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", b.dataset.mode === state.dialMode));
   const sel = moodSelection(), res = document.getElementById("comboResult"), count = document.getElementById("moodCount"), box = document.getElementById("comboResults");
+  placeDotd(!!sel || !!dialShort(), box);
   const t = state.dial.time, c = state.dial.kcal;
   if (!sel){
     // dials on their own, as before: at most 6 dishes, with "Show all"
