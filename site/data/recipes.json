@@ -3542,6 +3542,46 @@
   "photo": true
  },
  {
+  "id": "r-carbonara-zucchine",
+  "slug": "",
+  "title": "Carbonara di zucchine",
+  "summary": "Vegetarian carbonara: pasta in a creamy sauce of egg yolks and pecorino romano, with tender courgettes and plenty of freshly ground black pepper. Ready in 15 minutes.",
+  "category": "Mains",
+  "course": "Primi",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 15,
+  "serves": 4,
+  "kcal": 630,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Egg"
+  ],
+  "ingredients": [
+   "400 g pasta, such as mezze maniche or spaghetti",
+   "300 g courgettes (about 3 medium)",
+   "200 g pecorino romano, grated",
+   "5 egg yolks (medium)",
+   "Extra virgin olive oil",
+   "Black peppercorns",
+   "Salt"
+  ],
+  "steps": [
+   "Wash and trim the courgettes. Halve them lengthways and cut them into thin strips, then put the slices back together and cut across them, so you get thin sticks. If you prefer, you can cut them into small cubes or rounds instead.",
+   "Heat 2 to 3 tablespoons of oil in a frying pan and add the courgettes. Season lightly with salt and pepper and cook over moderate heat for 10 minutes, stirring now and then. When they're ready, set them aside on a plate.",
+   "Meanwhile, bring a pot of water to the boil for the pasta. Add about half the salt you would normally use, since pecorino is quite salty. Once it boils, cook the pasta. Mezze maniche are a classic in Rome for this dish, but long pasta or any shape you like works too. After a few minutes, take out a large glass of the cooking water and set it aside.",
+   "Now make the yolk cream. In a bowl, mix the egg yolks with the grated pecorino (keep a little for the end) and freshly ground black pepper. Add 3 to 4 small ladles of the cooking water a little at a time, whisking by hand, until you have a smooth, soft cream that is neither too runny nor too thick. As a rule, use one yolk per person plus one: for 2 people, 3 yolks.",
+   "Drain the pasta al dente and tip it into the pan where you cooked the courgettes, with a small ladle of cooking water. With the heat off, pour in the yolk and pecorino cream and stir until it coats the pasta. Add a little more water only if needed.",
+   "Finally, add the cooked courgettes and a generous grind of freshly ground black pepper, mix well and finish with the pecorino you kept aside. You can also make it with other vegetables, such as artichokes, asparagus, peas or a mix."
+  ],
+  "keep": "These egg and cheese sauces are at their best straight from the pan. Leftovers keep in the fridge for up to 1 day. Reheat gently in a pan with a splash of water, stirring, so the sauce turns creamy again.",
+  "photo": true
+ },
+ {
   "id": "r-risotto-arancia",
   "slug": "",
   "title": "Risotto al burro con arancia, Parmigiano e bottarga",
