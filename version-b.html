@@ -2122,10 +2122,10 @@ const MOODS = [
 ];
 /* meal of the day: a row of plain chips under the moods, filtering the same way */
 const MEALS = [
-  {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread|focaccia/i.test(r.title || "")},
+  {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread/i.test(r.title || "")},
   {key:"starters",  label:"Starters",  title:"Starters",      test:r => r.category === "Starters" || r.course === "antipasti"},
   {key:"lunch",     label:"Lunch",     title:"For lunch",     test:r => ["Salads", "Soups", "Starters"].includes(r.category) || (r.category === "Mains" && Number(r.time) > 0 && r.time <= 30) || /wrap|bowl|tacos|puccia|arayes|meal prep|panzanella|torta salata|sando|sandwich/i.test(r.title || "")},
-  {key:"dinner",    label:"Dinner",    title:"For dinner",    test:r => r.category === "Mains"},
+  {key:"dinner",    label:"Dinner",    title:"For dinner",    test:r => r.category === "Mains" || /focaccia/i.test(r.title || "")},
   {key:"dessert",   label:"Dessert",   title:"For dessert",   test:r => r.category === "Desserts" || r.category === "Baking"},
   {key:"vegetarian", label:"Vegetarian", title:"Vegetarian dishes", cls:"diet-veg",   test:r => traits(r).veg},
   {key:"vegan",      label:"Vegan",      title:"Vegan dishes",      cls:"diet-vegan", test:r => r.diet === "Vegan" || (traits(r).veg && !traits(r).allergens.some(a => a === "Dairy" || a === "Egg") && !/honey|gelatin/i.test((r.ingredients || []).join(" ")))}
