@@ -3419,6 +3419,53 @@
   "photo": false
  },
  {
+  "id": "r-peperoni-ripieni",
+  "slug": "",
+  "title": "Peperoni ripieni vegetariani al forno",
+  "summary": "Red and yellow pepper halves filled with rice, courgette, tomato and capers, baked until soft and finished under melting mozzarella and a crisp golden crumb.",
+  "category": "Mains",
+  "course": "Secondi",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 65,
+  "serves": 4,
+  "kcal": 480,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy"
+  ],
+  "ingredients": [
+   "4 red and yellow peppers",
+   "150 g long-grain rice",
+   "1 courgette, diced",
+   "200 g cherry tomatoes, chopped",
+   "1 small red onion, finely chopped",
+   "1 clove garlic, crushed",
+   "1 tbsp capers",
+   "40 g Parmigiano Reggiano, grated",
+   "125 g mozzarella, diced",
+   "2 tbsp breadcrumbs",
+   "1 handful basil",
+   "4 tbsp extra virgin olive oil",
+   "Salt",
+   "Black pepper"
+  ],
+  "steps": [
+   "Heat the oven to 200°C. Halve the peppers lengthways through the stalk, so each half keeps a little of it, and scoop out the seeds and white ribs. Set them cut side up in a baking dish lined with baking paper.",
+   "Cook the rice in plenty of salted boiling water until just tender, about 2 minutes less than the packet says, since it finishes cooking in the oven. Drain well.",
+   "Meanwhile, warm half the oil in a frying pan and soften the onion and garlic over medium heat for 4 to 5 minutes. Add the courgette and the cherry tomatoes, season with salt and pepper and cook for about 8 minutes, until the courgette is tender and the tomatoes have softened into a light sauce.",
+   "In a bowl, mix the vegetables with the rice, the capers, the Parmigiano, half the mozzarella and most of the basil, torn. Taste and add salt and pepper if needed.",
+   "Spoon the filling into the pepper halves, pressing it down gently. Scatter the rest of the mozzarella and the breadcrumbs on top and drizzle with the remaining oil.",
+   "Bake for 35 to 40 minutes, until the peppers are soft and lightly charred at the edges and the top is melted and golden. If the top browns too fast, cover loosely with foil.",
+   "Let them rest for 5 minutes, then finish with the rest of the basil and serve warm, with bread for the juices."
+  ],
+  "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
+  "photo": true
+ },
+ {
   "id": "r-risotto-arancia",
   "slug": "",
   "title": "Risotto al burro con arancia, Parmigiano e bottarga",
