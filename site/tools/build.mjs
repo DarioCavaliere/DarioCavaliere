@@ -56,6 +56,14 @@ const moveScript = () => `<script>(function(){var h=location.hostname;if(h!==${J
 /* Google AdSense: only when a publisher ID is set; manual ad units in two fixed places on recipe pages, nothing else */
 const AD = cfg.adsense || {}, AD_CLIENT = /^ca-pub-\d+$/.test(AD.client || "") ? AD.client : "";
 const adHead = () => AD_CLIENT ? `<meta name="google-adsense-account" content="${AD_CLIENT}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}" crossorigin="anonymous"></script>\n` : "";
+// side ads: one vertical unit on each side of the page, only on wide screens (never on phones or tablets).
+// 160 x 600 from 1540px wide, 300 x 600 from 1820px; added by script so no ad is requested where it can't fit.
+const adRails = () => { const slot = AD_CLIENT && AD.slots && AD.slots.side; if (!slot || !/^\d+$/.test(slot)) return "";
+  return `<script>(function(){var w=innerWidth,h=innerHeight;if(w<1540||h<720)return;var rw=w>=1820?300:160,css=document.createElement("style");
+css.textContent=".ad-rail{position:fixed;top:96px;z-index:5;width:"+rw+"px;text-align:center}.ad-rail .ad-l{display:block;margin-bottom:6px;font:600 .68rem/1.2 Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7}.ad-rail-l{left:calc((100vw - 1120px)/2 - "+(rw+32)+"px)}.ad-rail-r{right:calc((100vw - 1120px)/2 - "+(rw+32)+"px)}@media (max-width:1539px),(max-height:719px){.ad-rail{display:none}}";
+document.head.appendChild(css);["l","r"].forEach(function(s){var a=document.createElement("aside");a.className="ad-rail ad-rail-"+s;a.setAttribute("aria-label","Advertisement");
+a.innerHTML='<span class="ad-l">Advertisement</span><ins class="adsbygoogle" style="display:inline-block;width:'+rw+'px;height:600px" data-ad-client="${AD_CLIENT}" data-ad-slot="${slot}"></ins>';
+document.body.appendChild(a);(window.adsbygoogle=window.adsbygoogle||[]).push({});});})();</script>`; };
 const adUnit = name => { const slot = AD_CLIENT && AD.slots && AD.slots[name]; if (!slot || !/^\d+$/.test(slot)) return "";
   return `<aside class="ad" aria-label="Advertisement"><span class="ad-l">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`; };
 const kitchenSlug = k => k ? slugify(k) : "everyday";
@@ -179,6 +187,7 @@ ${topbar()}
 </main>
 ${footer()}
 </div>
+${adRails()}
 <script src="/js/recipe.js?v=${JS_V}" defer></script>
 </body>
 </html>
@@ -220,7 +229,7 @@ function appPage(){
   // the app file starts with its own <title>, description and og:title; drop those so the built ones win
   app = app.replace(/^\s*<title>[\s\S]*?<\/title>\s*/, "").replace(/<meta name="description"[^>]*>\s*/, "").replace(/<meta property="og:title"[^>]*>\s*/, "");
   if (!app.includes('<section class="hero" id="hero"')) throw new Error("App layout changed: cannot find where the body starts");
-  return h + app.replace('<section class="hero" id="hero"', '</head>\n<body>\n<section class="hero" id="hero"') + "\n</body>\n</html>\n";
+  return h + app.replace('<section class="hero" id="hero"', '</head>\n<body>\n<section class="hero" id="hero"') + "\n" + adRails() + "\n</body>\n</html>\n";
 }
 
 /* ---------- privacy policy ---------- */
@@ -233,7 +242,7 @@ function privacyPage(){
 ${topbar()}
 <main class="legal-page">
   <header class="rhead"><p class="eyebrow">Last updated ${upd}</p><h1>Privacy policy</h1>
-  <p class="lede">Daddolo (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible and never sell it.${AD_CLIENT ? " Recipe pages show a few ads, explained below." : " The site shows no ads."}</p></header>
+  <p class="lede">Daddolo (${esc(new URL(BASE).hostname)}) is a recipe website. We keep as little about you as possible and never sell it.${AD_CLIENT ? " Some pages show a few ads, explained below." : " The site shows no ads."}</p></header>
   ${S("Who we are", `<p>Daddolo is run by its owner as a personal project. For anything about your data, write to <a href="mailto:${esc(mail)}">${esc(mail)}</a> or use the <a href="/#contact">contact form</a>.</p>`)}
   ${S("Without an account", `<p>You can use everything on Daddolo without signing in. Your favourites, shopping list, kitchen ingredients, recent searches and light/dark choice are then saved only in your own browser (local storage). They never leave your device, and clearing your browser data removes them.</p>`)}
   ${S("If you sign in", `<p>You can sign in with Google or with a link sent to your email. We then store:</p>
@@ -242,7 +251,7 @@ ${topbar()}
     <p>Sign-in and storage are provided by Google Firebase (Google Ireland Limited, for users in the EU). Your saved items are kept in a database located in the European Union, and security rules let only you read or change them.</p>`)}
   ${S("Recipes you send us", `<p>If you send a recipe with the <b>Add your recipe</b> form, we receive the recipe together with your name, email address and user ID from your account, so we can review it and contact you about it. Recipes are stored in the same database, and only we can read them. If we publish a recipe, we don't show your email address. What we may do with a recipe you send is set out in our <a href="/terms/">terms of use</a>.</p>`)}
   ${S("Contact messages", `<p>If you send a message through the contact form, we receive your message and, only if you give them, your name and email address, so we can reply. Messages are stored in the same database and only we can read them.</p>`)}
-  ${AD_CLIENT ? S("Advertising", `<p>Recipe pages show a small number of ads from Google AdSense, which keep Daddolo free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
+  ${AD_CLIENT ? S("Advertising", `<p>Some pages show a small number of ads from Google AdSense, which keep Daddolo free. Google and its partners may use cookies to show ads and measure them. Visitors in the UK, EU and Switzerland are asked for consent first; if you say no, you see non-personalised ads based only on the page. You can change your choice at any time with the privacy and cookie settings button on the page, manage Google ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>`) : ""}
   ${S("Cookies and tracking", `<p>${AD_CLIENT ? "Apart from the advertising described above, Daddolo uses no analytics cookies and does not track you across sites." : "Daddolo uses no advertising or analytics cookies and does not track you across sites."} Signing in uses Firebase's own storage in your browser to keep you signed in. Fonts are served from daddolo.com itself. Firebase's sign-in code loads from Google's servers, which see your IP address as part of delivering it. The site is hosted by Cloudflare, which processes basic technical data (such as IP addresses) to deliver the pages and protect against abuse.</p>`)}
   ${S("Why we use your data", `<p>We use your data only to provide the features you ask for: signing in, syncing what you save, and answering your messages (your consent and our legitimate interest in running the site). We keep it until you delete your account or ask us to remove it.</p>`)}
   ${S("Your rights and deleting your data", `<p>You can delete your account and everything saved in it at any time: open the menu (☰), then <b>Delete my account</b>. You can also ask us for a copy of your data, to correct it or to delete it, by writing to <a href="mailto:${esc(mail)}">${esc(mail)}</a>. If you live in the EU or UK you can also complain to your data protection authority; in the Netherlands, that is the Autoriteit Persoonsgegevens.</p>`)}

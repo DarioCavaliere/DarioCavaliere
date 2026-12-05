@@ -24,10 +24,11 @@
     "client": "ca-pub-3430341345465539",
     "slots": {
       "afterRecipe": "",
-      "moreRecipes": ""
+      "moreRecipes": "",
+      "side": ""
     }
   },
-  "_adsenseHelp": "client = your AdSense publisher ID (ca-pub-…). Each slot = the ID of a manual 'Display' ad unit. Empty = no ads anywhere. Ads appear only on recipe pages, in the two places named.",
+  "_adsenseHelp": "client = your AdSense publisher ID (ca-pub-…). Each slot = the ID of a manual 'Display' ad unit. Empty = no ads anywhere. afterRecipe and moreRecipes appear inside recipe pages; side = a vertical display unit shown left and right of the homepage and recipe pages, only on screens at least 1540px wide.",
   "oldDomains": [
     "dadofood.com",
     "www.dadofood.com"
