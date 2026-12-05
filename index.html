@@ -977,6 +977,7 @@ const CATS = ["All","Breakfast","Starters","Mains","Soups","Salads","Sides","Bak
 /* ---------- dish illustrations (top-down, drawn from a small spec per dish) ---------- */
 const ART = {
   "h-aglio":{kind:"pasta",base:"#efd27e",dots:["#3f8f3a","#c0392b","#3f8f3a"]},
+  "h-tamago-sando":{kind:"eggs",base:"#f7e08a",dots:["#f4f1ea","#f2c94c"]},
   "h-shakshuka":{kind:"eggs",base:"#c2412d",dots:["#f4f1ea","#4f9a45"]},
   "h-lentil":{kind:"soup",v:"bowl",base:"#e0a43a",dots:["#f6e7b0","#8a5a2b"],leaf:"#4f9a45"},
   "h-chickpea":{kind:"salad",dots:["#d9b26f","#7fb069","#3f8f3a","#a23b72","#cfe3a8"]},
@@ -1316,6 +1317,10 @@ const HOUSE = [
    summary:"Garlic, olive oil and chili, tossed with pasta and its starchy water. Ready in the time it takes to boil the pot.",
    ingredients:["200 g spaghetti","5 tbsp olive oil","4 cloves garlic, thinly sliced","1/2 tsp chili flakes","1 small bunch parsley, chopped","Salt"],
    steps:["Cook the spaghetti in well-salted boiling water until just short of al dente. Keep a mug of the pasta water.","Meanwhile, warm the oil and garlic in a wide pan over low heat until the garlic turns pale gold, about 4 minutes. Add the chili.","Move the pasta into the pan with a splash of pasta water. Toss hard over medium heat until the sauce turns glossy and clings.","Stir in the parsley, season, and serve right away."]},
+  {id:"h-tamago-sando",title:"Tamago sando (Japanese egg sandwich)",category:"Breakfast",time:22,serves:3,cuisine:"japanese",
+   summary:"Soft milk bread filled with a creamy egg salad of sieved yolks, Japanese mayonnaise and small cubes of egg white, like the classic from Japanese convenience stores.",
+   ingredients:["6 slices Japanese shokupan (milk bread), 1.5 cm thick, or normal sandwich bread","Softened butter","4 eggs, straight from the fridge","3 tbsp (45 g) Kewpie (Japanese) mayonnaise","2 pinches salt","1/2 to 1 tsp sugar","1 tsp rice wine vinegar","1/8 tsp MSG (Aji-no-moto), optional but recommended"],
+   steps:["Steam the eggs for 12 to 13 minutes, then cool them in ice water.","Push the yolks through a fine sieve and chop the whites into small cubes.","Mix the yolks with the mayonnaise, salt, sugar, vinegar and MSG, then fold in the whites.","Cut the crusts off the bread, butter it thinly and make 3 sandwiches with the filling.","Cut each sandwich diagonally with a sharp, non-serrated knife."]},
   {id:"h-shakshuka",title:"Shakshuka",category:"Breakfast",time:30,serves:3,
    summary:"Eggs poached in a smoky, spiced tomato and pepper sauce. Bring bread for the pan.",
    ingredients:["2 tbsp olive oil","1 onion, diced","1 red pepper, diced","3 cloves garlic, minced","1 tsp ground cumin","1 tsp smoked paprika","800 g canned tomatoes","6 eggs","Feta and coriander, to serve"],
@@ -1769,6 +1774,7 @@ Object.assign(LONG_STEPS, {
   "h-banana":["Heat the oven to 175°C and line a 900 g loaf tin with baking paper.","Melt the butter in a small pan over medium heat and keep cooking, swirling the pan, until it foams, smells nutty and you see golden-brown flecks at the bottom, about 5 minutes. Pour it into a bowl and let it cool for 5 minutes.","Mash the bananas well in a large bowl, then whisk in the browned butter, brown sugar, eggs and vanilla until smooth.","Add the flour, baking soda and salt and fold them in with a spatula until just combined. A few streaks of flour are fine; overmixing makes the loaf tough.","Pour into the tin and bake for 55 to 60 minutes, until a skewer pushed into the middle comes out clean. Cool in the tin for 15 minutes before turning it out."],
   "h-mousse":["Fill a large bowl with ice and a little cold water and set a smaller, clean bowl inside it.","Put the chocolate and water in a pan and melt them together over low heat, stirring, until completely smooth.","Pour the chocolate into the chilled bowl and whisk hard. After a few minutes it will start to thicken. Stop as soon as it reaches soft peaks: if you go too far it turns grainy, and then you can simply melt it again and start over.","Spoon into glasses and chill for at least 4 hours, until set."],
   // Japanese
+  "h-tamago-sando":["Steam the eggs: bring about 2 cups of water to a boil in a steamer. Add the eggs without letting them touch the sides, cover and steam for 12 to 13 minutes. Cool them quickly in ice water. Hard-boiled eggs also work.", "Make the filling: peel the eggs and separate the yolks from the whites. Push the yolks through a fine sieve into a bowl; sieving is what makes the filling creamy like the convenience-store version. Chop the whites into small cubes, about 5 mm.", "Add the mayonnaise, salt, sugar, vinegar and MSG to the yolks and mix until it's a smooth paste, then fold in the egg whites. Use Japanese mayonnaise if you can: Western mayonnaise changes the flavour a lot.", "Assemble: cut the crusts off the bread and thinly butter one side of each slice. Spread a third of the filling on a slice, right to the edges and a little thicker in the middle. Put a second slice on top, butter side down, and press gently with your palm. Do the same for the other 2 sandwiches.", "Cut: use a sharp knife that isn't serrated and cut each sandwich diagonally. Saw back and forth only through the top slice of bread, then press straight down so the filling doesn't smear. Serve with the cut side facing up."],
   "h-oyakodon":["Put the dashi, soy sauce, mirin and sugar in a small frying pan with the sliced onion and simmer for about 3 minutes, until the onion softens.","Add the chicken pieces in one layer and simmer for 5 to 6 minutes, turning once, until cooked through.","Beat the eggs lightly with chopsticks so that streaks of white remain. Pour about two thirds over the chicken, cover and cook for 1 minute.","Pour in the rest of the egg and cook for 30 seconds more, until it's just set but still soft and silky.","Slide everything, with the sauce, over bowls of hot rice and scatter with spring onion."],
   "h-okonomiyaki":["Whisk the flour and dashi into a smooth batter, then beat in the eggs.","Fold in the shredded cabbage and spring onions until everything is just coated. Don't overmix: the air in the batter keeps the pancake light.","Heat the oil in a frying pan over medium heat and spread half the mixture into a thick round about 2 cm high. Lay two slices of pork belly on top.","Cook for about 5 minutes, until golden underneath, then flip carefully with two spatulas and cook for 5 minutes more with the pork side down, until crisp. Repeat with the rest.","Brush the top with okonomiyaki sauce, zigzag with mayonnaise and scatter with aonori and katsuobushi. The bonito flakes will wave in the heat."],
   "h-karaage":["Cut the chicken into large bite-sized pieces and mix it with the soy sauce, sake, ginger and garlic. Leave it to marinate for 20 minutes.","Drain off any excess marinade and toss the pieces in the potato starch, pressing it on so every piece is well coated.","Heat the oil to 170°C and fry the chicken in batches for about 3 minutes, until pale golden. Lift it onto a rack and rest for 4 minutes: the heat carries on cooking the inside.","Turn the oil up to 190°C and fry the chicken again for about 1 minute, until deep golden and very crisp.","Drain on kitchen paper and serve straight away with lemon wedges."],
@@ -1930,6 +1936,7 @@ function traits(r){
 /* ---------- approximate calories per serving, from standard values per ingredient ----------
    [pattern, kcal per 100 g or ml, kcal per piece (optional)] — order matters: specific before general */
 const FOODS = [
+  [/shokupan|sandwich bread/, 265, 130],
   [/bones|trotters|zest only|water/, 0, 0],
   [/tonkotsu|rich pork|pork broth/, 50], [/stock|broth|dashi/, 8],
   [/pineapple juice|orange juice|lime juice|lemon juice/, 40],
@@ -2110,7 +2117,7 @@ const MOODS = [
 /* meal of the day: a row of plain chips under the moods, filtering the same way */
 const MEALS = [
   {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread/i.test(r.title || "")},
-  {key:"lunch",     label:"Lunch",     title:"For lunch",     test:r => ["Salads", "Soups", "Starters"].includes(r.category) || (r.category === "Mains" && Number(r.time) > 0 && r.time <= 30) || /wrap|bowl|tacos|puccia|arayes|meal prep|panzanella|torta salata/i.test(r.title || "")},
+  {key:"lunch",     label:"Lunch",     title:"For lunch",     test:r => ["Salads", "Soups", "Starters"].includes(r.category) || (r.category === "Mains" && Number(r.time) > 0 && r.time <= 30) || /wrap|bowl|tacos|puccia|arayes|meal prep|panzanella|torta salata|sando|sandwich/i.test(r.title || "")},
   {key:"dinner",    label:"Dinner",    title:"For dinner",    test:r => r.category === "Mains"},
   {key:"dessert",   label:"Dessert",   title:"For dessert",   test:r => r.category === "Desserts" || r.category === "Baking"},
   {key:"vegetarian", label:"Vegetarian", title:"Vegetarian dishes", cls:"diet-veg",   test:r => traits(r).veg},
@@ -3299,6 +3306,7 @@ function storageTip(r){
   if (inTitle(/prosciutto e melone/)) return "Best served fresh. Cut melon keeps covered in the fridge for 1 day; add the prosciutto just before serving.";
   if (inTitle(/crostini/)) return "Keep the pâté in a covered container in the fridge for up to 2 days and toast fresh bread when you serve it.";
   if (inTitle(/rinforzo/)) return "This salad is meant to sit in its dressing. Keep it covered in the fridge for up to 2 days and bring it to room temperature before serving.";
+  if (inTitle(/tamago sando/)) return "The egg filling keeps for 2 to 3 days in the fridge. Once assembled, eat the sandwiches within a day.";
   if (inTitle(/peperoni e menta/)) return "Keep it in an airtight container in the fridge for 1 to 2 days. Reheat it in a pan with a little water to make the sauce creamy again. The pepper cream on its own keeps for about 2 days in the fridge.";
   if (inTitle(/caponata|peperonata/)) return "Keep it covered in the fridge for up to 3 days; it tastes even better the next day. Serve it at room temperature or gently warmed.";
   if (inTitle(/fiorentina/)) return "Keep leftover steak wrapped in the fridge for up to 2 days. Slice it thinly and eat it cold, or warm it very briefly in a hot pan so it doesn't cook further.";

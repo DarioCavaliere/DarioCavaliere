@@ -35,6 +35,47 @@
   "photo": true
  },
  {
+  "id": "h-tamago-sando",
+  "slug": "",
+  "title": "Tamago sando (Japanese egg sandwich)",
+  "summary": "Soft milk bread filled with a creamy egg salad of sieved yolks, Japanese mayonnaise and small cubes of egg white, like the classic from Japanese convenience stores.",
+  "category": "Breakfast",
+  "course": "",
+  "kitchen": "Japanese",
+  "kitchenKey": "japanese",
+  "time": 22,
+  "serves": 3,
+  "kcal": 460,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Egg",
+   "Sulphites"
+  ],
+  "ingredients": [
+   "6 slices Japanese shokupan (milk bread), 1.5 cm thick, or normal sandwich bread",
+   "Softened butter",
+   "4 eggs, straight from the fridge",
+   "3 tbsp (45 g) Kewpie (Japanese) mayonnaise",
+   "2 pinches salt",
+   "1/2 to 1 tsp sugar",
+   "1 tsp rice wine vinegar",
+   "1/8 tsp MSG (Aji-no-moto), optional but recommended"
+  ],
+  "steps": [
+   "Steam the eggs: bring about 2 cups of water to a boil in a steamer. Add the eggs without letting them touch the sides, cover and steam for 12 to 13 minutes. Cool them quickly in ice water. Hard-boiled eggs also work.",
+   "Make the filling: peel the eggs and separate the yolks from the whites. Push the yolks through a fine sieve into a bowl; sieving is what makes the filling creamy like the convenience-store version. Chop the whites into small cubes, about 5 mm.",
+   "Add the mayonnaise, salt, sugar, vinegar and MSG to the yolks and mix until it's a smooth paste, then fold in the egg whites. Use Japanese mayonnaise if you can: Western mayonnaise changes the flavour a lot.",
+   "Assemble: cut the crusts off the bread and thinly butter one side of each slice. Spread a third of the filling on a slice, right to the edges and a little thicker in the middle. Put a second slice on top, butter side down, and press gently with your palm. Do the same for the other 2 sandwiches.",
+   "Cut: use a sharp knife that isn't serrated and cut each sandwich diagonally. Saw back and forth only through the top slice of bread, then press straight down so the filling doesn't smear. Serve with the cut side facing up."
+  ],
+  "keep": "The egg filling keeps for 2 to 3 days in the fridge. Once assembled, eat the sandwiches within a day.",
+  "photo": false
+ },
+ {
   "id": "h-shakshuka",
   "slug": "",
   "title": "Shakshuka",
