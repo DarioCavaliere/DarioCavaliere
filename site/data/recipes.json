@@ -3506,6 +3506,49 @@
   "photo": true
  },
  {
+  "id": "r-burrata-avocado",
+  "slug": "",
+  "title": "Burrata su crema di avocado, pinoli e alici",
+  "summary": "A whole burrata on a bright cream of avocado, lemon and toasted pine nuts, topped with salty anchovies, basil and lemon zest. Ready in 15 minutes.",
+  "category": "Starters",
+  "course": "Starters",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 15,
+  "serves": 4,
+  "kcal": 410,
+  "diet": "",
+  "vegetarian": false,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Fish"
+  ],
+  "ingredients": [
+   "1 burrata, about 250 g",
+   "2 ripe avocados",
+   "30 g pine nuts",
+   "1 unwaxed lemon",
+   "6 anchovy fillets in olive oil",
+   "1 small handful basil",
+   "3 tbsp extra virgin olive oil",
+   "Salt",
+   "Black pepper",
+   "Crusty bread, to serve"
+  ],
+  "steps": [
+   "Toast the pine nuts in a dry frying pan over medium-low heat for 2 to 3 minutes, shaking the pan, until golden and fragrant. Tip them onto a plate to cool, and keep a spoonful aside for the top.",
+   "Take the burrata out of the fridge so it isn't ice cold, and drain it well. Finely grate the zest of half the lemon and set it aside, then squeeze the juice.",
+   "Halve the avocados, remove the stones and scoop the flesh into a bowl. Add the lemon juice, the pine nuts, 2 tbsp of the oil, a pinch of salt and some black pepper. Mash with a fork into a rough cream, or blend it briefly for a smoother one. Taste and add more lemon or salt if needed.",
+   "Spread the avocado cream in a wide circle on a serving plate and set the burrata in the middle.",
+   "Cut the burrata open so the creamy centre spills out. Drain the anchovies and lay them over and around it. Scatter with torn or shredded basil, the lemon zest and the pine nuts you kept aside.",
+   "Finish with the rest of the oil and a grind of black pepper. Serve straight away, before the avocado darkens, with crusty bread for scooping."
+  ],
+  "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
+  "photo": true
+ },
+ {
   "id": "r-risotto-arancia",
   "slug": "",
   "title": "Risotto al burro con arancia, Parmigiano e bottarga",
