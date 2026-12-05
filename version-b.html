@@ -646,6 +646,7 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .dotd-go{pointer-events:none}
 .dotd-late{display:none}
 @media (max-width:979px){.dotd-moved .top-side > .dotd{display:none}.dotd-moved .dotd-late{display:block;margin-top:16px}}
+.meal-chips .chip-break{flex-basis:100%;height:0;margin:0;padding:0}
 /* one corner radius for every box on the site */
 .mh-card,.dial-tile,.tile,.card,.panel,.kt-home,.kitchen,.sl-panel,.sl-rec,.hero-box,.look-art.look-box,.menu-panel,.empty,.keep,.form,.dotd{border-radius:36px!important}
 @media (max-width:360px){.seg button{padding:7px 9px;font-size:.8rem}}
@@ -2113,7 +2114,7 @@ function healthyRank(r){
 const courseW = r => r.category === "Mains" ? 0 : (r.category === "Desserts" || r.category === "Baking") ? 2 : 1;
 const mainFirst = list => list.map((r, i) => [r, i]).sort((a, b) => courseW(a[0]) - courseW(b[0]) || a[1] - b[1]).map(x => x[0]);
 const MOODS = [
-  {key:"cosy",    label:"A warm hug",        shape:"circle",   color:"#dccdf7", pos:[2,4,36,-6],  hint:"warm soups and slow dishes",   title:"A warm hug: comforting dishes", test:r => r.category === "Soups" || (r.category === "Mains" && r.time >= 35)},
+  {key:"cosy",    label:"A warm hug",        shape:"circle",   color:"#dccdf7", pos:[2,4,36,-6],  hint:"warm soups and slow dishes",   title:"A warm hug: comforting dishes", test:r => r.category === "Soups" || (r.category === "Mains" && r.time >= 35) || (r.category === "Starters" && /focaccia|\bpane\b|bread|al forno|baked/i.test(r.title || ""))},
   {key:"hungry",  label:"Starving",    shape:"square",   color:"#efc898", pos:[62,30,30,10], hint:"big, filling plates",         title:"Big plates for big appetites",   test:r => r.category === "Mains" && r.serves >= 4},
   {key:"quick",   label:"In a rush",   shape:"bolt",     color:"#f5dcb8", pos:[34,28,28,-4], hint:"ready in 25 minutes or less", title:"Ready in 25 minutes or less",    test:r => r.time > 0 && r.time <= 25},
   {key:"sweet",   label:"Sweet tooth", shape:"round",    color:"#e3a3e8", pos:[0,44,30,4],  hint:"desserts and bakes",           title:"Desserts and bakes",             test:r => r.category === "Desserts" || r.category === "Baking"},
@@ -2121,7 +2122,8 @@ const MOODS = [
 ];
 /* meal of the day: a row of plain chips under the moods, filtering the same way */
 const MEALS = [
-  {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread/i.test(r.title || "")},
+  {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread|focaccia/i.test(r.title || "")},
+  {key:"starters",  label:"Starters",  title:"Starters",      test:r => r.category === "Starters" || r.course === "antipasti"},
   {key:"lunch",     label:"Lunch",     title:"For lunch",     test:r => ["Salads", "Soups", "Starters"].includes(r.category) || (r.category === "Mains" && Number(r.time) > 0 && r.time <= 30) || /wrap|bowl|tacos|puccia|arayes|meal prep|panzanella|torta salata|sando|sandwich/i.test(r.title || "")},
   {key:"dinner",    label:"Dinner",    title:"For dinner",    test:r => r.category === "Mains"},
   {key:"dessert",   label:"Dessert",   title:"For dessert",   test:r => r.category === "Desserts" || r.category === "Baking"},
@@ -2240,7 +2242,7 @@ function renderHome(){
         <span class="eyebrow-s">${esc(today)}</span>
         <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> What are you in the mood for today?</h1>
         <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div>
-        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${m.label}</button>`).join("")}</div>
+        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `${m.key === "vegetarian" ? `<span class="chip-break" aria-hidden="true"></span>` : ""}<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${m.label}</button>`).join("")}</div>
         <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
         <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`}</p>
       </section>
