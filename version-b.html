@@ -311,11 +311,12 @@ footer{border-top:1.5px solid var(--line)}
 @media (min-width:980px){
   .top-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;gap:20px}
   .top-pair > .mh-card{display:flex;flex-direction:column;justify-content:center}
-  .top-pair > .dial-tile{margin:0;justify-content:center}
+  .top-pair > .top-side > .dial-tile{margin:0;justify-content:center}
   .top-pair .combo-dials{flex-wrap:nowrap;gap:18px}
   .top-pair .dial{width:clamp(170px,16vw,200px)}
 }
-.combo-results{margin-top:22px}
+.mood-results.combo-results{margin-top:16px}
+@media (min-width:980px){.mood-results.combo-results{margin-top:20px}}
 .top{flex-wrap:nowrap}
 .top .brand{flex:none}
 .top-search{flex:1 1 auto;max-width:520px;margin-inline:auto}
@@ -627,8 +628,24 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .seg{max-width:100%}
 @media (max-width:460px){.seg button{padding:8px 12px;font-size:.84rem}}
 @media (max-width:640px){.combo-result{min-height:78px}}
+/* right column of the top: dials box and dish of the day */
+.top-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:980px){.top-side{gap:20px}.top-side > .dotd{flex:1}}
+.dotd{display:flex;flex-direction:column;justify-content:center;gap:10px;background:#fffdf8;color:#161616;border:var(--b-line);border-radius:36px;padding:20px 24px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.dotd:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #161616}
+@media (hover:none){.dotd:hover{transform:none;box-shadow:none}}
+.dotd .eyebrow-s{color:#3b3346}
+.dotd-row{display:flex;align-items:center;gap:16px}
+.dotd .thumb{width:78px;height:78px;flex:none}
+.dotd-text{display:grid;gap:4px;min-width:0}
+.dotd-text .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#3b3346}
+.dotd h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dotd-sum{margin:0;font-size:.9rem;line-height:1.5;color:#2e2838;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dotd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dotd-meta{font-family:var(--mono);font-size:.82rem;color:#2e2838}
+.dotd-go{pointer-events:none}
 /* one corner radius for every box on the site */
-.mh-card,.dial-tile,.tile,.card,.panel,.kt-home,.kitchen,.sl-panel,.sl-rec,.hero-box,.look-art.look-box,.menu-panel,.empty,.keep,.form{border-radius:36px!important}
+.mh-card,.dial-tile,.tile,.card,.panel,.kt-home,.kitchen,.sl-panel,.sl-rec,.hero-box,.look-art.look-box,.menu-panel,.empty,.keep,.form,.dotd{border-radius:36px!important}
 @media (max-width:360px){.seg button{padding:7px 9px;font-size:.8rem}}
 .dial{background:#fff;border:var(--b-line);box-shadow:none}
 .dial-wrap.d-time{--o1:#ffc27a;--o2:#ffc27a;--o3:#f2765c;--orb-ink:#161616}
@@ -890,7 +907,7 @@ footer{color:var(--ink)}
 </section>
 <div class="wrap">
   <div class="top" id="topbar">
-    <a class="brand" href="#"><img class="logo" alt="Daddolo" width="505" height="200"><span>Food for every mood</span></a>
+    <a class="brand" href="#" aria-label="Daddolo home"><img class="logo" alt="Daddolo" width="505" height="200"><span>Food for every mood</span></a>
     <script>
 /* runs right here, before the page is first drawn, so no other colour flashes first.
    logo: a different colour on every load, picked at random. Light mode: navy, lime or pink. Dark mode: purple, lime or pink.
@@ -2090,6 +2107,23 @@ const MEALS = [
   {key:"vegetarian", label:"Vegetarian", title:"Vegetarian dishes", cls:"diet-veg",   test:r => traits(r).veg},
   {key:"vegan",      label:"Vegan",      title:"Vegan dishes",      cls:"diet-vegan", test:r => r.diet === "Vegan" || (traits(r).veg && !traits(r).allergens.some(a => a === "Dairy" || a === "Egg") && !/honey|gelatin/i.test((r.ingredients || []).join(" ")))}
 ];
+/* dish of the day: one house recipe with a photo, the same for everyone all day, a different one each day */
+function dishOfDay(){
+  const list = HOUSE.filter(r => PHOTOS[r.id]).sort((a, b) => a.id.localeCompare(b.id));
+  if (!list.length) return null;
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return list[(day * 7919) % list.length];   // a big prime step, so neighbouring days land far apart in the list
+}
+function dishOfDayHTML(){
+  const r = dishOfDay(); if (!r) return "";
+  const k = kitchenOf(r.cuisine);
+  return `<a class="dotd" href="${recipeHref(r)}">
+      <span class="eyebrow-s">Dish of the day</span>
+      <div class="dotd-row">${dishArt(r, "thumb")}<div class="dotd-text"><span class="eyebrow">${esc(COURSES[r.course] || r.category)}${k ? " · " + esc(k.name) : ""}</span><h3>${esc(r.title)}</h3></div></div>
+      <p class="dotd-sum">${esc(r.summary)}</p>
+      <div class="dotd-foot"><span class="dotd-meta">${esc(fmtTime(r.time))} · serves ${esc(r.serves)}${kcal(r) ? ` · ≈ ${kcal(r)} kcal` : ""}</span><span class="btn primary dotd-go">Cook it →</span></div>
+    </a>`;
+}
 /* combine the chosen chips into one filter, with a title that names them */
 const DIETS = new Set(["vegetarian", "vegan"]);
 function moodSelection(){
@@ -2189,7 +2223,7 @@ function renderHome(){
         <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
         <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`}</p>
       </section>
-      ${timerTileHTML()}
+      <div class="top-side">${timerTileHTML()}${dishOfDayHTML()}</div>
     </section>
     <section id="comboResults" class="mood-results combo-results"></section>
     ${kitHomeHTML()}
@@ -3690,6 +3724,14 @@ const Hero = (() => {
   addEventListener("hashchange", () => { if (!isHome()){ on = false; io.disconnect(); document.querySelectorAll(".rv").forEach(el => el.classList.remove("rv", "rv-in")); } });
   requestAnimationFrame(arm);
 })();
+/* the logo takes you back to a fresh homepage: search, chips and dials cleared, at the top */
+document.querySelector("#topbar .brand")?.addEventListener("click", e => {
+  e.preventDefault();
+  state.q = ""; const q = document.getElementById("q"); if (q) q.value = "";
+  state.moods.clear(); state.dialMode = "both"; state.dial = {time: DIALS.time.def, kcal: DIALS.kcal.def};
+  if (location.hash.slice(1)) location.hash = ""; else renderHome();
+  window.scrollTo({top: 0, behavior: reduceMotion() ? "auto" : "smooth"});
+});
 /* a lime ↑ button appears after one screen of scrolling and brings you back to the top */
 (() => {
   const up = document.createElement("button");
