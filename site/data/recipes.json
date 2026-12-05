@@ -3466,6 +3466,46 @@
   "photo": true
  },
  {
+  "id": "r-focaccia-rosmarino",
+  "slug": "",
+  "title": "Focaccia al rosmarino",
+  "summary": "Tall, airy focaccia with a crisp golden base, deep dimples full of olive oil and a crust of rosemary and flaky salt.",
+  "category": "Starters",
+  "course": "Starters",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 210,
+  "serves": 8,
+  "kcal": 290,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten"
+  ],
+  "ingredients": [
+   "500 g strong bread flour or 00 flour",
+   "380 ml lukewarm water",
+   "7 g dried yeast",
+   "1 tsp honey",
+   "10 g fine salt",
+   "60 ml extra virgin olive oil, plus extra for the tin",
+   "3 sprigs rosemary",
+   "1 tsp flaky sea salt"
+  ],
+  "steps": [
+   "In a large bowl, stir the yeast and honey into the lukewarm water and leave for 5 minutes, until it starts to foam. Add the flour and mix with a spoon or your hand until there is no dry flour left. Rest for 10 minutes so the flour can soak up the water.",
+   "Add the fine salt and 2 tbsp of the oil and squeeze them through the dough. It will be soft and sticky: knead it in the bowl, or stretch and fold it over itself every 10 minutes for the first half hour, until it is smooth, elastic and pulls away from the bowl.",
+   "Cover and leave somewhere warm until doubled in size, about 2 hours. For a lighter, tastier focaccia you can instead leave it overnight in the fridge and bring it back to room temperature for an hour before shaping.",
+   "Pour 2 tbsp oil into a 30 x 40 cm baking tin and spread it over the base and sides. Tip the dough in, turn it once to coat it in oil and gently stretch it towards the corners. If it springs back, leave it for 10 minutes and try again. Cover and rest for 45 minutes, until puffy.",
+   "Heat the oven to 230°C. Whisk the rest of the oil with 2 tbsp water and a pinch of salt. With oiled fingers, press deep dimples all over the dough, right down to the tin, then pour the brine over so it pools in the holes.",
+   "Scatter the rosemary needles and the flaky salt on top and leave for 20 minutes more.",
+   "Bake on the lowest shelf for 20 to 25 minutes, until deep golden on top and crisp underneath. Slide it onto a rack straight away, so the base stays crunchy, and drizzle with a little more oil. Serve warm or at room temperature, cut into squares."
+  ],
+  "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
+  "photo": true
+ },
+ {
   "id": "r-risotto-arancia",
   "slug": "",
   "title": "Risotto al burro con arancia, Parmigiano e bottarga",
