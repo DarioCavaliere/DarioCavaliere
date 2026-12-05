@@ -31,5 +31,8 @@
   "oldDomains": [
     "dadofood.com",
     "www.dadofood.com"
-  ]
+  ],
+  "redirects": {
+    "/recipes/ossobuco-alla-milanese/": "/recipes/risotto-alla-milanese/"
+  }
 }

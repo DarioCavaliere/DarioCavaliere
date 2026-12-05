@@ -226,7 +226,7 @@
   "id": "h-milanese",
   "slug": "",
   "title": "Risotto alla milanese",
-  "summary": "Saffron-gold risotto from Milan, finished with butter and Parmigiano. Classic beside ossobuco.",
+  "summary": "Saffron-gold risotto from Milan, finished with butter and Parmigiano. Simple, golden and elegant.",
   "category": "Mains",
   "course": "Primi",
   "kitchen": "Italian",
@@ -1354,46 +1354,6 @@
    "Lower the heat, add the onion and garlic to the same pan and cook for 5 minutes until soft. Pour in the wine and let it bubble for a couple of minutes, scraping the bottom.",
    "Add the tomatoes, olives and rosemary, crush the tomatoes, and nestle the chicken back in.",
    "Cover and simmer gently for about 45 minutes, until the chicken is tender and the sauce has thickened. Serve with bread or polenta."
-  ],
-  "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
- },
- {
-  "id": "i-ossobuco",
-  "slug": "",
-  "title": "Ossobuco alla milanese",
-  "summary": "Braised veal shanks finished with gremolata, the classic partner to saffron risotto.",
-  "category": "Mains",
-  "course": "Secondi",
-  "kitchen": "Italian",
-  "kitchenKey": "italian",
-  "time": 120,
-  "serves": 4,
-  "kcal": 610,
-  "diet": "",
-  "vegetarian": false,
-  "spicy": false,
-  "allergens": [
-   "Gluten",
-   "Dairy",
-   "Sulphites"
-  ],
-  "ingredients": [
-   "4 veal shanks, about 4 cm thick",
-   "40 g plain flour",
-   "40 g butter",
-   "1 onion, finely chopped",
-   "150 ml dry white wine",
-   "400 ml stock",
-   "1 lemon, zest only",
-   "1 clove garlic",
-   "1 handful parsley"
-  ],
-  "steps": [
-   "With scissors, snip the thin membrane around each shank in two or three places so they don't curl as they cook. Season, dust with flour and brown them well in the butter on both sides.",
-   "Add the onion and cook until soft, then pour in the wine and let it reduce by half.",
-   "Add the stock, cover and simmer very gently for about 1½ hours, turning the shanks once, until the meat is tender enough to cut with a spoon. Add a splash of water if the sauce gets too thick.",
-   "Finely chop the lemon zest, garlic and parsley together to make the gremolata and scatter it over just before serving. Don't forget the marrow in the bone."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
   "photo": true
@@ -3414,6 +3374,49 @@
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
   "photo": true
+ },
+ {
+  "id": "r-peperoni-menta",
+  "slug": "",
+  "title": "Pasta con peperoni e menta",
+  "summary": "Short pasta in a velvety cream of sweet red and yellow peppers, blended with fresh mint and Parmigiano. Creamy without a drop of cream, bright and summery.",
+  "category": "Mains",
+  "course": "Primi",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 30,
+  "serves": 2,
+  "kcal": 420,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Sulphites"
+  ],
+  "ingredients": [
+   "200 g paccheri or other short pasta",
+   "250 g red and yellow peppers",
+   "40 g red onion",
+   "40 ml dry white wine",
+   "30 g Parmigiano Reggiano, grated, plus extra to serve",
+   "12 fresh mint leaves, plus a few to serve",
+   "Extra virgin olive oil",
+   "Salt",
+   "Black pepper"
+  ],
+  "steps": [
+   "Wash the peppers, cut away the stalk, seeds and white ribs, and slice them into thin strips.",
+   "Thinly slice the red onion and soften it in a wide pan with a drizzle of olive oil over medium-low heat for about 5 minutes, until sweet and translucent.",
+   "Add the peppers and cook for about 10 minutes, stirring now and then, until soft. Add a splash of water if they start to catch.",
+   "Pour in the white wine and let it bubble until the sharp smell fades. Season with salt and pepper and cook for 2 to 3 minutes more.",
+   "Tip the peppers and onion into a blender with the Parmigiano, the mint leaves and 2 to 3 tablespoons of water, and blend until smooth and velvety.",
+   "Meanwhile, cook the pasta in well-salted water until al dente and keep a mug of the cooking water. Toss the pasta in the pan with the pepper cream over low heat, adding a little cooking water until it coats every piece.",
+   "Serve straight away with more Parmigiano, a grind of black pepper and a few small mint leaves."
+  ],
+  "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
+  "photo": false
  },
  {
   "id": "r-risotto-arancia",
