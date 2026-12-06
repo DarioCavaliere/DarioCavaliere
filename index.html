@@ -913,6 +913,8 @@ footer{color:var(--ink)}
 .p-box .diet-chips svg{width:18px;height:18px}
 .p-box .kitchen-chips{margin-top:10px}
 .mood-pick .mood-count{text-align:center;margin-top:16px}
+@media (min-width:980px){.mood-pick .mood-count.mood-hint{white-space:nowrap;font-size:.86rem}.mood-pick .mood-count.mood-hint b{font-size:1rem}}
+@media (min-width:980px) and (max-width:1199px){.mood-pick .mood-count.mood-hint{font-size:.76rem;padding:0;margin-left:-8px;margin-right:-8px}.mood-pick .mood-count.mood-hint b{font-size:.88rem}}
 .mood-pick .mood-count > svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 .dial-tile .p-head{margin-bottom:14px}
 .combo-head{align-items:stretch}
@@ -2045,6 +2047,8 @@ function edible(name, low, ctx){
   if (/\b(canned|tinned|tins?|cans?)\b/.test(name) && /chickpeas|beans|lentils/.test(name)) return .6;   // weight with the liquid
   if (ctx && ctx.fried && /breadcrumbs|panko/.test(name)) return .5;   // half the coating stays in the plate
   if (/for (coating|dredging)|to coat/.test(low)) return .5;
+  // cooking oil and frying fat: part of it stays in the pan; dressings and drizzles are eaten in full
+  if (ctx && !ctx.raw && /olive oil|sunflower oil|neutral oil|vegetable oil|coconut oil|^oil\b|clarified butter|ghee|\blard\b/.test(name) && !/drizzl|dressing|to finish|to serve|pesto/.test(low)) return .6;
   return 1;
 }
 function lineKcal(line, ctx){
@@ -2068,7 +2072,8 @@ const kcalCache = new Map();
 function kcal(r){
   const key = r.id + "|" + (r.ingredients || []).join("|").length + "|" + r.serves;
   if (kcalCache.has(key)) return kcalCache.get(key);
-  const ctx = {fried: (r.ingredients || []).some(l => /for frying|deep-fry/i.test(l))};
+  const ctx = {fried: (r.ingredients || []).some(l => /for frying|deep-fry/i.test(l)),
+    raw: /salad|insalat|caprese|panzanella|tabbouleh|fattoush|guacamole|pesto|crudaiola|bruschetta|hummus|carpaccio|tartare|gazpacho|ceviche|overnight oats/i.test((r.title || "") + " " + (r.category || ""))};
   const total = (r.ingredients || []).reduce((s, l) => s + lineKcal(l, ctx), 0), serves = Number(r.serves) || 1;
   const v = total > 0 ? Math.max(10, Math.round(total / serves / 10) * 10) : 0;
   kcalCache.set(key, v);
