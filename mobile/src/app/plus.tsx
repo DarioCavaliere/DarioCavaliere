@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
@@ -57,7 +58,7 @@ export default function Plus() {
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
       <Box color={C.orange} style={{ borderRadius: 36, alignItems: 'center' }}>
-        <Text style={st.logo}>Daddolo+</Text>
+        <Image source={require('@/assets/images/logo-plus.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo+" />
         <T style={{ textAlign: 'center' }}>More from your kitchen. The website and the app stay free; Plus adds:</T>
       </Box>
       <Box color={C.cream} style={{ marginTop: 14, gap: 14 }}>
@@ -100,7 +101,7 @@ export default function Plus() {
   );
 }
 const st = StyleSheet.create({
-  logo: { fontFamily: F.logo, fontSize: 56, lineHeight: 64, color: '#b5306b' },
+  logo: { width: '86%', aspectRatio: 1871 / 650, marginBottom: 10 },
   feat: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   featIc: { width: 38, height: 38, borderRadius: 19, borderWidth: LINE, borderColor: C.ink, backgroundColor: C.pink, alignItems: 'center', justifyContent: 'center' },
   featT: { fontFamily: F.display, fontSize: 14, color: C.ink, marginBottom: 2 },
