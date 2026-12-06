@@ -1,32 +1,33 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
 import { kitMatches } from '@/lib/kitchen';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCard, T } from '@/ui/kit';
+import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials';
 import { KitPanel } from '@/ui/kitchen';
 import { RecipesGate } from '@/ui/status';
 import { C, F, KITCHEN_COLORS, LINE } from '@/ui/theme';
 
-const TIMES = [null, 15, 30, 45, 60];
 /* chef's picks: a different mix each day */
 function dailyMix<T extends { id: string }>(list: T[]) {
   const day = Math.floor(Date.now() / 864e5);
   const h = (id: string) => { let x = day; for (let i = 0; i < id.length; i++) x = (x * 31 + id.charCodeAt(i)) | 0; return x; };
   return [...list].sort((a, b) => h(a.id) - h(b.id));
 }
-const KCALS = [null, 400, 600, 800];
 const GREETS = ['Hello!', 'Ciao!', 'Hola!', 'Hi!'];
 
 export default function Home() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const { recipes, plus, saved } = useApp();
   const [picks, setPicks] = useState<Set<string>>(new Set());
-  const [maxTime, setMaxTime] = useState<number | null>(null);
-  const [maxKcal, setMaxKcal] = useState<number | null>(null);
+  const [dials, setDials] = useState<DialState>(DIAL_START);
+  const [scroll, setScroll] = useState(true);
+  const maxTime = plus ? dialLimit(dials, 'time') : null, maxKcal = plus ? dialLimit(dials, 'kcal') : null;
   const [shown, setShown] = useState(8);
   const greet = useMemo(() => GREETS[new Date().getDate() % GREETS.length], []);
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -38,10 +39,11 @@ export default function Home() {
   const dotd = useMemo(() => dishOfDay(recipes), [recipes]);
   const picksList = useMemo(() => dailyMix(recipes), [recipes]);
   const label = [pickTitle(picks), maxTime ? `≤ ${maxTime} min` : '', maxKcal ? `≤ ${maxKcal} kcal` : ''].filter(Boolean).join(' · ');
-  const clear = () => { setPicks(new Set()); setMaxTime(null); setMaxKcal(null); };
+  const clear = () => { setPicks(new Set()); setDials(DIAL_START); };
+  const dialCount = useMemo(() => maxTime == null && maxKcal == null ? (picks.size ? results.length : recipes.length) : filterRecipes(recipes, picks, maxTime, maxKcal).length, [recipes, picks, maxTime, maxKcal, results]);
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
+    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
       <View style={st.top}>
         <Image source={require('@/assets/images/logo.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo" />
         <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
@@ -69,13 +71,7 @@ export default function Home() {
       </Box>
 
       <Locked locked={!plus} style={{ marginTop: 16 }}>
-        <Box color={C.lime} style={{ borderRadius: 36 }}>
-          <View style={st.boxHead}><Icon name="time-outline" /><Text style={st.boxTitle}>Time & calories</Text></View>
-          <Eyebrow>Ready in</Eyebrow>
-          <View style={st.row}>{TIMES.map(t => <Chip key={String(t)} label={t ? `${t} min` : 'Any'} on={maxTime === t} onPress={() => setMaxTime(t)} />)}</View>
-          <Eyebrow style={{ marginTop: 12 }}>Calories per serving</Eyebrow>
-          <View style={st.row}>{KCALS.map(k => <Chip key={String(k)} label={k ? `≤ ${k}` : 'Any'} on={maxKcal === k} onPress={() => setMaxKcal(k)} />)}</View>
-        </Box>
+        <TimeCalories dials={dials} setDials={setDials} count={dialCount} onGrab={on => setScroll(!on)} size={Math.min(220, width - 100)} />
       </Locked>
 
       <Locked locked={!plus} style={{ marginTop: 16 }}>
