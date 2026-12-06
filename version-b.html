@@ -2014,9 +2014,9 @@ const FOODS = [
   [/mozzarella|akkawi/, 250, 310], [/feta|queso fresco|goat's cheese/, 270], [/cheddar/, 405], [/brie/, 330], [/scamorza|provola|caciocavallo/, 340], [/paneer/, 300], [/gelato/, 200, 120],
   [/yolks?\b/, 320, 55], [/\beggs?\b/, 143, 72],
   [/guanciale/, 650], [/pancetta/, 450], [/prosciutto/, 270, 30], [/\bham\b/, 140, 20], [/pork belly/, 500, 120], [/chashu/, 250, 75],
-  [/sausages?/, 300, 240], [/cotechino/, 350], [/chicken livers?/, 120], [/minced|mince\b/, 260],
+  [/sausages?/, 300, 240], [/cotechino/, 350], [/chicken livers?/, 120], [/minced|mince\b/, 240],
   [/veal shanks?/, 150, 450], [/veal chops?/, 200, 300], [/veal/, 120, 120],
-  [/beef|t-bone|steak/, 230], [/pork/, 250], [/lamb/, 280], [/chicken breasts?/, 120], [/chicken/, 190],
+  [/beef|t-bone|steak/, 230], [/pork shoulder/, 210], [/pork/, 250], [/lamb/, 280], [/chicken breasts?/, 120], [/chicken thighs?/, 150], [/chicken/, 190],
   [/salmon/, 120], [/mackerel/, 300], [/tuna/, 200], [/anchov/, 210, 8], [/sea bream fillets?/, 100, 150], [/sea bream/, 100, 250],
   [/white fish|fish fillet/, 90], [/prawns?/, 100, 15], [/clams?/, 30], [/bottarga/, 380],
   [/tagliatelle|tagliolini|lasagne sheets|tortellini/, 280], [/gnocchi\b/, 150],
@@ -2040,7 +2040,16 @@ const FOODS = [
 ];
 const UNIT_G = {g:1, kg:1000, ml:1, l:1000, tbsp:14, tsp:5, pinch:0, pinches:0, handful:15, handfuls:15, clove:4, cloves:4, sprig:0, sprigs:0, stalk:40, stalks:40, bunch:50};
 const PIECE_G = {slice:30, slices:30, sheet:275, sheets:275, portion:120, portions:120, scoop:60, scoops:60, shot:30, shots:30, bowl:200, bowls:200};
-function lineKcal(line){
+/* the part you actually eat: bones, can liquid and leftover coating aren't eaten */
+function edible(name, low, ctx){
+  if (/t-bone|on the bone|bone-in/.test(name)) return .65;
+  if (/chicken pieces|whole chicken|chicken legs|drumsticks/.test(name)) return .7;
+  if (/\b(canned|tinned|tins?|cans?)\b/.test(name) && /chickpeas|beans|lentils/.test(name)) return .6;   // weight with the liquid
+  if (ctx && ctx.fried && /breadcrumbs|panko/.test(name)) return .5;   // half the coating stays in the plate
+  if (/for (coating|dredging)|to coat/.test(low)) return .5;
+  return 1;
+}
+function lineKcal(line, ctx){
   const low = line.toLowerCase();
   if (/for frying|to dust|optional/.test(low) || (/to serve/.test(low) && !/plus [^,]*to serve/.test(low))) return 0;
   const p = parseQty(line); if (!p) return 0;
@@ -2050,7 +2059,7 @@ function lineKcal(line){
   if (unit === "bunches") unit = "bunch";
   const name = (um ? rest.slice(um[0].length) : rest).replace(/,\s*(?:for the|to finish)\b.*$/, "");   // "…, for the ragù" names the use, not the food
   const f = FOODS.find(([rx]) => rx.test(name)); if (!f) return 0;
-  const k100 = f[1], piece = f[2];
+  const k100 = f[1] * edible(name, low, ctx), piece = f[2] === undefined ? undefined : f[2] * edible(name, low, ctx);
   if (unit && UNIT_G[unit] !== undefined) return q * UNIT_G[unit] * k100 / 100;
   if (unit) return piece !== undefined ? q * piece : q * (PIECE_G[unit] || 0) * k100 / 100;
   if (piece !== undefined) return q * piece;
@@ -2061,7 +2070,8 @@ const kcalCache = new Map();
 function kcal(r){
   const key = r.id + "|" + (r.ingredients || []).join("|").length + "|" + r.serves;
   if (kcalCache.has(key)) return kcalCache.get(key);
-  const total = (r.ingredients || []).reduce((s, l) => s + lineKcal(l), 0), serves = Number(r.serves) || 1;
+  const ctx = {fried: (r.ingredients || []).some(l => /for frying|deep-fry/i.test(l))};
+  const total = (r.ingredients || []).reduce((s, l) => s + lineKcal(l, ctx), 0), serves = Number(r.serves) || 1;
   const v = total > 0 ? Math.max(10, Math.round(total / serves / 10) * 10) : 0;
   kcalCache.set(key, v);
   return v;

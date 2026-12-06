@@ -193,7 +193,9 @@ ${adRails()}
 </html>
 `;
 }
-const card = r => `<a class="card" href="${r.url}"><span class="c-photo"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"></span><span class="c-eb">${esc([r.category, r.kitchen].filter(Boolean).join(" · "))}</span><span class="ct">${esc(r.title)}</span>${r.summary ? `<span class="cs">${esc(r.summary)}</span>` : ""}<span class="cm"><span>${esc(fmtTime(r.time))}</span><span>serves ${r.serves}</span>${r.kcal ? `<span>≈ ${r.kcal} kcal</span>` : ""}</span></a>`;
+const HEART_SVG = `<svg viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
+const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2v-6"/></svg>`;
+const card = r => `<div class="card-wrap"><button class="cfav" type="button" data-fav="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.title)} to favourites">${HEART_SVG}</button><button class="cfav cshare" type="button" data-url="${esc(abs(r.url))}" data-title="${esc(r.title)}" aria-label="Share ${esc(r.title)}">${SHARE_SVG}</button><a class="card" href="${r.url}"><span class="c-photo"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"></span><span class="c-eb">${esc([r.category, r.kitchen].filter(Boolean).join(" · "))}</span><span class="ct">${esc(r.title)}</span>${r.summary ? `<span class="cs">${esc(r.summary)}</span>` : ""}<span class="cm"><span>${esc(fmtTime(r.time))}</span><span>serves ${r.serves}</span>${r.kcal ? `<span>≈ ${r.kcal} kcal</span>` : ""}</span></a></div>`;
 
 /* ---------- recipes index ---------- */
 function recipesIndex(){

@@ -207,3 +207,33 @@
   let signedIn = false; try { signedIn = localStorage.getItem(SIGNED) === "1"; } catch {}
   if (signedIn || /[?&](oobCode|apiKey)=/.test(location.search)) startFirebase();
 })();
+
+// hearts and share buttons on the recipe cards (related recipes, all recipes): same favourites as the homepage
+(() => {
+  const favBtns = [...document.querySelectorAll(".cfav[data-fav]")], shares = [...document.querySelectorAll(".cshare[data-url]")];
+  if (!favBtns.length && !shares.length) return;
+  let tt = 0;
+  const say = t => { let el = document.getElementById("cardToast"); if (!el){ el = document.createElement("div"); el.id = "cardToast"; el.className = "card-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2600); };
+  const read = () => { try { return JSON.parse(localStorage.getItem("dado-prefs") || "{}") || {}; } catch { return {}; } };
+  const paint = () => { const p = read(), f = new Set(Array.isArray(p.favs) ? p.favs : []); favBtns.forEach(b => { const on = f.has(b.dataset.fav); b.setAttribute("aria-pressed", on); }); };
+  paint();
+  favBtns.forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.fav, p = read();
+    const favs = new Set(Array.isArray(p.favs) ? p.favs : []), removed = new Set(Array.isArray(p.favsRemoved) ? p.favsRemoved : []);
+    if (favs.has(id)){ favs.delete(id); removed.add(id); say("Removed from your favourites."); }
+    else { favs.add(id); removed.delete(id); say("Saved to your favourites. Find them in the menu (☰)."); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+    p.favs = [...favs]; p.favsRemoved = [...removed];
+    try { localStorage.setItem("dado-prefs", JSON.stringify(p)); } catch { say("Couldn't save favourites in this browser."); }
+    paint();
+    document.dispatchEvent(new CustomEvent("dado:favs"));   // the menu updates, and syncs the account when signed in
+  }));
+  addEventListener("pageshow", paint);
+  document.addEventListener("dado:prefs", paint);
+  shares.forEach(b => b.addEventListener("click", async () => {
+    const url = b.dataset.url, title = b.dataset.title;
+    try { if (navigator.share){ await navigator.share({ title, url }); return; } } catch (e){ if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); say("Link copied. Paste it anywhere to share."); }
+    catch { say("Copy this link: " + url); }
+  }));
+})();
