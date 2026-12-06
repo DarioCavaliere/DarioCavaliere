@@ -10,7 +10,7 @@ import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCa
 import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials';
 import { KitPanel } from '@/ui/kitchen';
 import { RecipesGate } from '@/ui/status';
-import { C, F, KITCHEN_COLORS, LINE } from '@/ui/theme';
+import { C, F, KITCHEN_COLORS, LINE, WIDE } from '@/ui/theme';
 
 /* chef's picks: a different mix each day */
 function dailyMix<T extends { id: string }>(list: T[]) {
@@ -43,7 +43,7 @@ export default function Home() {
   const dialCount = useMemo(() => maxTime == null && maxKcal == null ? (picks.size ? results.length : recipes.length) : filterRecipes(recipes, picks, maxTime, maxKcal).length, [recipes, picks, maxTime, maxKcal, results]);
 
   return (
-    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
+    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
       <View style={st.top}>
         <Image source={require('@/assets/images/logo.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo" />
         <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">

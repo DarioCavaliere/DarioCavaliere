@@ -3,14 +3,14 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FREE_FAVS, useApp } from '@/lib/store';
 import { Box, Btn, H, RecipeCard, T } from '@/ui/kit';
-import { C } from '@/ui/theme';
+import { C, WIDE } from '@/ui/theme';
 
 export default function Saved() {
   const insets = useSafeAreaInsets();
   const { saved, byId, plus } = useApp();
   const list = saved.favs.map(id => byId.get(id)).filter(r => !!r);
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
+    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
       <H size={26}>Favourites</H>
       {!plus ? <Box color={C.pink} style={{ marginTop: 14, gap: 8 }}>
         <T>{saved.favs.length} of {FREE_FAVS} favourites saved. Daddolo+ saves as many as you like.</T>

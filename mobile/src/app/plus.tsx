@@ -7,7 +7,7 @@ import { buy, getPackages, PRICES, restore, storeReady } from '@/lib/purchases';
 import { SITE } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, H, Icon, T } from '@/ui/kit';
-import { C, F, LINE } from '@/ui/theme';
+import { C, F, LINE, WIDE } from '@/ui/theme';
 
 const FEATURES: [React.ComponentProps<typeof Icon>['name'], string, string][] = [
   ['ban-outline', 'No ads', 'Just recipes, nothing in the way.'],
@@ -56,7 +56,7 @@ export default function Plus() {
   const manage = () => WebBrowser.openBrowserAsync(Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions');
 
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
+    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }}>
       <Box color={C.orange} style={{ borderRadius: 36, alignItems: 'center' }}>
         <Image source={require('@/assets/images/logo-plus.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo+" />
         <T style={{ textAlign: 'center' }}>More from your kitchen. The website and the app stay free; Plus adds:</T>

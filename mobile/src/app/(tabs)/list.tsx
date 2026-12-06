@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, H, Icon, T } from '@/ui/kit';
-import { C, F } from '@/ui/theme';
+import { C, F, WIDE } from '@/ui/theme';
 
 export default function List() {
   const insets = useSafeAreaInsets();
@@ -15,7 +15,7 @@ export default function List() {
     : Alert.alert('Share your list with Daddolo+', 'Daddolo+ lets you share the shopping list with your family.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
 
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
+    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
       <H size={26}>Shopping list</H>
       {!items.length ? <Box style={{ marginTop: 14 }}><T>Add recipes from their page with “Add to shopping list”, or add your whole week from the planner.</T></Box> : <>
         <View style={{ flexDirection: 'row', gap: 10, marginVertical: 14, flexWrap: 'wrap' }}>

@@ -5,7 +5,7 @@ import { searchRecipes } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { H, Icon, RecipeCard, T } from '@/ui/kit';
 import { RecipesGate } from '@/ui/status';
-import { C, F, LINE } from '@/ui/theme';
+import { C, F, LINE, WIDE } from '@/ui/theme';
 
 export default function Search() {
   const insets = useSafeAreaInsets();
@@ -13,7 +13,7 @@ export default function Search() {
   const [q, setQ] = useState('');
   const hits = useMemo(() => searchRecipes(recipes, q), [recipes, q]);
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
+    <ScrollView style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
       <H size={26}>Search</H>
       <View style={st.field}>
         <Icon name="search" />

@@ -8,7 +8,7 @@ import { useApp } from '@/lib/store';
 import { Box, Btn, H, Locked, Photo, T } from '@/ui/kit';
 import { KitPanel } from '@/ui/kitchen';
 import { RecipesGate } from '@/ui/status';
-import { C, F } from "@/ui/theme";
+import { C, F, WIDE } from '@/ui/theme';
 
 function KitCard({ x }: { x: KitMatch }) {
   const { addToList, saved } = useApp();
@@ -43,7 +43,7 @@ export default function Kitchen() {
   const [more, setMore] = useState(false);
   const m = useMemo(() => kitMatches(recipes, saved.kitchen), [recipes, saved.kitchen]);
   const ready = m.filter(x => !x.miss.length), almost = m.filter(x => x.miss.length && x.miss.length <= 2), insp = m.filter(x => x.miss.length > 2);
-  return <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+  return <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
     <Stack.Screen options={{ title: 'Your kitchen' }} />
     <Locked locked={!plus}>
       <Box color={C.pink} style={{ borderRadius: 36 }}>

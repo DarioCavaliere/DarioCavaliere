@@ -105,8 +105,11 @@ export function TimeCalories({ dials, setDials, count, onGrab, size = 220 }: {
         <Text style={[st.segText, dials.mode === m && { color: '#fff' }]}>{l}</Text>
       </Pressable>)}
     </View>
-    <Dial k="time" value={dials.time} off={!dialOn(dials, 'time')} size={size} onChange={change('time')} onGrab={onGrab} />
-    <Dial k="kcal" value={dials.kcal} off={!dialOn(dials, 'kcal')} size={size} onChange={change('kcal')} onGrab={onGrab} />
+    {/* stacked on phones, side by side when there is room (iPad) */}
+    <View style={st.dials}>
+      <Dial k="time" value={dials.time} off={!dialOn(dials, 'time')} size={size} onChange={change('time')} onGrab={onGrab} />
+      <Dial k="kcal" value={dials.kcal} off={!dialOn(dials, 'kcal')} size={size} onChange={change('kcal')} onGrab={onGrab} />
+    </View>
     <View style={st.result} accessibilityLiveRegion="polite">
       {dials.mode !== 'none' && short && !count ? <Text style={st.resText}>No dishes fit. Turn a dial up a little</Text>
         : <Text style={st.resText}><Text style={st.resNum}>{count}</Text> {dishes} · {dials.mode === 'none' ? 'dials off' : short || 'turn a dial to filter'}</Text>}
@@ -121,6 +124,7 @@ const st = StyleSheet.create({
   seg: { flexDirection: 'row', backgroundColor: '#fff', borderWidth: LINE, borderColor: C.ink, borderRadius: 999, padding: 4, gap: 2 },
   segBtn: { borderRadius: 999, paddingVertical: 8, paddingHorizontal: 13 },
   segText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
+  dials: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 40, alignSelf: 'stretch' },
   wrap: { alignItems: 'center', gap: 10, marginTop: 20 },
   name: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   nameText: { fontFamily: F.semi, fontSize: 12, letterSpacing: 2.2, textTransform: 'uppercase', color: C.ink },

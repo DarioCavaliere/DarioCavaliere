@@ -12,3 +12,5 @@ export const F = {
   body: 'Poppins_400Regular', medium: 'Poppins_500Medium', semi: 'Poppins_600SemiBold',
   mono: 'JetBrainsMono_400Regular', logo: 'Modak_400Regular',
 };
+/* on iPad (and wide windows) every screen is a centred column, like a page */
+export const WIDE = { width: '100%', maxWidth: 720, alignSelf: 'center' } as const;
