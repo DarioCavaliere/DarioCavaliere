@@ -1,0 +1,127 @@
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
+import { kitMatches } from '@/lib/kitchen';
+import { useApp } from '@/lib/store';
+import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCard, T } from '@/ui/kit';
+import { KitPanel } from '@/ui/kitchen';
+import { RecipesGate } from '@/ui/status';
+import { C, F, KITCHEN_COLORS, LINE } from '@/ui/theme';
+
+const TIMES = [null, 15, 30, 45, 60];
+/* chef's picks: a different mix each day */
+function dailyMix<T extends { id: string }>(list: T[]) {
+  const day = Math.floor(Date.now() / 864e5);
+  const h = (id: string) => { let x = day; for (let i = 0; i < id.length; i++) x = (x * 31 + id.charCodeAt(i)) | 0; return x; };
+  return [...list].sort((a, b) => h(a.id) - h(b.id));
+}
+const KCALS = [null, 400, 600, 800];
+const GREETS = ['Hello!', 'Ciao!', 'Hola!', 'Hi!'];
+
+export default function Home() {
+  const insets = useSafeAreaInsets();
+  const { recipes, plus, saved } = useApp();
+  const [picks, setPicks] = useState<Set<string>>(new Set());
+  const [maxTime, setMaxTime] = useState<number | null>(null);
+  const [maxKcal, setMaxKcal] = useState<number | null>(null);
+  const [shown, setShown] = useState(8);
+  const greet = useMemo(() => GREETS[new Date().getDate() % GREETS.length], []);
+  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const toggle = (k: string) => { setShown(8); setPicks(p => { const n = new Set(p); if (n.has(k)) n.delete(k); else n.add(k); return n; }); };
+  const active = picks.size > 0 || maxTime != null || maxKcal != null;
+  const results = useMemo(() => active ? filterRecipes(recipes, picks, maxTime, maxKcal) : [], [recipes, picks, maxTime, maxKcal, active]);
+  const kitReady = useMemo(() => plus ? kitMatches(recipes, saved.kitchen).filter(x => !x.miss.length).length : 0, [recipes, saved.kitchen, plus]);
+  const dotd = useMemo(() => dishOfDay(recipes), [recipes]);
+  const picksList = useMemo(() => dailyMix(recipes), [recipes]);
+  const label = [pickTitle(picks), maxTime ? `≤ ${maxTime} min` : '', maxKcal ? `≤ ${maxKcal} kcal` : ''].filter(Boolean).join(' · ');
+  const clear = () => { setPicks(new Set()); setMaxTime(null); setMaxKcal(null); };
+
+  return (
+    <ScrollView keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
+      <View style={st.top}>
+        <Image source={require('@/assets/images/logo.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo" />
+        <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
+          <Text style={st.plusText}>{plus ? 'Plus ✓' : 'Daddolo+'}</Text>
+        </Pressable>
+      </View>
+
+      <Box color={C.orange} style={{ borderRadius: 36, paddingHorizontal: 14 }}>
+        <Eyebrow style={{ textAlign: 'center' }}>{today}</Eyebrow>
+        <Text style={st.hello}>{greet}</Text>
+        <H size={26} style={{ textAlign: 'center' }}>What are you in the mood for today?</H>
+        <Panel title="Mood" icon="✦">
+          {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+        </Panel>
+        <Panel title="Meal type" icon="🍴">
+          {MEALS.map(m => <Chip key={m.key} label={m.label} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+        </Panel>
+        <Panel title="Diet & kitchen" icon="🌿">
+          {DIETS.map(m => <Chip key={m.key} label={m.label} color={m.key === 'vegan' ? C.vegan : C.veg} light={m.key === 'vegan'} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+          <View style={{ flexBasis: '100%', height: 0 }} />
+          {KITCHENS.map(k => <Chip key={k.key} label={k.label} color={KITCHEN_COLORS[k.key]} on={picks.has('k:' + k.key)} onPress={() => toggle('k:' + k.key)} />)}
+        </Panel>
+        <T style={st.tip}>{active ? `${results.length} dish${results.length === 1 ? '' : 'es'} match` : 'Tip: combine them, like Starving + Dinner + Italian.'}</T>
+        {active ? <Pressable onPress={clear}><Text style={st.clear}>Clear all</Text></Pressable> : null}
+      </Box>
+
+      <Locked locked={!plus} style={{ marginTop: 16 }}>
+        <Box color={C.lime} style={{ borderRadius: 36 }}>
+          <View style={st.boxHead}><Icon name="time-outline" /><Text style={st.boxTitle}>Time & calories</Text></View>
+          <Eyebrow>Ready in</Eyebrow>
+          <View style={st.row}>{TIMES.map(t => <Chip key={String(t)} label={t ? `${t} min` : 'Any'} on={maxTime === t} onPress={() => setMaxTime(t)} />)}</View>
+          <Eyebrow style={{ marginTop: 12 }}>Calories per serving</Eyebrow>
+          <View style={st.row}>{KCALS.map(k => <Chip key={String(k)} label={k ? `≤ ${k}` : 'Any'} on={maxKcal === k} onPress={() => setMaxKcal(k)} />)}</View>
+        </Box>
+      </Locked>
+
+      <Locked locked={!plus} style={{ marginTop: 16 }}>
+        <Box color={C.pink} style={{ borderRadius: 36 }}>
+          <View style={st.boxHead}><Icon name="basket-outline" /><Text style={st.boxTitle}>What’s in your kitchen?</Text></View>
+          <T>Tell us what you’ve got. We’ll find something delicious to make{kitReady ? ` · ${kitReady} ready to cook` : ''}.</T>
+          <KitPanel />
+          <Btn primary label="Find my recipes →" onPress={() => router.push('/kitchen')} style={{ marginTop: 14 }} />
+        </Box>
+      </Locked>
+
+      <RecipesGate>
+        {active ? <>
+          <H size={22} style={{ marginTop: 24, marginBottom: 12 }}>{label}</H>
+          {results.length ? results.slice(0, shown).map((r, i) => <View key={r.id} style={{ marginBottom: 14 }}><RecipeCard r={r} index={i} /></View>)
+            : <Box><T>Nothing fits all of these yet. Try removing one.</T></Box>}
+          {results.length > shown ? <Btn label={`Show more (${results.length - shown})`} onPress={() => setShown(n => n + 8)} /> : null}
+        </> : <>
+          {dotd ? <Pressable onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: dotd.id } })}>
+            <Box color={C.cream} style={{ marginTop: 16, borderRadius: 36 }}>
+              <View style={st.boxHead}><Icon name="star" color="#f2c94c" /><Text style={st.boxTitle}>Dish of the day</Text></View>
+              <Photo r={dotd} />
+              <Eyebrow style={{ marginTop: 12 }}>{dotd.category}</Eyebrow>
+              <H size={20}>{dotd.title}</H>
+              <T style={{ marginTop: 4 }}>{dotd.summary}</T>
+              <View style={{ marginTop: 10 }}><Pills white items={[fmtTime(dotd.time), `serves ${dotd.serves}`, dotd.kcal ? `≈ ${dotd.kcal} kcal` : '']} /></View>
+            </Box>
+          </Pressable> : null}
+          <H size={22} style={{ marginTop: 24, marginBottom: 12 }}>Chef’s picks</H>
+          {picksList.slice(0, shown).map((r, i) => <View key={r.id} style={{ marginBottom: 14 }}><RecipeCard r={r} index={i} /></View>)}
+          {picksList.length > shown ? <Btn label="See more" onPress={() => setShown(n => n + 8)} /> : null}
+        </>}
+      </RecipesGate>
+    </ScrollView>
+  );
+}
+
+const st = StyleSheet.create({
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  logo: { width: 150, height: 56 },
+  plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingVertical: 8, paddingHorizontal: 14 },
+  plusText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
+  hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 72, color: '#b5306b', textAlign: 'center', marginTop: 4 },
+  tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },
+  clear: { textAlign: 'center', textDecorationLine: 'underline', fontFamily: F.semi, marginTop: 4, color: C.ink },
+  boxHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
+  boxTitle: { fontFamily: F.display, fontSize: 16, color: C.ink },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+});

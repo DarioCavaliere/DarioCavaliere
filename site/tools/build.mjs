@@ -320,6 +320,11 @@ write("js/menu.js", readFileSync(path.join(SITE, "src/menu.js")));
 // s = the same text the homepage search looks through: description, region, kitchen and ingredients
 write("js/recipe-list.json", JSON.stringify(recipes.map(r => ({ i: r.id, t: r.title, u: r.url, s: [r.summary, r.region, r.kitchen, ...(r.ingredients || [])].filter(Boolean).join(" ").toLowerCase() }))));
 write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
+// the recipe feed for the Daddolo mobile app (it downloads this to stay up to date)
+write("data/app-recipes.json", JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
+  id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
+  time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, tags: r.tags || [], healthy: r.healthy || 0 })) }));
 write("404.html", head({ title: `Page not found – ${cfg.siteName}`, description: "This page isn't here. Find a recipe instead.", url: "/404.html", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName })
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
@@ -341,5 +346,5 @@ write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: cfg.s
   icons: [{ src: `/icon-192.png?v=${ICON_V}`, sizes: "192x192", type: "image/png" }, { src: `/icon-512.png?v=${ICON_V}`, sizes: "512x512", type: "image/png" }] }, null, 2));
 write("CNAME", new URL(BASE).hostname + "\n");   // GitHub Pages only; Cloudflare Pages ignores it
 write(".nojekyll", "");
-write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/fonts/*\n  Cache-Control: public, max-age=31536000\n  Access-Control-Allow-Origin: *\n");   // Cloudflare Pages headers
+write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/fonts/*\n  Cache-Control: public, max-age=31536000\n  Access-Control-Allow-Origin: *\n/data/*\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n");   // Cloudflare Pages headers
 console.log(`Built ${recipes.length} recipe pages for ${BASE} into ${path.relative(ROOT, DIST)}`);

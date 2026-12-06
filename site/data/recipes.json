@@ -32,7 +32,15 @@
    "Take the pan off the heat, scatter over the parsley, taste and add salt if needed. Serve straight away, while it's silky."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-tamago-sando",
@@ -73,7 +81,14 @@
    "Cut: use a sharp knife that isn't serrated and cut each sandwich diagonally. Saw back and forth only through the top slice of bread, then press straight down so the filling doesn't smear. Serve with the cut side facing up."
   ],
   "keep": "The egg filling keeps for 2 to 3 days in the fridge. Once assembled, eat the sandwiches within a day.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "breakfast",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-shakshuka",
@@ -113,7 +128,12 @@
    "Scatter over the crumbled feta and coriander and bring the pan to the table, with bread for dipping."
   ],
   "keep": "Best eaten fresh, because the eggs and crisp bits don't reheat well. Leftover sauce keeps in the fridge for up to 2 days. Warm it up and cook fresh eggs in it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "breakfast",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-lentil",
@@ -150,7 +170,14 @@
    "Blend until smooth, then season with salt and squeeze in lemon juice a little at a time, tasting as you go. The lemon brightens the earthy lentils."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 1
  },
  {
   "id": "h-chickpea",
@@ -186,7 +213,15 @@
    "Pour over the oil, season well with salt and pepper and toss everything together. Taste and add a little more vinegar if it needs more zing."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "h-carbonara",
@@ -223,7 +258,14 @@
    "Toss quickly and keep everything moving, adding more water a spoonful at a time, until the eggs thicken into a creamy, glossy sauce. If the pan is too hot the eggs will scramble, so go slowly. Serve at once with the rest of the pecorino and more pepper."
   ],
   "keep": "These egg and cheese sauces are at their best straight from the pan. Leftovers keep in the fridge for up to 1 day. Reheat gently in a pan with a splash of water, stirring, so the sauce turns creamy again.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-amatriciana",
@@ -261,7 +303,13 @@
    "Stir the guanciale back into the sauce, add the pasta and toss over the heat for a minute, loosening with pasta water if needed. Take it off the heat, add the pecorino, toss again and serve."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-milanese",
@@ -300,7 +348,13 @@
    "Off the heat, beat in the remaining cold butter and the Parmigiano. Cover and rest for 2 minutes, then serve: it should spread slowly across the plate in a wave."
   ],
   "keep": "Cool risotto quickly, within an hour, then keep it covered in the fridge and eat it within 1 day. Reheat it in a pan with a splash of stock until piping hot, or roll it into balls, coat in breadcrumbs and fry as arancini.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-pesto",
@@ -339,7 +393,15 @@
    "Drain the pasta and toss it in a bowl with the pesto and a spoonful of cooking water to loosen it. Don't put the pesto over heat, or the basil will darken and lose its fresh flavour."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-parmigiana",
@@ -377,7 +439,14 @@
    "Bake for about 40 minutes, until bubbling at the edges and golden on top. Let it rest for at least 20 minutes before cutting, so the layers set and slice cleanly."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It often slices even better the next day. Reheat portions in the oven at 180°C, covered with foil, for about 20 minutes, until hot in the middle.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-tiramisu",
@@ -415,7 +484,13 @@
    "Cover and chill for at least 4 hours, or overnight, so the biscuits soften and the flavours settle. Dust generously with cocoa just before serving."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-oyakodon",
@@ -457,7 +532,13 @@
    "Slide everything, with the sauce, over bowls of hot rice and scatter with spring onion."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-okonomiyaki",
@@ -497,7 +578,12 @@
    "Brush the top with okonomiyaki sauce, zigzag with mayonnaise and scatter with aonori and katsuobushi. The bonito flakes will wave in the heat."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-karaage",
@@ -536,7 +622,12 @@
    "Drain on kitchen paper and serve straight away with lemon wedges."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "h-miso",
@@ -571,7 +662,14 @@
    "Heat until steaming, without letting it boil: boiling dulls the flavour of the miso. Serve topped with spring onion."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "quick",
+   "healthy",
+   "lunch"
+  ],
+  "healthy": 1
  },
  {
   "id": "h-nikujaga",
@@ -614,7 +712,13 @@
    "Blanch the snow peas for a minute and scatter them over just before serving."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-bruschetta",
@@ -649,7 +753,15 @@
    "Spoon the tomatoes and some of their juices on top just before serving, so the bread stays crunchy."
   ],
   "keep": "Best made just before serving. The tomato topping keeps covered in the fridge for up to 1 day; toast fresh bread and assemble at the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-caprese",
@@ -684,7 +796,15 @@
    "Season with salt and a pinch of oregano, and finish with a generous drizzle of your best olive oil. Serve at room temperature."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "starters",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 2
  },
  {
   "id": "i-arancini",
@@ -725,7 +845,12 @@
    "Heat the oil to 170°C and fry a few at a time for about 4 minutes, turning, until deep golden all over. Drain on kitchen paper and wait a couple of minutes before eating, because the cheese inside gets very hot."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-suppli",
@@ -764,7 +889,12 @@
    "Fry at 170°C for 3 to 4 minutes until crisp and golden. Serve hot, so when you pull one apart the mozzarella stretches into a long string."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-panzanella",
@@ -802,7 +932,16 @@
    "Leave it for 20 minutes before serving. The salad gets better as the flavours mingle."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "i-crostini",
@@ -842,7 +981,12 @@
    "Toast the bread slices, spread them with the warm pâté and serve straight away."
   ],
   "keep": "Keep the pâté in a covered container in the fridge for up to 2 days and toast fresh bread when you serve it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-melone",
@@ -872,7 +1016,13 @@
    "Finish with a twist of black pepper and serve cold."
   ],
   "keep": "Best served fresh. Cut melon keeps covered in the fridge for 1 day; add the prosciutto just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-fiori",
@@ -910,7 +1060,12 @@
    "Heat the oil to 175°C. Dip each flower in the batter, let the excess drip off and fry for about 2 minutes until pale gold. Drain, sprinkle with salt and serve straight away."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-frittata",
@@ -947,7 +1102,14 @@
    "Slide the frittata onto a plate, flip it back into the pan and cook for 2 minutes more to set the other side. Serve warm or at room temperature, cut into wedges."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It's lovely cold or at room temperature, cut into squares for lunch or a picnic.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "breakfast",
+   "starters",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-cacio",
@@ -980,7 +1142,15 @@
    "Take the pan off the heat, wait a few seconds, then add the pecorino cream and toss quickly, adding water a little at a time, until the sauce is creamy and glossy. Serve straight away."
   ],
   "keep": "These egg and cheese sauces are at their best straight from the pan. Leftovers keep in the fridge for up to 1 day. Reheat gently in a pan with a splash of water, stirring, so the sauce turns creamy again.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-gricia",
@@ -1014,7 +1184,14 @@
    "Add the pecorino a handful at a time, tossing and adding a splash of water if needed, until the sauce turns creamy. Finish with plenty of black pepper."
   ],
   "keep": "These egg and cheese sauces are at their best straight from the pan. Leftovers keep in the fridge for up to 1 day. Reheat gently in a pan with a splash of water, stirring, so the sauce turns creamy again.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-arrabbiata",
@@ -1050,7 +1227,16 @@
    "Scatter over the parsley and serve. Taste first: if you want it angrier, add more chili."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-lasagne",
@@ -1086,7 +1272,13 @@
    "Bake for about 40 minutes, until the top is golden and the edges bubble. Rest for 15 minutes before cutting so the layers hold together."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It often slices even better the next day. Reheat portions in the oven at 180°C, covered with foil, for about 20 minutes, until hot in the middle.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-tagliatelle",
@@ -1140,7 +1332,13 @@
    "Tip: you can buy fresh tagliatelle to save time."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-vongole",
@@ -1179,7 +1377,13 @@
    "Toss in the parsley and serve right away, with a bowl on the table for the shells."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-norma",
@@ -1217,7 +1421,14 @@
    "Cook the pasta, toss it with the sauce, and serve topped with the remaining aubergine, more basil and a generous grating of ricotta salata."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-sorrentina",
@@ -1254,7 +1465,14 @@
    "Scatter over the remaining mozzarella and the Parmigiano and bake for about 10 minutes, until the cheese is melted and bubbling. Finish with fresh basil."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It often slices even better the next day. Reheat portions in the oven at 180°C, covered with foil, for about 20 minutes, until hot in the middle.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-orecchiette",
@@ -1291,7 +1509,14 @@
    "Serve topped with the toasted breadcrumbs, which add crunch in place of cheese."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-fagioli",
@@ -1330,7 +1555,14 @@
    "Add the pasta and simmer, stirring often so it doesn't stick, until tender. Rest for 5 minutes off the heat and serve with a drizzle of olive oil."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-saltimbocca",
@@ -1368,7 +1600,14 @@
    "Move the meat to a warm plate, pour the wine into the pan and let it bubble, scraping up the brown bits, until it reduces to a glossy sauce. Spoon it over the saltimbocca and serve."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-cacciatora",
@@ -1406,7 +1645,13 @@
    "Cover and simmer gently for about 45 minutes, until the chicken is tender and the sauce has thickened. Serve with bread or polenta."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-cotoletta",
@@ -1443,7 +1688,13 @@
    "Drain briefly on kitchen paper, sprinkle with salt and serve with lemon wedges."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-polpette",
@@ -1483,7 +1734,13 @@
    "Cover and simmer gently for 30 minutes, shaking the pan now and then. Serve with plenty of bread for the sauce."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-scaloppine",
@@ -1520,7 +1777,14 @@
    "Return the veal and its juices and turn it for a minute, until coated in a silky sauce. Scatter with parsley and serve."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-orata",
@@ -1557,7 +1821,13 @@
    "Roast for 20 to 25 minutes, until the flesh is opaque and flakes easily from the bone."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "dinner"
+  ],
+  "healthy": 1
  },
  {
   "id": "i-fiorentina",
@@ -1589,7 +1859,12 @@
    "Rest for 5 minutes, cut the meat off the bone and slice it thickly. Season with coarse salt, pepper and a drizzle of olive oil."
   ],
   "keep": "Keep leftover steak wrapped in the fridge for up to 2 days. Slice it thinly and eat it cold, or warm it very briefly in a hot pan so it doesn't cook further.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-salsiccia",
@@ -1622,7 +1897,13 @@
    "Add the sausages to the greens for the last 5 minutes so the flavours mingle, then serve."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-patate",
@@ -1653,7 +1934,12 @@
    "Roast for 40 to 45 minutes, turning once halfway, until deep golden and crisp outside and fluffy inside."
   ],
   "keep": "Keep them covered in the fridge for up to 2 days. Reheat on a tray in a hot oven (220°C) for about 10 minutes so they crisp up again; the microwave makes them soft.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-peperonata",
@@ -1689,7 +1975,12 @@
    "Stir in a splash of vinegar and torn basil and season with salt. It's lovely warm or at room temperature."
   ],
   "keep": "Keep it covered in the fridge for up to 3 days; it tastes even better the next day. Serve it at room temperature or gently warmed.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-caponata",
@@ -1729,7 +2020,12 @@
    "Stir in the vinegar and sugar and let it bubble for a minute, then fold in the aubergine and leave to cool. Caponata tastes best the next day, at room temperature."
   ],
   "keep": "Keep it covered in the fridge for up to 3 days; it tastes even better the next day. Serve it at room temperature or gently warmed.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-carciofi",
@@ -1763,7 +2059,12 @@
    "Cover and cook on low heat for 35 to 40 minutes, until a knife slides easily into the base. Serve warm, with the cooking juices spooned over."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-fagiolini",
@@ -1796,7 +2097,12 @@
    "Season and finish with torn basil."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-zucchine",
@@ -1827,7 +2133,13 @@
    "Season with salt and pepper and toss with the parsley."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-finocchi",
@@ -1859,7 +2171,15 @@
    "Arrange the fennel, oranges, onion and olives on a plate, season with salt and pepper, and drizzle with the oil and the saved orange juice."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "i-uccelletto",
@@ -1892,7 +2212,12 @@
    "Season with pepper and finish with a drizzle of oil."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-funghetto",
@@ -1924,7 +2249,12 @@
    "Add the aubergine and basil and toss gently for 2 minutes, until everything is coated."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-pannacotta",
@@ -1960,7 +2290,12 @@
    "For the sauce, simmer the berries with the sugar for 5 minutes, then cool. Dip each mould briefly in hot water, turn out the panna cotta and spoon the sauce over."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-cannoli",
@@ -2002,7 +2337,12 @@
    "Beat the drained ricotta with the icing sugar until smooth, then fold in the chocolate and orange peel. Pipe it into the shells just before serving, so they stay crisp."
   ],
   "keep": "Store the shells and the filling separately: shells in an airtight tin at room temperature, filling covered in the fridge for up to 2 days. Fill them just before serving so the shells stay crisp.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-affogato",
@@ -2033,7 +2373,14 @@
    "Brew the espresso and pour it over the gelato at the table. Scatter with chocolate and eat straight away."
   ],
   "keep": "This one doesn't keep. Make it just before you want to eat it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-crostata",
@@ -2071,7 +2418,13 @@
    "Bake for about 35 minutes, until golden. Let it cool completely before slicing, so the jam sets."
   ],
   "keep": "Keep it covered or in an airtight tin at room temperature for up to 2 days. Wrap cut edges so they don't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-cantucci",
@@ -2109,7 +2462,13 @@
    "Lay the slices flat and bake for 10 minutes more, until dry and crisp. They keep for weeks in a tin."
   ],
   "keep": "Store it in an airtight tin at room temperature. It keeps well for a couple of weeks.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-nonna",
@@ -2148,7 +2507,13 @@
    "Bake for about 45 minutes, until golden. Cool completely and dust with icing sugar before serving."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich desserts shouldn't sit at room temperature for long, and some contain raw egg.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "i-bonet",
@@ -2186,7 +2551,13 @@
    "Cool, then chill for at least 3 hours. Run a knife around the edge and turn it out onto a plate, so the caramel runs down the sides."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-tortellini",
@@ -2220,7 +2591,12 @@
    "Ladle the tortellini and plenty of broth into warm bowls and grate over Parmigiano at the table."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-zucca",
@@ -2259,7 +2635,14 @@
    "Take the risotto off the heat, stir in the Parmigiano and rest it for a minute. Serve topped with the crisp sage and a spoon of the sage butter."
   ],
   "keep": "Cool risotto quickly, within an hour, then keep it covered in the fridge and eat it within 1 day. Reheat it in a pan with a splash of stock until piping hot, or roll it into balls, coat in breadcrumbs and fry as arancini.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-polenta",
@@ -2298,7 +2681,14 @@
    "Spoon the polenta onto warm plates, make a hollow in the middle and fill it with the mushrooms. Finish with chopped parsley."
   ],
   "keep": "Keep the polenta and the mushrooms covered in the fridge for up to 2 days. Polenta sets firm as it cools: slice it and pan-fry or grill the slices, then top with the reheated mushrooms.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-rinforzo",
@@ -2336,7 +2726,13 @@
    "Toss gently and leave the salad for at least an hour, so the cauliflower soaks up the dressing. It's meant to sit and gets better over the holidays."
   ],
   "keep": "This salad is meant to sit in its dressing. Keep it covered in the fridge for up to 2 days and bring it to room temperature before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "healthy",
+   "starters",
+   "lunch"
+  ],
+  "healthy": 2
  },
  {
   "id": "s-struffoli",
@@ -2378,7 +2774,13 @@
    "Pile them onto a plate in a mound or a ring, using wet hands to shape them, and decorate with sprinkles and candied fruit. They hold together as the honey cools."
   ],
   "keep": "Keep it covered or in an airtight tin at room temperature for up to 2 days. Wrap cut edges so they don't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-castagnaccio",
@@ -2414,7 +2816,14 @@
    "Bake for about 35 minutes, until the top is dry and crackled. Serve warm or at room temperature."
   ],
   "keep": "Keep it covered or in an airtight tin at room temperature for up to 2 days. Wrap cut edges so they don't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "s-nabe",
@@ -2456,7 +2865,12 @@
    "Set the pot on the table, over a portable burner if you have one, and let everyone help themselves, adding more ingredients as you go."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-ravioli",
@@ -2497,7 +2911,14 @@
    "Cook the ravioli in salted boiling water for about 3 minutes, lift them out with a slotted spoon and toss them gently in the sauce with torn basil."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-gnocchetti",
@@ -2535,7 +2956,14 @@
    "Serve in bowls with spoonfuls of cold stracciatella and basil on top. The contrast of hot and cold is the point."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-polpette-melanzane",
@@ -2576,7 +3004,13 @@
    "For the sauce, squeeze the grated cucumber dry and mix it with the yogurt, lemon juice, the rest of the garlic and salt. Serve the polpette warm with the cool sauce."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-puccia",
@@ -2617,7 +3051,14 @@
    "Split the warm breads open and fill them with the meatballs, tomato slices and rocket."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-torta-salmone",
@@ -2656,7 +3097,14 @@
    "Pour the mixture over the filling and bake for about 35 minutes, until set in the middle and golden on top. Let it rest for 10 minutes before slicing."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-cheesecake-pandoro",
@@ -2697,7 +3145,13 @@
    "Scatter the crumble and toasted almonds over the cheesecake and chill for at least 4 hours before releasing it from the tin."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-lasagne-cicoria",
@@ -2734,7 +3188,14 @@
    "Finish with béchamel and a good handful of pecorino, and bake for about 35 minutes, until golden and bubbling. Rest for 10 minutes before cutting."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It often slices even better the next day. Reheat portions in the oven at 180°C, covered with foil, for about 20 minutes, until hot in the middle.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-crostata-pesche",
@@ -2773,7 +3234,13 @@
    "Bake for about 35 minutes, until golden. Cool completely before slicing so the jam sets."
   ],
   "keep": "Keep it covered or in an airtight tin at room temperature for up to 2 days. Wrap cut edges so they don't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-crudaiola",
@@ -2810,7 +3277,15 @@
    "Fish out the garlic clove and serve straight away."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-pasta-broccoli",
@@ -2848,7 +3323,14 @@
    "Bake for about 20 minutes, until golden and crisp on top and melting underneath."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. It often slices even better the next day. Reheat portions in the oven at 180°C, covered with foil, for about 20 minutes, until hot in the middle.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-ortolana",
@@ -2885,7 +3367,15 @@
    "Finish with torn basil and a drizzle of olive oil."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-panzanella-fagioli",
@@ -2923,7 +3413,16 @@
    "Rest for 15 minutes before serving so the bread soaks up the juices."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "r-tagliolini-salmone",
@@ -2962,7 +3461,14 @@
    "Cook the tagliolini for about 2 minutes, then lift them into the sauce with the rest of the truffle butter and a splash of cooking water. Toss gently and finish with chives."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-piselli",
@@ -3000,7 +3506,15 @@
    "Serve topped with the chopped pistachios and the rest of the pecorino."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-frittata-zucca",
@@ -3037,7 +3551,12 @@
    "Flip the frittata with the help of a plate and cook for 2 minutes more. Serve warm or at room temperature."
   ],
   "keep": "Keep them covered in the fridge for up to 2 days. Reheat on a tray in a hot oven (220°C) for about 10 minutes so they crisp up again; the microwave makes them soft.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "breakfast",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-burger-lenticchie",
@@ -3077,7 +3596,14 @@
    "Toast the buns and fill them with the burgers, chicory and shaved pecorino."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-sgombro",
@@ -3115,7 +3641,14 @@
    "Serve topped with toasted breadcrumbs and parsley, which add crunch in place of cheese."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-risotto-pomodorini",
@@ -3156,7 +3689,13 @@
    "Spoon into bowls and top with the roasted tomatoes, anchovy fillets and a spoonful of cold stracciatella."
   ],
   "keep": "Cool risotto quickly, within an hour, then keep it covered in the fridge and eat it within 1 day. Reheat it in a pan with a splash of stock until piping hot, or roll it into balls, coat in breadcrumbs and fry as arancini.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-tagliolini-cavolfiore",
@@ -3194,7 +3733,14 @@
    "Finish with a twist of black pepper."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-carrozza",
@@ -3232,7 +3778,14 @@
    "Drain on kitchen paper, sprinkle with salt and eat hot."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-cavolo-nero",
@@ -3269,7 +3822,15 @@
    "Serve topped with torn burrata and a pinch of chili flakes."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-cous-cous",
@@ -3310,7 +3871,15 @@
    "Pour the cold gazpacho into shallow bowls and pile the couscous in the middle."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "healthy",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "r-insalatona",
@@ -3348,7 +3917,14 @@
    "Toss the leaves, apple and fennel with the dressing and top with crumbled goat's cheese and walnuts."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 2
  },
  {
   "id": "r-tortino",
@@ -3387,7 +3963,14 @@
    "Bake for 10 to 11 minutes, until the edges are firm but the centre still wobbles. Turn them out straight away and serve warm."
   ],
   "keep": "Best eaten warm, straight from the oven, while the centre is molten. You can fill the ramekins up to a day ahead and keep them in the fridge, then bake them just before serving, adding a minute to the time.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-peperoni",
@@ -3423,7 +4006,15 @@
    "Finish with chopped parsley."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-peperoni-menta",
@@ -3466,7 +4057,14 @@
    "Divide the pasta between plates and finish with grated Parmigiano, black pepper and a few mint leaves."
   ],
   "keep": "Keep it in an airtight container in the fridge for 1 to 2 days. Reheat it in a pan with a little water to make the sauce creamy again. The pepper cream on its own keeps for about 2 days in the fridge.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-peperoni-ripieni",
@@ -3511,7 +4109,13 @@
    "In an air fryer: cook at 180°C for about 18 to 22 minutes, checking in the last few minutes. For a more golden, crisp top, raise it to 190°C for the last 3 to 4 minutes. Very large or fleshy peppers may need a few minutes more."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-focaccia-rosmarino",
@@ -3553,7 +4157,16 @@
    "Take the focaccia out of the oven and, while it's still hot, brush it all over with water and oil. Decorate with rosemary needles."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "starters",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-burrata-avocado",
@@ -3589,7 +4202,13 @@
    "Dust with black pepper and scatter with the pine nuts. If you like, toast the pine nuts first in a dry pan for 2 to 3 minutes until golden. Serve straight away, before the avocado darkens."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-carbonara-zucchine",
@@ -3629,7 +4248,15 @@
    "Finally, add the cooked courgettes and a generous grind of freshly ground black pepper, mix well and finish with the pecorino you kept aside. You can also make it with other vegetables, such as artichokes, asparagus, peas or a mix."
   ],
   "keep": "These egg and cheese sauces are at their best straight from the pan. Leftovers keep in the fridge for up to 1 day. Reheat gently in a pan with a splash of water, stirring, so the sauce turns creamy again.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-risotto-arancia",
@@ -3668,7 +4295,13 @@
    "Serve with bottarga grated over the top at the table."
   ],
   "keep": "Cool risotto quickly, within an hour, then keep it covered in the fridge and eat it within 1 day. Reheat it in a pan with a splash of stock until piping hot, or roll it into balls, coat in breadcrumbs and fry as arancini.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-patate-dolci",
@@ -3706,7 +4339,11 @@
    "Serve the wedges hot with both dips on the side."
   ],
   "keep": "Keep them covered in the fridge for up to 2 days. Reheat on a tray in a hot oven (220°C) for about 10 minutes so they crisp up again; the microwave makes them soft.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-gnocchi-ricotta",
@@ -3747,7 +4384,13 @@
    "Toss them gently in the warm courgette cream and serve topped with stracciatella and anchovies."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-polpettine-verde",
@@ -3789,7 +4432,13 @@
    "Spoon the sauce over the warm meatballs and serve."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-orata-maionese",
@@ -3826,7 +4475,14 @@
    "Serve the fish skin side up with a spoonful of the sauce."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "r-risotto-hokkaido",
@@ -3863,7 +4519,13 @@
    "Take it off the heat and beat in the rest of the butter and the Parmigiano. Rest for a minute before serving."
   ],
   "keep": "Cool risotto quickly, within an hour, then keep it covered in the fridge and eat it within 1 day. Reheat it in a pan with a splash of stock until piping hot, or roll it into balls, coat in breadcrumbs and fry as arancini.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-shio",
@@ -3906,7 +4568,12 @@
    "Top with the chashu or chicken, the halved egg, spring onion and a sheet of nori tucked at the side. Eat straight away, while the noodles are springy."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-shoyu",
@@ -3951,7 +4618,12 @@
    "Arrange the chashu, marinated egg, menma, spring onion and nori on top and serve straight away."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-miso",
@@ -3997,7 +4669,12 @@
    "Top with the sweetcorn, a pat of butter that melts into the broth, and spring onion."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-tonkotsu",
@@ -4041,7 +4718,12 @@
    "Top with chashu, the halved eggs, spring onion, pickled ginger and sesame."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-mayu",
@@ -4084,7 +4766,12 @@
    "Drizzle a spoonful or two of mayu over each bowl and top with chashu, the halved egg, wood ear mushrooms and spring onion."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-veg-miso",
@@ -4129,7 +4816,13 @@
    "Top with the corn, a pat of butter, the halved egg, bean sprouts and spring onion."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-vegan-shoyu",
@@ -4174,7 +4867,14 @@
    "Top with the crispy tofu, bok choy, shiitake, spring onion and a sheet of nori."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-vegan-tantan",
@@ -4219,7 +4919,14 @@
    "Top with the soy mince and spring onion and finish with a generous drizzle of chili oil."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-tantanmen",
@@ -4264,7 +4971,12 @@
    "Top with the spicy pork and spring onion and finish with chili oil."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-tsukemen",
@@ -4307,7 +5019,12 @@
    "Pour the hot broth into small bowls and add the spring onion. Dip a mouthful of noodles into the broth as you eat."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-hiyashi",
@@ -4352,7 +5069,13 @@
    "Pour over the dressing and finish with sesame seeds and a dab of mustard on the side."
   ],
   "keep": "Best eaten freshly made. Keep the toppings and the sauce or dressing in separate containers in the fridge for up to 2 days, and cook fresh noodles when you want to eat it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "j-mazesoba",
@@ -4397,7 +5120,13 @@
    "Mix everything together vigorously at the table, so the yolk turns into a glossy sauce that coats the noodles."
   ],
   "keep": "Best eaten freshly made. Keep the toppings and the sauce or dressing in separate containers in the fridge for up to 2 days, and cook fresh noodles when you want to eat it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-pastor",
@@ -4438,7 +5167,14 @@
    "Fill each tortilla with pork, pineapple, chopped onion and coriander, and finish with a squeeze of lime."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-guacamole",
@@ -4473,7 +5209,15 @@
    "Taste and add more salt or lime, then serve straight away with tortilla chips, before the avocado starts to brown."
   ],
   "keep": "Guacamole browns quickly. Press cling film right onto the surface and keep it in the fridge for up to 1 day, then give it a stir before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-pozole",
@@ -4508,7 +5252,12 @@
    "Serve in deep bowls with the shredded cabbage, sliced radish, lime wedges and tostadas on the side, so everyone can add their own crunch."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-enchiladas",
@@ -4548,7 +5297,13 @@
    "Bake for about 15 minutes, until hot and bubbling at the edges."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-cochinita",
@@ -4586,7 +5341,13 @@
    "Shred the pork with two forks and mix it with its juices. Serve in warm tortillas topped with the pickled onions."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-chilaquiles",
@@ -4627,7 +5388,13 @@
    "Plate straight away and top with the eggs, crème fraîche, crumbled cheese, sliced onion and coriander."
   ],
   "keep": "Best eaten fresh, because the eggs and crisp bits don't reheat well. Leftover sauce keeps in the fridge for up to 2 days. Warm it up and cook fresh eggs in it.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "breakfast",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-churros",
@@ -4670,7 +5437,13 @@
    "For the chocolate, whisk the milk with the cornflour, add the chocolate and heat gently, whisking, until thick and glossy. Serve in cups for dipping."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-birria-ramen",
@@ -4712,7 +5485,12 @@
    "Drizzle with the red fat and finish with chopped onion, coriander and a squeeze of lime."
   ],
   "keep": "Keep the broth and the toppings in separate airtight containers in the fridge for up to 2 days, and cook fresh noodles when you reheat: noodles left sitting in broth turn soft. Bring the broth back to a simmer before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-cauli-tacos",
@@ -4752,7 +5530,16 @@
    "Warm the tortillas in a dry pan and fill them with cauliflower, pickled cabbage, a drizzle of chipotle crema and coriander. Squeeze over the rest of the lime."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "m-esquites",
@@ -4791,7 +5578,14 @@
    "Spoon into bowls, top with the avocado and crumbled feta, and dust with a little more chili."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 3
  },
  {
   "id": "n-butter-chicken",
@@ -4832,7 +5626,13 @@
    "Add the chicken and simmer for 5 minutes so it absorbs the sauce. Serve with rice or naan."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-dal",
@@ -4870,7 +5670,14 @@
    "Pour the sizzling tadka over the dal. It will hiss and fill the kitchen with its aroma. Finish with coriander and serve with rice."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 1
  },
  {
   "id": "n-chana",
@@ -4908,7 +5715,15 @@
    "Stir in the amchur for a gentle sourness, season with salt and finish with coriander."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-palak",
@@ -4948,7 +5763,14 @@
    "Stir in the cream and the paneer and warm through gently before serving."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-biryani",
@@ -4990,7 +5812,13 @@
    "Rest for 10 minutes before opening, then mix gently from the bottom as you serve, so everyone gets chicken and rice."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-aloo-gobi",
@@ -5028,7 +5856,12 @@
    "Take off the lid and turn up the heat for a few minutes so the edges crisp and colour. Finish with garam masala and coriander."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-moilee",
@@ -5069,7 +5902,13 @@
    "Slide in the fish and tomato slices and poach gently for 6 to 8 minutes, until the fish flakes easily. Season and finish with a squeeze of lime."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-tikka-tacos",
@@ -5110,7 +5949,15 @@
    "Grill or pan-fry the paneer and pepper over high heat until charred at the edges. Warm the tortillas or naan, then fill them and top with the pickled onion and chutney."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-masala-mac",
@@ -5151,7 +5998,14 @@
    "Heat the ghee in a small pan, add the cumin seeds and let them sizzle for a few seconds, then pour the tempering over the mac and cheese. Finish with coriander."
   ],
   "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "n-lassi-pannacotta",
@@ -5188,7 +6042,13 @@
    "Pour into glasses and chill for at least 2 hours, until set. Top with chopped pistachios before serving."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-arayes",
@@ -5230,7 +6090,14 @@
    "Cut into wedges and serve hot with tahini sauce or yogurt."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-maqluba",
@@ -5274,7 +6141,13 @@
    "Put a large tray on top of the pot and flip it over in one confident move. Tap the pot, lift it away and you have a golden dome. Scatter with toasted nuts and serve with yogurt."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-musakhan",
@@ -5312,7 +6185,13 @@
    "Scatter with toasted pine nuts and a final dusting of sumac and serve while warm."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-hummus",
@@ -5348,7 +6227,15 @@
    "Spread it in a shallow bowl, making a swirl with the back of a spoon, and fill the dip with olive oil. Finish with paprika, a few whole chickpeas and chopped parsley."
   ],
   "keep": "Keep it in a covered container in the fridge for up to 3 days, with a thin layer of olive oil on top to stop it drying out. Let it sit at room temperature for 15 minutes before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-falafel",
@@ -5390,7 +6277,14 @@
    "Drain on kitchen paper and serve in warm pita with tahini sauce and salad."
   ],
   "keep": "These are best eaten fresh, while they're crisp. Leftovers keep in an airtight container in the fridge for up to 1 day. Reheat them on a tray in a hot oven (200°C) for 8 to 10 minutes to crisp them up again, rather than in the microwave.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-fattoush",
@@ -5431,7 +6325,15 @@
    "Just before serving, toss the vegetables and herbs with the dressing, then fold in the crispy pitta so it stays crunchy."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "me-baba",
@@ -5466,7 +6368,14 @@
    "Spread it in a bowl, drizzle with olive oil and scatter with pomegranate seeds and parsley."
   ],
   "keep": "Keep it in a covered container in the fridge for up to 3 days, with a thin layer of olive oil on top to stop it drying out. Let it sit at room temperature for 15 minutes before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "starters",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-mujaddara",
@@ -5502,7 +6411,15 @@
    "Rest for 5 minutes, fluff with a fork and pile onto a platter. Top with the crispy onions and serve with salad or yogurt."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-shawarma",
@@ -5543,7 +6460,13 @@
    "Warm the flatbreads and fill them with the chicken, garlic sauce, pickles, tomato and parsley. Roll them up tightly and serve."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-knafeh",
@@ -5583,7 +6506,13 @@
    "Bake at 190°C for about 35 minutes, until deep golden. Turn it out onto a plate, pour over the cool syrup and scatter with pistachios. Serve warm, while the cheese is stretchy."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich desserts shouldn't sit at room temperature for long, and some contain raw egg.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "me-tabbouleh",
@@ -5620,7 +6549,15 @@
    "Dress with the olive oil, the remaining lemon juice, allspice and salt, and serve straight away. It should be mostly green, with just a little bulgur."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 2
  },
  {
   "id": "me-freekeh",
@@ -5657,7 +6594,13 @@
    "Ladle into bowls and scatter with chopped parsley."
   ],
   "keep": "This keeps well: cool it, then store it covered in the fridge for up to 2 days. The flavour often gets even better overnight. Reheat gently in a pan until piping hot, adding a splash of water if it has thickened.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "lunch"
+  ],
+  "healthy": 1
  },
  {
   "id": "x-protein-bowl",
@@ -5699,7 +6642,14 @@
    "Divide the rice, greens and cucumber between two bowls, lay the sliced chicken on top and spoon over the yogurt sauce."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-med-salad",
@@ -5741,7 +6691,14 @@
    "Crumble the feta over the top and serve straight away."
   ],
   "keep": "Salads are best fresh. To keep some, store the undressed ingredients in the fridge for up to 1 day and dress them just before eating. Keep crunchy things like toasted bread or nuts separate until the last minute.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "healthy",
+   "lunch",
+   "vegetarian"
+  ],
+  "healthy": 2
  },
  {
   "id": "x-salmon-bowl",
@@ -5787,7 +6744,13 @@
    "Finish with sesame seeds and spring onions."
   ],
   "keep": "Seafood is best eaten the day it's cooked. If you have leftovers, cool them quickly, keep them covered in the fridge and eat them within 1 day, reheating gently.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "healthy",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-quinoa-bowl",
@@ -5828,7 +6791,16 @@
    "Divide the quinoa between two bowls with the spinach, pile the roasted vegetables on top and drizzle with the tahini dressing."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "healthy",
+   "lunch",
+   "dinner",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-chicken-wrap",
@@ -5871,7 +6843,15 @@
    "Spread each wrap with sauce, add lettuce, tomato, cucumber, onion and chicken in a line down the middle, then fold in the bottom and roll it up tightly. Cut in half to serve."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "hungry",
+   "quick",
+   "healthy",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-greek-prep",
@@ -5915,7 +6895,15 @@
    "Let everything cool, then divide it between four containers, keeping the tzatziki in a small pot on the side so nothing goes soggy."
   ],
   "keep": "Cool rice dishes quickly, within an hour, then keep them covered in the fridge and eat them within 1 day. Reheat until piping hot all the way through, adding a splash of water so the rice doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "healthy",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-pancakes",
@@ -5958,7 +6946,13 @@
    "Keep them warm in a low oven while you cook the rest, then stack them up with butter, maple syrup and berries."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "breakfast",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "x-overnight-oats",
@@ -5997,7 +6991,13 @@
    "In the morning give it a stir, loosen with a splash of milk if it's too thick, and top with berries and almonds. Eat it cold or warm it for a minute in the microwave."
   ],
   "keep": "Store leftovers in an airtight container in the fridge for up to 2 days. Reheat gently until piping hot all the way through, covered so it doesn't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "breakfast",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "x-banana-bread",
@@ -6044,7 +7044,16 @@
    "Cool: leave it in the tin for 10 minutes, then lift it onto a cooling rack. Let it cool before slicing."
   ],
   "keep": "Keep it covered in the fridge for up to 3 to 4 days. It firms up as it chills, and a slice is good straight from the fridge.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "healthy",
+   "breakfast",
+   "dessert",
+   "vegetarian",
+   "vegan"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-apple-cake",
@@ -6089,7 +7098,14 @@
    "Variations: for fewer carbs, use 1 apple instead of 2. For extra protein, use 80 g whey and 40 g almond flour, adding a little more yogurt if the batter seems dry."
   ],
   "keep": "Keep it covered in the fridge for up to 3 to 4 days. It firms up as it chills, and a slice is good straight from the fridge.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "healthy",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 3
  },
  {
   "id": "x-brownies",
@@ -6130,7 +7146,13 @@
    "Leave to cool completely in the tin, ideally chilling for an hour, before cutting into 16 squares. They cut much more neatly once cold."
   ],
   "keep": "Keep it covered or in an airtight tin at room temperature for up to 2 days. Wrap cut edges so they don't dry out.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "x-cheesecake",
@@ -6170,7 +7192,13 @@
    "Run a warm knife around the edge before opening the tin, and serve topped with berries."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  },
  {
   "id": "x-mousse",
@@ -6208,6 +7236,13 @@
    "Spoon into glasses and chill for at least 3 hours, until set. Because the eggs are raw, use the freshest eggs you can find."
   ],
   "keep": "Keep it covered in the fridge for up to 2 days. Dairy-rich and set desserts shouldn't sit at room temperature for long.",
-  "photo": true
+  "photo": true,
+  "tags": [
+   "quick",
+   "sweet",
+   "dessert",
+   "vegetarian"
+  ],
+  "healthy": 0
  }
 ]

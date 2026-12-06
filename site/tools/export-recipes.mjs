@@ -18,7 +18,8 @@ const data = await page.evaluate(() => allRecipes().filter(r => r.house).map(r =
     course: COURSES[r.course] || "", kitchen: k ? k.name : "", kitchenKey: r.cuisine || "",
     time: Number(r.time) || 0, serves: Number(r.serves) || 0, kcal: kcal(r) || 0,
     diet: r.diet || "", vegetarian: !!t.veg, spicy: !!t.spicy, allergens: t.allergens || [],
-    ingredients: r.ingredients || [], steps: r.steps || [], keep: storageTip(r), photo: !!PHOTOS[r.id]
+    ingredients: r.ingredients || [], steps: r.steps || [], keep: storageTip(r), photo: !!PHOTOS[r.id],
+    tags: [...MOODS, ...MEALS].filter(m => m.test(r)).map(m => m.key), healthy: healthyRank(r) || 0   // the homepage filters, for the mobile app
   };
 }));
 writeFileSync(path.join(root, "site/data/recipes.json"), JSON.stringify(data, null, 1));

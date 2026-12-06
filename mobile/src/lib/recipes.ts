@@ -1,0 +1,116 @@
+// Recipes come from daddolo.com. Free: loaded online each time. Daddolo+: kept on the phone (with photos) to cook offline.
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export type Recipe = {
+  id: string; slug: string; title: string; summary: string; category: string; course: string; kitchen: string; kitchenKey: string;
+  time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
+  ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
+};
+type Feed = { v: number; updated: string; recipes: Recipe[] };
+
+export const SITE = 'https://www.daddolo.com';
+const DATA = process.env.EXPO_PUBLIC_DATA_URL || SITE;   // a local copy of the site while developing
+const FEED_URL = DATA + '/data/app-recipes.json';
+const CACHE_KEY = 'daddolo-feed';
+
+export async function loadCachedFeed(): Promise<Recipe[] | null> {
+  try { const s = await AsyncStorage.getItem(CACHE_KEY); if (!s) return null; const f = JSON.parse(s) as Feed; return f.recipes?.length ? f.recipes : null; } catch { return null; }
+}
+export async function fetchFeed(): Promise<Recipe[] | null> {
+  try {
+    const res = await fetch(FEED_URL, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return null;
+    const f = (await res.json()) as Feed;
+    if (!f.recipes?.length) return null;
+    await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(f));
+    return f.recipes;
+  } catch { return null; }
+}
+
+export const photoUrl = (r: Recipe, wide = true) => r.photo ? `${DATA}/assets/food/${r.id}${wide ? '-wide' : ''}.webp` : null;
+export const recipeUrl = (r: Recipe) => `${SITE}/recipes/${r.slug}/`;
+
+export function fmtTime(min: number) {
+  if (!min) return '';
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
+}
+
+/* the homepage filters, worked out by the website's own rules (tags in the feed) */
+export const MOODS = [
+  { key: 'cosy', label: 'A warm hug', face: '#dccdf7' },
+  { key: 'hungry', label: 'Starving', face: '#efc898' },
+  { key: 'quick', label: 'In a rush', face: '#f5dcb8' },
+  { key: 'sweet', label: 'Sweet tooth', face: '#e3a3e8' },
+  { key: 'healthy', label: 'Healthy', face: '#a9b8f0' },
+];
+export const MEALS = [
+  { key: 'breakfast', label: 'Breakfast' }, { key: 'starters', label: 'Starters' }, { key: 'lunch', label: 'Lunch' },
+  { key: 'dinner', label: 'Dinner' }, { key: 'dessert', label: 'Dessert' },
+];
+export const DIETS = [{ key: 'vegetarian', label: 'Vegetarian' }, { key: 'vegan', label: 'Vegan' }];
+export const KITCHENS = [
+  { key: 'italian', label: 'Italian' }, { key: 'middleeast', label: 'Middle Eastern' }, { key: 'japanese', label: 'Japanese' },
+  { key: 'mexican', label: 'Mexican' }, { key: 'indian', label: 'Indian' },
+];
+const TITLES: Record<string, string> = {
+  cosy: 'A warm hug', hungry: 'Starving', quick: 'In a rush', sweet: 'Sweet tooth', healthy: 'Healthy',
+  breakfast: 'Breakfast', starters: 'Starters', lunch: 'Lunch', dinner: 'Dinner', dessert: 'Dessert', vegetarian: 'Vegetarian', vegan: 'Vegan',
+};
+const courseW = (r: Recipe) => r.category === 'Mains' ? 0 : (r.category === 'Desserts' || r.category === 'Baking') ? 2 : 1;
+
+/** every chosen chip must match (like the website); kitchens: any of the chosen ones */
+export function filterRecipes(all: Recipe[], picks: Set<string>, maxTime: number | null, maxKcal: number | null) {
+  const kitchens = [...picks].filter(p => p.startsWith('k:')).map(p => p.slice(2));
+  const tags = [...picks].filter(p => !p.startsWith('k:'));
+  const list = all.filter(r => tags.every(t => r.tags.includes(t)) && (!kitchens.length || kitchens.includes(r.kitchenKey))
+    && (maxTime == null || (r.time > 0 && r.time <= maxTime)) && (maxKcal == null || (r.kcal > 0 && r.kcal <= maxKcal)));
+  if (picks.has('healthy')) list.sort((a, b) => b.healthy - a.healthy);
+  else list.sort((a, b) => courseW(a) - courseW(b));
+  return list;
+}
+export const pickTitle = (picks: Set<string>) => [...picks].map(p => p.startsWith('k:') ? KITCHENS.find(k => k.key === p.slice(2))?.label : TITLES[p]).filter(Boolean).join(' · ');
+
+/** the same dish for everyone all day, a different one each day (same rule as the website) */
+export function dishOfDay(all: Recipe[]) {
+  const list = all.filter(r => r.photo).sort((a, b) => a.id.localeCompare(b.id));
+  if (!list.length) return null;
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return list[(day * 7919) % list.length];
+}
+
+export function searchRecipes(all: Recipe[], q: string) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return all.map(r => {
+    const t = r.title.toLowerCase(), hay = [r.summary, r.kitchen, r.category, ...r.ingredients].join(' ').toLowerCase();
+    let score = 0;
+    for (const w of words) { if (t.includes(w)) score += 3; else if (hay.includes(w)) score += 1; else return null; }
+    return { r, score };
+  }).filter((x): x is { r: Recipe; score: number } => !!x).sort((a, b) => b.score - a.score).map(x => x.r);
+}
+
+/* "Cooking for": rescale the amount at the start of an ingredient line ("1 1/2 tbsp", "½ lemon", "2-3 cloves") */
+const UNI: Record<string, number> = { '½': .5, '⅓': 1 / 3, '⅔': 2 / 3, '¼': .25, '¾': .75, '⅛': .125 };
+const NUM = String.raw`(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?\s*[½⅓⅔¼¾⅛]?|[½⅓⅔¼¾⅛])`;
+const LEAD = new RegExp(`^(${NUM})(?:\\s*(-|–|to)\\s*(${NUM}))?`);
+function parseNum(t: string) {
+  t = t.trim();
+  let m = t.match(/^(\d+)\s+(\d+)\/(\d+)$/); if (m) return Number(m[1]) + Number(m[2]) / Number(m[3]);
+  m = t.match(/^(\d+)\/(\d+)$/); if (m) return Number(m[1]) / Number(m[2]);
+  m = t.match(/^(\d+(?:[.,]\d+)?)?\s*([½⅓⅔¼¾⅛])?$/); if (m) return (m[1] ? parseFloat(m[1].replace(',', '.')) : 0) + (m[2] ? UNI[m[2]] : 0);
+  return 0;
+}
+function niceNum(v: number) {
+  if (v >= 10) return String(Math.round(v));
+  const q = Math.round(v * 4) / 4, whole = Math.floor(q), frac = q - whole;
+  const f = frac === .25 ? '¼' : frac === .5 ? '½' : frac === .75 ? '¾' : '';
+  return whole ? `${whole}${f}` : f || String(Math.round(v * 10) / 10);
+}
+export function scaleLine(line: string, factor: number) {
+  if (factor === 1) return line;
+  const m = line.match(LEAD); if (!m) return line;
+  const a = parseNum(m[1]); if (!a) return line;
+  const b = m[3] ? parseNum(m[3]) : 0;
+  return niceNum(a * factor) + (b ? `${m[2] === 'to' ? ' to ' : '-'}${niceNum(b * factor)}` : '') + line.slice(m[0].length);
+}

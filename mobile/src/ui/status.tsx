@@ -1,0 +1,19 @@
+import { router } from 'expo-router';
+import { ActivityIndicator, View } from 'react-native';
+import { useApp } from '@/lib/store';
+import { Box, Btn, H, T } from './kit';
+import { C } from './theme';
+
+/** shown instead of recipes while they load, or when there's no connection */
+export function RecipesGate({ children }: { children: React.ReactNode }) {
+  const { status, recipes, retry, plus } = useApp();
+  if (recipes.length) return <>{children}</>;
+  if (status === 'loading') return <View style={{ padding: 40, alignItems: 'center' }}><ActivityIndicator color={C.ink} size="large" /></View>;
+  return <Box color={C.cream} style={{ marginTop: 16, gap: 10 }}>
+    <H size={20}>You’re offline</H>
+    <T>Connect to the internet to load the recipes.</T>
+    {!plus ? <T>With Daddolo+ you can keep every recipe and photo on your phone and cook without a connection.</T> : <T>Turn on offline recipes in Daddolo+ to keep them on your phone next time.</T>}
+    <Btn primary label="Try again" onPress={retry} />
+    {!plus ? <Btn label="See Daddolo+" onPress={() => router.push('/plus')} /> : null}
+  </Box>;
+}
