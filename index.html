@@ -890,6 +890,62 @@ footer{color:var(--ink)}
 .pub-only{display:none}
 .public .pub-only{display:inline}
 [hidden]{display:none!important}
+
+/* ---- softer homepage style: titled panels, big outlined photos ---- */
+.mood-pick{text-align:center}
+.mood-pick .eyebrow-s{display:block;letter-spacing:.22em}
+.mood-pick h1{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 8px;font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.mood-pick h1 .hello{font-size:1.6em;line-height:1}
+.p-box{background:rgba(255,253,248,.62);border:var(--b-line);border-radius:28px;padding:12px 16px 16px;margin-top:12px;text-align:left}
+.p-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;width:100%;color:#161616}
+.p-head svg{width:20px;height:20px;flex:none}
+.p-head b{font-family:var(--display);font-weight:800;font-size:1.02rem;white-space:nowrap}
+.p-head i{flex:1;height:1px;background:rgba(22,22,22,.14);min-width:12px}
+.p-head em{font-size:.86rem;color:#5a4a3a;white-space:nowrap}
+.p-box .mood-chips{gap:10px;margin:0}
+.p-box .mchip,.p-box .mchip:hover{border:1.5px solid rgba(22,22,22,.14);box-shadow:none;transform:none}
+.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan){background:#fffdf8}
+.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan):hover{background:#fff}
+.p-box .mchip[aria-pressed="true"]{background:#161616!important;color:#fff!important}
+.p-box .mchip.kchip{border:1.5px solid rgba(22,22,22,.18)}
+.p-box .meal-chip{gap:8px;padding-left:14px}
+.p-box .meal-chip svg{width:20px;height:20px;border-radius:0;flex:none}
+.p-box .diet-chips svg{width:18px;height:18px}
+.p-box .kitchen-chips{margin-top:10px}
+.mood-pick .mood-count{text-align:center;margin-top:16px}
+.mood-pick .mood-count > svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.dial-tile .p-head{margin-bottom:14px}
+.combo-head{align-items:stretch}
+.combo-head .seg{align-self:center}
+.dotd .p-head{margin-bottom:4px}
+.p-photo{border:var(--b-line);border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#fff;position:relative}
+.p-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.p-photo .box-ph{width:100%;height:100%}
+.dotd .p-photo{border-radius:24px;aspect-ratio:16/8;margin:2px 0 4px}
+@media (min-width:980px){.top-side > .dial-tile,.top-side > .dotd{flex:1 1 0;justify-content:center}}
+@media (max-width:979px){.dotd .p-photo{aspect-ratio:16/9}}
+.card-wrap > .card{padding:16px 16px 18px;gap:8px}
+.card-wrap .card-head{padding-right:0}
+.card .p-photo{margin-bottom:6px}
+.card p{margin:0}
+.card .meta{margin-top:auto;border-top:0;padding-top:4px;flex-wrap:wrap;gap:8px}
+.card .meta span{background:rgba(255,255,255,.6);border-radius:999px;padding:5px 11px}
+.grid > :nth-child(6n+6) .card .meta span{background:#f1eadf}
+.combo-head{text-align:left}
+.card-wrap > .fav{top:28px;right:28px}
+.card-wrap > .fav.share{top:76px}
+@media (max-width:640px){
+  .p-head{flex-wrap:wrap;row-gap:2px}
+  .p-head i{display:none}
+  .p-head em{flex-basis:100%;padding-left:30px;white-space:normal;font-size:.8rem}
+  .mood-pick{padding:22px 14px}
+  .p-box{padding:12px 10px 14px;border-radius:24px}
+  .p-box .mood-chips{gap:8px}
+  .p-box .mchip{font-size:.86rem;gap:7px;padding-right:13px}
+  .p-box .mchip > svg:first-child{width:28px;height:28px}
+  .p-box .meal-chip{padding-left:11px}
+  .p-box .meal-chip > svg:first-child{width:20px;height:20px}
+}
 </style>
 
 <section class="hero" id="hero" aria-label="Featured dishes" hidden>
@@ -2028,7 +2084,8 @@ const recipeHref = r => (window.DADO_URLS && r.house && window.DADO_URLS[r.id]) 
 function cardHTML(r){
   const k = kitchenOf(r.cuisine);
   return `<div class="card-wrap">${heartBtn(r)}${shareBtn(r)}<a class="card" href="${recipeHref(r)}">
-      <div class="card-head">${dishArt(r, "thumb")}<div class="ch-text"><span class="eyebrow">${r.special ? "Winter special · " : ""}${esc(COURSES[r.course] || r.category)}${k ? " · " + esc(k.name) : ""}${r.diet ? " · " + esc(r.diet) : ""}${r.twist ? " · Modern twist" : ""}</span>
+      <div class="p-photo">${boxInner(r, "")}</div>
+      <div class="card-head"><div class="ch-text"><span class="eyebrow">${r.special ? "Winter special · " : ""}${esc(COURSES[r.course] || r.category)}${k ? " · " + esc(k.name) : ""}${r.diet ? " · " + esc(r.diet) : ""}${r.twist ? " · Modern twist" : ""}</span>
       <h3>${esc(r.title)}</h3>${traitIcons(r)}</div></div>
       <p>${esc(r.summary)}</p>
       <div class="meta"><span>${esc(fmtTime(r.time))}</span><span>serves ${esc(r.serves)}</span>${kcal(r) ? `<span title="Approximate calories per serving">≈ ${kcal(r)} kcal</span>` : ""}${r.house ? "" : `<span class="by">by ${esc(authorName(r))}</span>`}</div>
@@ -2135,12 +2192,33 @@ function dishOfDay(){
   const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   return list[(day * 7919) % list.length];   // a big prime step, so neighbouring days land far apart in the list
 }
+/* panel headers on the homepage: icon, bold title, a thin line and a short italic hint */
+const PI = (p, c = "#161616") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PANEL_IC = {
+  spark: PI('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#f2a33a" stroke="#f2a33a"/>'),
+  fork: PI('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/>', "#e07a2b"),
+  leaf: PI('<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/>', "#3f8f3a"),
+  clock: PI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  star: PI('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="#f2c94c"/>'),
+  bulb: PI('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.7-1 1.5-1 2.5H9c0-1-.2-1.8-1-2.5z"/>', "#b07a1a"),
+  vleaf: PI('<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/>', "currentColor")
+};
+const MEAL_IC = {
+  breakfast: PI('<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M3 21h15"/>', "currentColor"),
+  starters: PI('<path d="M3 11h18a9 9 0 0 1-18 0zM8 20h8M14 7l3-4"/>', "currentColor"),
+  lunch: PI('<path d="M4 10a8 5 0 0 1 16 0zM3 13h18M4 16h16v1a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>', "currentColor"),
+  dinner: PI('<path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/>', "currentColor"),
+  dessert: PI('<path d="M4 20V11l14-5v14zM4 11h14M4 15h14M17 4l1 2"/>', "currentColor")
+};
+const panelHead = (ic, title, hint) => `<div class="p-head">${ic}<b>${title}</b><i aria-hidden="true"></i><em>${hint}</em></div>`;
+const TIP_HTML = `${PANEL_IC.bulb}Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`;
 function dishOfDayHTML(){
   const r = dishOfDay(); if (!r) return "";
   const k = kitchenOf(r.cuisine);
   return `<a class="dotd" href="${recipeHref(r)}">
-      <span class="eyebrow-s">Dish of the day</span>
-      <div class="dotd-row">${dishArt(r, "thumb")}<div class="dotd-text"><span class="eyebrow">${esc(COURSES[r.course] || r.category)}${k ? " · " + esc(k.name) : ""}</span><h3>${esc(r.title)}</h3></div></div>
+      ${panelHead(PANEL_IC.star, "Dish of the day", "Changes every day")}
+      <div class="p-photo">${boxInner(r, "Photo of " + r.title)}</div>
+      <div class="dotd-row"><div class="dotd-text"><span class="eyebrow">${esc(COURSES[r.course] || r.category)}${k ? " · " + esc(k.name) : ""}</span><h3>${esc(r.title)}</h3></div></div>
       <p class="dotd-sum">${esc(r.summary)}</p>
       <div class="dotd-foot"><span class="dotd-meta">${esc(fmtTime(r.time))} · serves ${esc(r.serves)}${kcal(r) ? ` · ≈ ${kcal(r)} kcal` : ""}</span><span class="btn primary dotd-go">Cook it →</span></div>
     </a>`;
@@ -2238,11 +2316,15 @@ function renderHome(){
     <section class="mood-hero top-pair">
       <section class="mh-card mood-pick" id="moods">
         <span class="eyebrow-s">${esc(today)}</span>
-        <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> What are you in the mood for today?</h1>
-        <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div>
-        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.map(m => `${m.key === "vegetarian" ? `<span class="chip-break" aria-hidden="true"></span>` : ""}<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${m.label}</button>`).join("")}</div>
-        <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div>
-        <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`}</p>
+        <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> <span class="h1-q">What are you in the mood for today?</span></h1>
+        <div class="p-box">${panelHead(PANEL_IC.spark, "Mood", "How do you feel?")}
+        <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div></div>
+        <div class="p-box">${panelHead(PANEL_IC.fork, "Meal type", "What kind of dish?")}
+        <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.filter(m => !DIETS.has(m.key)).map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${MEAL_IC[m.key] || ""}${m.label}</button>`).join("")}</div></div>
+        <div class="p-box">${panelHead(PANEL_IC.leaf, "Diet &amp; kitchen", "Any preference?")}
+        <div class="mood-chips meal-chips diet-chips" role="group" aria-label="Diet">${MEALS.filter(m => DIETS.has(m.key)).map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${PANEL_IC.vleaf}${m.label}</button>`).join("")}</div>
+        <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div></div>
+        <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : TIP_HTML}</p>
       </section>
       <div class="top-side">${timerTileHTML()}${dishOfDayHTML()}</div>
     </section>
@@ -2315,7 +2397,7 @@ function comboHTML(){
   const opts = [["both", "Both"], ["time", "Time"], ["kcal", "Calories"], ["none", "None"]];   // None: both dials off, nothing filtered
   return `<div class="tile dial-tile combo">
       <div class="combo-head">
-        <span class="t-label">${ICON.clock} How much time and how many calories?</span>
+        ${panelHead(PANEL_IC.clock, "Time &amp; calories", "How long, how light?")}
         <div class="seg" role="radiogroup" aria-label="Filter dishes by">${opts.map(([v, l]) => `<button type="button" role="radio" data-mode="${v}" aria-checked="${state.dialMode === v}">${l}</button>`).join("")}</div>
       </div>
       <div class="combo-dials">${dialBlock("time")}${dialBlock("kcal")}</div>
@@ -2372,7 +2454,7 @@ function paintDialResults(){
       : !n ? `No dishes fit. Turn a dial up a little`
       : !dialShort() ? `<b>${n}</b> dishes · turn a dial to filter`
       : `<b>${n}</b> dish${n === 1 ? "" : "es"} · ${esc(dialShort())}`;
-    if (count){ count.className = "mood-count mood-hint"; count.innerHTML = `Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`; }
+    if (count){ count.className = "mood-count mood-hint"; count.innerHTML = TIP_HTML; }
     if (!box) return;
     const shown = state.timeAll ? list : list.slice(0, 6);
     box.innerHTML = n ? `<div class="grid">${shown.map(cardHTML).join("")}</div>
