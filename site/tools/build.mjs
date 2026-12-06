@@ -193,7 +193,7 @@ ${adRails()}
 </html>
 `;
 }
-const card = r => `<a class="card" href="${r.url}"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"><span class="ct" aria-hidden="true">${esc(r.title)}</span><span class="cm">${esc(fmtTime(r.time))} · serves ${r.serves}</span></a>`;
+const card = r => `<a class="card" href="${r.url}"><span class="c-photo"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"></span><span class="c-eb">${esc([r.category, r.kitchen].filter(Boolean).join(" · "))}</span><span class="ct">${esc(r.title)}</span>${r.summary ? `<span class="cs">${esc(r.summary)}</span>` : ""}<span class="cm"><span>${esc(fmtTime(r.time))}</span><span>serves ${r.serves}</span>${r.kcal ? `<span>≈ ${r.kcal} kcal</span>` : ""}</span></a>`;
 
 /* ---------- recipes index ---------- */
 function recipesIndex(){

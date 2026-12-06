@@ -2212,7 +2212,7 @@ const MEAL_IC = {
   dinner: PI('<path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/>', "currentColor"),
   dessert: PI('<path d="M4 20V11l14-5v14zM4 11h14M4 15h14M17 4l1 2"/>', "currentColor")
 };
-const panelHead = (ic, title, hint) => `<div class="p-head">${ic}<b>${title}</b><i aria-hidden="true"></i><em>${hint}</em></div>`;
+const panelHead = (ic, title) => `<div class="p-head">${ic}<b>${title}</b></div>`;
 const TIP_HTML = `${PANEL_IC.bulb}Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`;
 function dishOfDayHTML(){
   const r = dishOfDay(); if (!r) return "";

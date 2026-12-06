@@ -73,18 +73,28 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-h
 .img-note{margin:18px 0 0;max-width:68ch;font-size:.8rem;font-style:italic;opacity:.8}
 .more{margin-top:40px;display:grid;gap:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border:var(--line);border-radius:26px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--cream);color:var(--ink);border:var(--line);border-radius:30px;padding:16px 16px 18px;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #161616}
-.card img{aspect-ratio:1200/670;object-fit:cover;border-bottom:var(--line)}
-.ct{font-family:var(--display);font-weight:700;font-size:.98rem;line-height:1.25;padding:12px 16px 2px}
-.cm{font-size:.84rem;color:var(--muted);padding:0 16px 14px}
+.grid > .card:nth-child(6n+1){background:var(--orange)}
+.grid > .card:nth-child(6n+2){background:var(--lime)}
+.grid > .card:nth-child(6n+3){background:var(--pink)}
+.grid > .card:nth-child(6n+4){background:var(--sky)}
+.grid > .card:nth-child(6n+5){background:var(--coral)}
+.c-photo{display:block;border:var(--line);border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#fff;margin-bottom:6px}
+.c-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.c-eb{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.ct{font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.25}
+.cs{font-size:.92rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cm{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;color:#2a2433}
+.cm span{background:rgba(255,255,255,.6);border-radius:999px;padding:4px 7px;white-space:nowrap}
+.grid > .card:nth-child(6n+6) .cm span{background:#f1eadf}
 .index .more h2{font-size:clamp(1.3rem,3vw,1.7rem)}
 .foot{margin-top:56px;font-size:.88rem;opacity:.9}
 .foot a{font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* mobile tap fixes (see the app): no grey tap rectangle, photos stay clipped while cards animate, no sticky hover after a tap */
 a,button{-webkit-tap-highlight-color:transparent}
-.hero,.card{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+.hero,.c-photo{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 @media (hover:none){.card:hover,.btn:hover,.nav a:hover{transform:none;box-shadow:none}}
 /* allergen badges */
 .alg-h{align-self:center;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-left:4px}
