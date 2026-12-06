@@ -913,9 +913,11 @@ footer{color:var(--ink)}
 .p-box .diet-chips svg{width:18px;height:18px}
 .p-box .kitchen-chips{margin-top:10px}
 .mood-pick .mood-count{text-align:center;margin-top:16px}
-@media (min-width:980px){.mood-pick .mood-count.mood-hint{white-space:nowrap;font-size:.86rem}.mood-pick .mood-count.mood-hint b{font-size:1rem}}
-@media (min-width:980px) and (max-width:1199px){.mood-pick .mood-count.mood-hint{font-size:.76rem;padding:0;margin-left:-8px;margin-right:-8px}.mood-pick .mood-count.mood-hint b{font-size:.88rem}}
-.mood-pick .mood-count > svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+/* the tip stays on one line on desktop: it shrinks with the box, and if it's ever still too wide it overflows evenly on both sides */
+@media (min-width:980px){.mood-pick{container-type:inline-size}
+  .mood-pick .mood-count.mood-hint{display:flex;justify-content:center;white-space:nowrap;font-size:min(.86rem,2.75cqi)}
+  .mood-pick .mood-count.mood-hint b{font-size:min(1rem,3.2cqi)}}
+.mood-pick .mood-count .tip-in > svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 .dial-tile .p-head{margin-bottom:14px}
 .combo-head{align-items:stretch}
 .combo-head .seg{align-self:center}
@@ -2226,7 +2228,7 @@ const MEAL_IC = {
   dessert: PI('<path d="M4 20V11l14-5v14zM4 11h14M4 15h14M17 4l1 2"/>', "currentColor")
 };
 const panelHead = (ic, title) => `<div class="p-head">${ic}<b>${title}</b></div>`;
-const TIP_HTML = `${PANEL_IC.bulb}Tip: combine them, like <b>Dinner</b> + <b>Starving</b> + <b>Vegan</b>.`;
+const TIP_HTML = `<span class="tip-in">${PANEL_IC.bulb}Tip: combine them, like <b>Starving</b> + <b>Dinner</b> + <b>Italian</b>.</span>`;
 function dishOfDayHTML(){
   const r = dishOfDay(); if (!r) return "";
   const k = kitchenOf(r.cuisine);
