@@ -46,6 +46,11 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#a48cf4"
+    "backgroundColor": "#a48cf4",
+    "extra": {
+      "eas": {
+        "projectId": "52dff5be-aeb6-4792-9d1f-ab3037022365"
+      }
+    }
   }
 }
