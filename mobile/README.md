@@ -1,9 +1,12 @@
 # Daddolo app
 
 The iPhone and Android app for daddolo.com, built with Expo (React Native).
-The website stays completely free. The app is free too, and **Daddolo+** is an optional upgrade at €3.99 a month or €29.99 a year.
+The website stays completely free.
 
-## What's free and what's Daddolo+
+**At launch the app is completely free:** every feature is open, there are no ads, and nothing mentions Daddolo+.
+Later (no fixed date) **Daddolo+** can be switched on as an optional upgrade at €3.99 a month or €29.99 a year; see *Switching Daddolo+ on* below.
+
+## What's free and what's Daddolo+ (once it's switched on)
 
 | Free | Daddolo+ |
 | --- | --- |
@@ -11,7 +14,7 @@ The website stays completely free. The app is free too, and **Daddolo+** is an o
 | Dish of the day and Chef's picks | Offline recipes (all recipes and photos saved on the phone) |
 | Search, scaled ingredients and shopping list | Weekly meal planner |
 | Up to 5 favourites | Unlimited favourites |
-| | Shopping list shared with family |
+| Joining a family shopping list | Starting a family shopping list |
 | | What's in your kitchen? (cook with what you have) |
 | | Time & calories filters |
 
@@ -21,7 +24,22 @@ In the free app, Plus features appear greyed out with an "Unlock with Daddolo+" 
 
 - Recipes come from `https://www.daddolo.com/data/app-recipes.json`, which `site/tools/build.mjs` writes on every site build. Upload the site zip so the app sees new recipes.
 - Saved things (favourites, list, planner, kitchen ingredients) stay on the phone (AsyncStorage).
-- Purchases go through RevenueCat (`src/lib/purchases.ts`), with an entitlement called `plus`.
+- **Family shopping list** (`src/lib/family.ts`, screen `src/app/family.tsx`): one list shared live, stored in Firestore at
+  `families/<8-character code>` on the same Firebase project as the website. Phones sign in anonymously (no account).
+  Someone starts a list and sends the code; others enter it to join. Only members can read or change a list, and the last
+  person to leave deletes it. The rules are in `site/firestore.rules`. Invite links like `daddolo://family?code=ABCD2345` open the join screen.
+- Purchases go through RevenueCat (`src/lib/purchases.ts`), with an entitlement called `plus`. Before launch.ts switches Daddolo+ on, RevenueCat is never started.
+
+## Firebase setup for the family list (once, in the Firebase console, project dadofood-11d07)
+
+1. Authentication › Sign-in method › add **Anonymous** and enable it.
+2. Firestore Database › Rules › paste the whole of `site/firestore.rules` › **Publish** (it adds `families`; the website's rules are unchanged).
+
+## Switching Daddolo+ on
+
+`src/lib/launch.ts` holds the switch. Add `"EXPO_PUBLIC_PLUS": "on"` to the `env` of the production profile in `eas.json`,
+set up RevenueCat and the store subscriptions, and submit a new build (Apple reviews a first subscription together with a new app version).
+Free users then see the greyed-out features, the Daddolo+ page and the Plus button on the home screen. People already in a family list stay in it.
 
 ## Run it
 
@@ -30,9 +48,10 @@ npm install
 npx expo start
 ```
 
-On a test build with no store connected, "Get Daddolo+" turns on a preview mode so you can try the Plus features.
+To try the Daddolo+ version: `EXPO_PUBLIC_PLUS=on npx expo start`. On a test build with no store connected, "Get Daddolo+" turns on a preview mode.
 
 ## Environment variables (set in EAS, never committed)
 
 - `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`: RevenueCat public SDK keys
+- `EXPO_PUBLIC_PLUS` (optional): `on` switches Daddolo+ on. Unset at launch.
 - `EXPO_PUBLIC_DATA_URL` (optional): a different site to load recipes from, for testing

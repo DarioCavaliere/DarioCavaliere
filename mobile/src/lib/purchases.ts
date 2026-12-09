@@ -2,12 +2,13 @@
 // Keys come from EXPO_PUBLIC_RC_IOS_KEY / EXPO_PUBLIC_RC_ANDROID_KEY (public SDK keys, safe in the app).
 // Without a key (or on the web preview) the app runs in preview mode: nothing can be bought.
 import { Platform } from 'react-native';
+import { PLUS_LIVE } from './launch';
 
 export const ENTITLEMENT = 'plus';
 export const PRICES = { monthly: '€3.99', yearly: '€29.99' };   // shown until the store sends the real, local prices
 
 const KEY = Platform.select({ ios: process.env.EXPO_PUBLIC_RC_IOS_KEY, android: process.env.EXPO_PUBLIC_RC_ANDROID_KEY }) || '';
-export const storeReady = !!KEY && Platform.OS !== 'web';
+export const storeReady = PLUS_LIVE && !!KEY && Platform.OS !== 'web';   // never started before launch.ts switches Daddolo+ on
 
 type Pkg = { identifier: string; packageType: string; product: { priceString: string } };
 let Purchases: any = null;

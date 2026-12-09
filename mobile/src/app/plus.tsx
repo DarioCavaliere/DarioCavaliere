@@ -1,12 +1,14 @@
 import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
+import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
-import { downloadAll, removeAll } from '@/lib/offline';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PLUS_LIVE } from '@/lib/launch';
 import { buy, getPackages, PRICES, restore, storeReady } from '@/lib/purchases';
 import { SITE } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, H, Icon, T } from '@/ui/kit';
+import { OfflineSwitch } from '@/ui/offline';
 import { C, F, LINE, WIDE } from '@/ui/theme';
 
 const FEATURES: [React.ComponentProps<typeof Icon>['name'], string, string][] = [
@@ -14,7 +16,7 @@ const FEATURES: [React.ComponentProps<typeof Icon>['name'], string, string][] = 
   ['cloud-download-outline', 'Offline recipes', 'Keep every recipe and photo on your phone and cook without internet.'],
   ['calendar-outline', 'Weekly meal planner', 'Plan each day, then add the whole week to your shopping list.'],
   ['heart-outline', 'Unlimited favourites', 'The free app keeps 5. Save as many as you like.'],
-  ['people-outline', 'Shopping list for the family', 'Share the list with the people you shop with.'],
+  ['people-outline', 'Shopping list for the family', 'Start a list your family shares live. Joining someone’s list is free.'],
   ['basket-outline', 'What’s in your kitchen?', 'Type the ingredients you have and see what you can cook.'],
   ['time-outline', 'Time & calories', 'Filter by how long a dish takes and calories per serving.'],
 ];
@@ -24,7 +26,6 @@ export default function Plus() {
   const [pkgs, setPkgs] = useState<Awaited<ReturnType<typeof getPackages>>>({});
   const [plan, setPlan] = useState<'yearly' | 'monthly'>('yearly');
   const [busy, setBusy] = useState(false);
-  const [dl, setDl] = useState<{ done: number; total: number } | null>(null);
   useEffect(() => { getPackages().then(setPkgs); }, []);
 
   const price = { monthly: pkgs.monthly?.product.priceString || PRICES.monthly, yearly: pkgs.yearly?.product.priceString || PRICES.yearly };
@@ -45,16 +46,10 @@ export default function Plus() {
     catch { Alert.alert('Couldn’t restore', 'Please check your connection and try again.'); }
     finally { setBusy(false); }
   };
-  const toggleOffline = async (on: boolean) => {
-    app.setOffline(on);
-    if (!on) { removeAll(); return; }
-    setDl({ done: 0, total: 1 });
-    await downloadAll(app.recipes, (done, total) => setDl({ done, total }));
-    setDl(null);
-  };
   const open = (path: string) => WebBrowser.openBrowserAsync(SITE + path);
   const manage = () => WebBrowser.openBrowserAsync(Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions');
 
+  if (!PLUS_LIVE) return <Redirect href="/settings" />;   // Daddolo+ isn't switched on yet (lib/launch.ts)
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }}>
       <Box color={C.orange} style={{ borderRadius: 36, alignItems: 'center' }}>
@@ -70,11 +65,7 @@ export default function Plus() {
 
       {app.plus ? <Box color={C.lime} style={{ marginTop: 14, gap: 12 }}>
         <H size={18}>You have Daddolo+ ✓</H>
-        <View style={st.switchRow}>
-          <View style={{ flex: 1 }}><Text style={st.featT}>Offline recipes</Text><T style={{ fontSize: 13 }}>Saves all recipes and photos on this phone (about 25 MB).</T></View>
-          <Switch value={app.saved.offline} onValueChange={toggleOffline} disabled={!!dl} />
-        </View>
-        {dl ? <View style={st.switchRow}><ActivityIndicator color={C.ink} /><T>Downloading photos… {dl.done} of {dl.total}</T></View> : null}
+        <OfflineSwitch />
         {app.storePlus ? <Btn label="Manage subscription" onPress={manage} /> : null}
         {__DEV__ && !app.storePlus ? <Btn small label="Turn off preview" onPress={() => app.setPreviewPlus(false)} /> : null}
       </Box> : <>
@@ -113,5 +104,4 @@ const st = StyleSheet.create({
   link: { fontFamily: F.semi, fontSize: 14, color: C.ink, textDecorationLine: 'underline', textAlign: 'center' },
   legal: { fontSize: 12, lineHeight: 17, marginTop: 14, opacity: .85, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 16 },
-  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
 });

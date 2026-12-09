@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
 import { kitMatches } from '@/lib/kitchen';
+import { PLUS_LIVE } from '@/lib/launch';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCard, T } from '@/ui/kit';
 import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials';
@@ -46,9 +47,14 @@ export default function Home() {
     <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
       <View style={st.top}>
         <Image source={require('@/assets/images/logo.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo" />
-        <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
-          <Text style={st.plusText}>{plus ? 'Plus ✓' : 'Daddolo+'}</Text>
-        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          {PLUS_LIVE ? <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
+            <Text style={st.plusText}>{plus ? 'Plus ✓' : 'Daddolo+'}</Text>
+          </Pressable> : null}
+          <Pressable onPress={() => router.push('/settings')} style={st.gear} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={6}>
+            <Icon name="settings-outline" size={22} />
+          </Pressable>
+        </View>
       </View>
 
       <Box color={C.orange} style={{ borderRadius: 36, paddingHorizontal: 14 }}>
@@ -113,6 +119,7 @@ const st = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   logo: { width: 150, height: 56 },
   plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingVertical: 8, paddingHorizontal: 14 },
+  gear: { width: 44, height: 44, borderRadius: 22, borderWidth: LINE, borderColor: C.ink, backgroundColor: C.cream, alignItems: 'center', justifyContent: 'center' },
   plusText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
   hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 72, color: '#b5306b', textAlign: 'center', marginTop: 4 },
   tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },

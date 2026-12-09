@@ -17,6 +17,29 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 12;
       allow read, update, delete: if false;
     }
+    // Family shopping lists from the app: families/<8-character code>. Phones sign in anonymously.
+    // Only members can read a list or change its items. Anyone signed in who knows the code can add
+    // themselves (and nothing else) to join; members can only remove themselves; the last one can delete it.
+    match /families/{code} {
+      function signedIn() { return request.auth != null; }
+      function member() { return signedIn() && request.auth.uid in resource.data.members; }
+      function shape(d) {
+        return d.keys().hasOnly(['members', 'list', 'checked', 'createdAt', 'updatedAt'])
+          && d.members is list && d.members.size() >= 1 && d.members.size() <= 12
+          && d.list is map && d.list.size() <= 80
+          && d.checked is list && d.checked.size() <= 3000;
+      }
+      allow create: if signedIn() && code.matches('^[A-HJKMNP-Z2-9]{8}$')
+        && request.resource.data.members == [request.auth.uid] && shape(request.resource.data);
+      allow read: if member();
+      allow update: if shape(request.resource.data) && (
+        (member() && (request.resource.data.members == resource.data.members
+                      || request.resource.data.members == resource.data.members.removeAll([request.auth.uid])))
+        || (signedIn() && !(request.auth.uid in resource.data.members)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'updatedAt'])
+            && request.resource.data.members == resource.data.members.concat([request.auth.uid])));
+      allow delete: if member() && resource.data.members.size() <= 1;
+    }
     match /messages/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'text', 'page', 'uid', 'at'])
         && request.resource.data.text is string

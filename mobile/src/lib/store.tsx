@@ -1,14 +1,20 @@
-// The app's saved things (favourites, shopping list, meal plan) and Daddolo+ status, kept on the phone
+// The app's saved things (favourites, shopping list, meal plan) and Daddolo+ status, kept on the phone.
+// When the phone has joined a family list, the shopping list lives in Firebase instead (lib/family.ts) and updates live.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getRandomBytes } from 'expo-crypto';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Alert } from 'react-native';
+import { familyApi, type FamilyApi, type FamilyList } from './family';
+import { getFb } from './firebase';
 import { kitKey } from './kitchen';
+import { PLUS_LIVE } from './launch';
 import { checkPlus, onPlusChange } from './purchases';
 import { fetchFeed, loadCachedFeed, type Recipe } from './recipes';
 
 export const FREE_FAVS = 5;
 type ListItem = { id: string; serves: number };
-type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[] };
-const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [] };
+type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null };
+const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [], family: null };
 const KEY = 'daddolo-saved';
 
 type Ctx = {
@@ -19,6 +25,9 @@ type Ctx = {
   planAdd: (day: string, id: string) => void; planRemove: (day: string, id: string) => void;
   setOffline: (on: boolean) => void; setPreviewPlus: (on: boolean) => void; setStorePlus: (on: boolean) => void;
   kitAdd: (text: string) => void; kitRemove: (i: number) => void; kitClear: () => void;
+  /** family list: null when not shared; 'connecting' until the first update arrives */
+  family: { code: string; members: number; state: 'connecting' | 'live' | 'offline' } | null;
+  familyStart: () => Promise<void>; familyJoin: (code: string) => Promise<void>; familyLeave: () => Promise<void>;
 };
 const C = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(C); if (!c) throw new Error('useApp outside AppProvider'); return c; };
@@ -43,12 +52,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try { const s = await AsyncStorage.getItem(KEY); if (s) { const v = { ...EMPTY, ...JSON.parse(s) }; offlineRef.current = v.offline; setSaved(v); } } catch {}
     setLoaded(true);
     load();
-    setStorePlus(await checkPlus());
-    onPlusChange(setStorePlus);
+    if (PLUS_LIVE) { setStorePlus(await checkPlus()); onPlusChange(setStorePlus); }
   })(); }, [load]);
   useEffect(() => { if (loaded) AsyncStorage.setItem(KEY, JSON.stringify(saved)).catch(() => {}); }, [saved, loaded]);
 
-  const plus = storePlus || (__DEV__ && saved.previewPlus);
+  // before Daddolo+ is switched on (lib/launch.ts), everyone has every feature
+  const plus = !PLUS_LIVE || storePlus || (__DEV__ && saved.previewPlus);
+
+  /* family list */
+  const apiRef = useRef<FamilyApi | null>(null);
+  const api = () => (apiRef.current ??= familyApi(getFb(), getRandomBytes));
+  const [fam, setFam] = useState<FamilyList | null>(null);
+  const [famState, setFamState] = useState<'connecting' | 'live' | 'offline'>('connecting');
+  const code = saved.family;
+  useEffect(() => {
+    if (!code) return;
+    // while shared, a copy of the family list is also kept on the phone (used offline, and kept if the list is left)
+    const stop = api().watch(code, f => { setFam(f); setFamState('live'); setSaved(x => x.family === code ? { ...x, list: f.list, checked: f.checked } : x); },
+      () => {   // everyone else left and the list was deleted: keep a copy on this phone
+        setSaved(x => x.family === code ? { ...x, family: null } : x);
+        Alert.alert('The family list was closed', 'Its items are still on your shopping list on this phone.');
+      },
+      () => setFamState('offline'));
+    return () => { stop(); setFam(null); setFamState('connecting'); };
+  }, [code]);
+  const remote = (p: Promise<unknown>) => p.catch(() => setFamState('offline'));
+  const view = useMemo(() => code && fam ? { ...saved, list: fam.list, checked: fam.checked } : saved, [saved, fam, code]);
 
   const retry = () => { setStatus('loading'); load(); };
 
@@ -62,11 +91,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     update(x => ({ ...x, favs: [id, ...x.favs] })); return 'added' as const;
   };
   const value: Ctx = {
-    ready: loaded, recipes, byId, status, retry, plus, storePlus, saved, toggleFav,
-    addToList: (id, serves) => update(x => ({ ...x, list: [...x.list.filter(i => i.id !== id), { id, serves }] })),
-    removeFromList: id => update(x => ({ ...x, list: x.list.filter(i => i.id !== id), checked: x.checked.filter(k => !k.startsWith(id + '|')) })),
-    toggleChecked: key => update(x => ({ ...x, checked: x.checked.includes(key) ? x.checked.filter(k => k !== key) : [...x.checked, key] })),
-    clearList: () => update(x => ({ ...x, list: [], checked: [] })),
+    ready: loaded, recipes, byId, status, retry, plus, storePlus, saved: view, toggleFav,
+    addToList: (id, serves) => code ? void remote(api().add(code, id, serves)) : update(x => ({ ...x, list: [...x.list.filter(i => i.id !== id), { id, serves }] })),
+    removeFromList: id => code ? void remote(api().remove(code, id, view.checked.filter(k => k.startsWith(id + '|'))))
+      : update(x => ({ ...x, list: x.list.filter(i => i.id !== id), checked: x.checked.filter(k => !k.startsWith(id + '|')) })),
+    toggleChecked: key => code ? void remote(api().check(code, key, !view.checked.includes(key)))
+      : update(x => ({ ...x, checked: x.checked.includes(key) ? x.checked.filter(k => k !== key) : [...x.checked, key] })),
+    clearList: () => code ? void remote(api().clear(code)) : update(x => ({ ...x, list: [], checked: [] })),
+    family: code ? { code, members: fam?.members ?? 1, state: famState } : null,
+    familyStart: async () => { const c = await api().create(saved.list, saved.checked); update(x => ({ ...x, family: c })); },
+    familyJoin: async c => { await api().join(c, saved.list, saved.checked); update(x => ({ ...x, family: c })); },
+    familyLeave: async () => { if (!code) return; await api().leave(code); update(x => ({ ...x, family: null })); },
     planAdd: (day, id) => update(x => ({ ...x, plan: { ...x.plan, [day]: [...(x.plan[day] || []).filter(i => i !== id), id] } })),
     planRemove: (day, id) => update(x => ({ ...x, plan: { ...x.plan, [day]: (x.plan[day] || []).filter(i => i !== id) } })),
     setOffline: on => update(x => ({ ...x, offline: on })),

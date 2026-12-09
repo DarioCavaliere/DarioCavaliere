@@ -25,6 +25,8 @@ export default function RootLayout() {
         <Stack.Screen name="plus" options={{ presentation: 'modal', title: 'Daddolo+' }} />
         <Stack.Screen name="pick" options={{ presentation: 'modal', title: 'Choose a recipe' }} />
         <Stack.Screen name="kitchen" options={{ title: 'Your kitchen' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
     </AppProvider>
   );

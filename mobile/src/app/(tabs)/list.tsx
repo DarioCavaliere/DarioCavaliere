@@ -8,18 +8,31 @@ import { C, F, WIDE } from '@/ui/theme';
 
 export default function List() {
   const insets = useSafeAreaInsets();
-  const { saved, byId, toggleChecked, removeFromList, clearList, plus } = useApp();
+  const { saved, byId, toggleChecked, removeFromList, clearList, family } = useApp();
   const items = saved.list.map(i => ({ ...i, r: byId.get(i.id) })).filter(i => !!i.r);
   const asText = () => items.map(({ r, serves }) => `${r!.title} (${serves} servings)\n` + r!.ingredients.map((l, n) => `${saved.checked.includes(`${r!.id}|${n}`) ? '✓' : '•'} ${scaleLine(l, serves / (r!.serves || 1))}`).join('\n')).join('\n\n');
-  const share = () => plus ? Share.share({ message: `Daddolo shopping list\n\n${asText()}` }).catch(() => {})
-    : Alert.alert('Share your list with Daddolo+', 'Daddolo+ lets you share the shopping list with your family.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
+  const sendText = () => Share.share({ message: `Daddolo shopping list\n\n${asText()}` }).catch(() => {});
 
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
       <H size={26}>Shopping list</H>
-      {!items.length ? <Box style={{ marginTop: 14 }}><T>Add recipes from their page with “Add to shopping list”, or add your whole week from the planner.</T></Box> : <>
+      {family ? <Pressable onPress={() => router.push('/family')} accessibilityRole="button">
+        <Box color={C.lime} style={st.fam}>
+          <Icon name="people" />
+          <View style={{ flex: 1 }}>
+            <Text style={st.famT}>Shared with your family</Text>
+            <T style={{ fontSize: 13 }}>{family.state === 'offline' ? 'Can’t reach the family list right now. Check your connection.' : family.state === 'connecting' ? 'Connecting…' : `${family.members === 1 ? 'Only you so far' : family.members + ' people'} · invite or leave`}</T>
+          </View>
+          <Icon name="chevron-forward" size={18} />
+        </Box>
+      </Pressable> : null}
+      {!items.length ? <Box style={{ marginTop: 14, gap: 12 }}>
+        <T>Add recipes from their page with “Add to shopping list”, or add your whole week from the planner.</T>
+        {!family ? <Btn small label="Share with family" onPress={() => router.push('/family')} /> : null}
+      </Box> : <>
         <View style={{ flexDirection: 'row', gap: 10, marginVertical: 14, flexWrap: 'wrap' }}>
-          <Btn small primary label={plus ? 'Share with family' : 'Share with family  ·  Plus'} onPress={share} />
+          {!family ? <Btn small primary label="Share with family" onPress={() => router.push('/family')} /> : null}
+          <Btn small label="Send as text" onPress={sendText} />
           <Btn small label="Clear list" onPress={() => Alert.alert('Clear the shopping list?', '', [{ text: 'Cancel', style: 'cancel' }, { text: 'Clear', style: 'destructive', onPress: clearList }])} />
         </View>
         {items.map(({ r, serves }) => <Box key={r!.id} color={C.cream} style={{ marginBottom: 12 }}>
@@ -38,6 +51,8 @@ export default function List() {
   );
 }
 const st = StyleSheet.create({
+  fam: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, paddingVertical: 12 },
+  famT: { fontFamily: F.display, fontSize: 14, color: C.ink },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
