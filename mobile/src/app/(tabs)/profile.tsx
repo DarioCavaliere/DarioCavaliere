@@ -1,5 +1,5 @@
 // Profile (the last button in the pill): offline recipes, the family list and the website's pages.
-// The round picture shows a person outline until accounts arrive; then it will show the person's own photo.
+// Signed in with Apple or Google, the round picture shows the person's own photo (or their Google photo).
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PLUS_LIVE } from '@/lib/launch';
 import { SITE } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
+import { AccountBox, SignInBox } from '@/ui/account';
 import { Avatar, Box, H, Icon, T } from '@/ui/kit';
 import { OfflineSwitch } from '@/ui/offline';
 import { usePillSpace } from '@/ui/pillbar';
@@ -22,16 +23,20 @@ function Row({ icon, label, note, onPress }: { icon: React.ComponentProps<typeof
 }
 
 export default function Profile() {
-  const { family, plus, storePlus } = useApp();
+  const { family, plus, storePlus, account } = useApp();
   const insets = useSafeAreaInsets();
   const pill = usePillSpace();
   const open = (path: string) => WebBrowser.openBrowserAsync(SITE + path);
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill, gap: 14 }}>
       <View style={st.head}>
-        <Avatar size={56} color={C.onBg} />
-        <View style={{ flex: 1 }}><H size={26}>Profile</H><T style={{ fontSize: 13 }}>Your favourites, list and planner are saved on this phone.</T></View>
+        <Avatar size={64} color={C.onBg} uri={account?.photo} />
+        <View style={{ flex: 1 }}>
+          <H size={account?.name ? 22 : 26} style={{ marginBottom: 2 }}>{account ? account.name || 'Your profile' : 'Profile'}</H>
+          <T style={{ fontSize: 13 }} numberOfLines={1}>{account ? account.email || 'Signed in' : 'Your favourites, list and planner are saved on this phone.'}</T>
+        </View>
       </View>
+      {account ? <AccountBox /> : <SignInBox />}
       {PLUS_LIVE ? <Box color={plus ? C.lime : C.orange}>
         <Row icon="sparkles-outline" label={storePlus ? 'You have Daddolo+ ✓' : 'Daddolo+'} note={storePlus ? 'Manage your subscription' : 'No ads, the meal planner, offline recipes and more'} onPress={() => router.push('/plus')} />
       </Box> : null}

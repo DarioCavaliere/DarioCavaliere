@@ -17,6 +17,14 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 12;
       allow read, update, delete: if false;
     }
+    // Profile pictures from the app (a small JPEG as a data URI), kept apart from users/<uid> because the website
+    // rewrites that record whole when it saves. Only the owner can read or change theirs.
+    match /profiles/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['photo', 'updatedAt'])
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 300000;
+    }
     // Family shopping lists from the app: families/<8-character code>. Phones sign in anonymously.
     // Only members can read a list or change its items. Anyone signed in who knows the code can add
     // themselves (and nothing else) to join; members can only remove themselves; the last one can delete it.

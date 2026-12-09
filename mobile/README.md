@@ -35,6 +35,25 @@ In the free app, Plus features appear greyed out with an "Unlock with Daddolo+" 
 1. Authentication › Sign-in method › add **Anonymous** and enable it.
 2. Firestore Database › Rules › paste the whole of `site/firestore.rules` › **Publish** (it adds `families`; the website's rules are unchanged).
 
+## Sign-in setup (Apple and Google, same accounts as daddolo.com)
+
+Signing in is optional. It keeps favourites, the kitchen and the shopping list in step with the website, and lets people add a profile picture.
+A phone already in a family list is upgraded in place, so it stays in the list.
+
+1. Firebase › Authentication › Sign-in method › add **Apple** and enable it (for iPhone only, the Services ID and key fields can stay empty).
+   Google is already on for the website.
+2. Firebase › Project settings › add an **iOS app** with bundle ID `com.daddolo.app`. Open the downloaded `GoogleService-Info.plist` and copy `CLIENT_ID`.
+3. Authentication › Sign-in method › Google › Web SDK configuration › copy the **Web client ID**.
+4. Add both to the `env` of the production and preview profiles in `eas.json`:
+   `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`. These are public IDs, not secrets.
+   `app.config.js` adds the Google URL scheme to the build from the iOS ID.
+5. Firestore › Rules › paste `site/firestore.rules` again and **Publish** (it adds `profiles` for pictures).
+6. EAS turns on the Sign in with Apple capability for the App ID by itself on the next iOS build.
+7. Android, later: add the SHA-1 of the Play signing key to the Android app in Firebase.
+
+Until the IDs are set, the Google button is hidden. The Apple button shows only on iPhone and iPad.
+"Delete my account" in Profile deletes the sign-in, the saved items and the picture, as the App Store requires.
+
 ## Switching Daddolo+ on
 
 `src/lib/launch.ts` holds the switch. Add `"EXPO_PUBLIC_PLUS": "on"` to the `env` of the production profile in `eas.json`,
@@ -54,4 +73,5 @@ To try the Daddolo+ version: `EXPO_PUBLIC_PLUS=on npx expo start`. On a test bui
 
 - `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`: RevenueCat public SDK keys
 - `EXPO_PUBLIC_PLUS` (optional): `on` switches Daddolo+ on. Unset at launch.
+- `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`: Google sign-in client IDs (public)
 - `EXPO_PUBLIC_DATA_URL` (optional): a different site to load recipes from, for testing

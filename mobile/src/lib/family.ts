@@ -31,7 +31,8 @@ const entry = (serves: number) => ({ serves, at: Date.now() });
 const missing = (e: any) => e?.code === 'not-found' || e?.code === 'permission-denied';
 
 export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
-  const me = async () => (fb.auth.currentUser ?? (await signInAnonymously(fb.auth)).user).uid;
+  // wait for the saved sign-in to load first, or a new anonymous one would be made on every launch
+  const me = async () => { await fb.auth.authStateReady(); return (fb.auth.currentUser ?? (await signInAnonymously(fb.auth)).user).uid; };
   const ref = (code: string) => doc(fb.db, 'families', code);
   const join = async (code: string) => updateDoc(ref(code), { members: arrayUnion(await me()), updatedAt: serverTimestamp() });
 
@@ -71,6 +72,13 @@ export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
         stop = onSnapshot(ref(code), s => { if (s.exists()) cb(fromRaw(s.data() as Raw)); else onGone(); }, onError);
       }).catch((e: any) => { if (alive) (missing(e) ? onGone : onError)(); });
       return () => { alive = false; stop(); };
+    },
+    /** before this phone signs in or out (its id changes): take the old id off the list, unless it's the only member.
+        The list's code stays on the phone, and the new id rejoins straight away. */
+    async swapOut(code: string) {
+      const uid = await me(), snap = await getDoc(ref(code)).catch(() => null);
+      const members = (snap?.data() as Raw | undefined)?.members || [];
+      if (members.length > 1 && members.includes(uid)) await updateDoc(ref(code), { members: arrayRemove(uid), updatedAt: serverTimestamp() }).catch(() => {});
     },
     /** leave the list; the last person to leave deletes it */
     async leave(code: string) {

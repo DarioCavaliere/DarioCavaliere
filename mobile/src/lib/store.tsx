@@ -1,15 +1,19 @@
 // The app's saved things (favourites, shopping list, meal plan) and Daddolo+ status, kept on the phone.
 // When the phone has joined a family list, the shopping list lives in Firebase instead (lib/family.ts) and updates live.
+// Signed in with Apple or Google, favourites, ingredients and the list also follow the account (lib/sync.ts).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getRandomBytes } from 'expo-crypto';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert } from 'react-native';
+import { onAuthStateChanged } from 'firebase/auth';
+import * as auth from './auth';
 import { familyApi, type FamilyApi, type FamilyList } from './family';
 import { getFb } from './firebase';
 import { kitKey } from './kitchen';
 import { PLUS_LIVE } from './launch';
 import { checkPlus, onPlusChange } from './purchases';
 import { fetchFeed, loadCachedFeed, type Recipe } from './recipes';
+import { deleteAccountData, merge, pushAccount, savePhoto, watchAccount, watchPhoto } from './sync';
 
 export const FREE_FAVS = 5;
 type ListItem = { id: string; serves: number };
@@ -28,6 +32,9 @@ type Ctx = {
   /** family list: null when not shared; 'connecting' until the first update arrives */
   family: { code: string; members: number; state: 'connecting' | 'live' | 'offline' } | null;
   familyStart: () => Promise<void>; familyJoin: (code: string) => Promise<void>; familyLeave: () => Promise<void>;
+  /** signed in with Apple or Google (null when not); photo: the picture they chose, or their Google photo */
+  account: { uid: string; name: string; email: string; photo: string | null } | null;
+  signIn: (kind: auth.Provider) => Promise<boolean>; signOut: () => Promise<void>; deleteAccount: () => Promise<boolean>; setPhoto: (dataUri: string | null) => Promise<void>;
 };
 const C = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(C); if (!c) throw new Error('useApp outside AppProvider'); return c; };
@@ -65,6 +72,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [fam, setFam] = useState<FamilyList | null>(null);
   const [famState, setFamState] = useState<'connecting' | 'live' | 'offline'>('connecting');
   const code = saved.family;
+
+  /* who is signed in: nobody, an anonymous phone (family lists only), or an Apple/Google account */
+  type Who = { uid: string; anon: boolean; name: string; email: string; photoURL: string | null } | null;
+  const [who, setWho] = useState<Who>(null);
+  useEffect(() => onAuthStateChanged(getFb().auth, u => setWho(u ? { uid: u.uid, anon: u.isAnonymous, name: u.displayName || '', email: u.email || '', photoURL: u.photoURL } : null)), []);
+  const accountUid = who && !who.anon ? who.uid : null;
+  const [photo, setPhotoState] = useState<string | null>(null);
+  useEffect(() => { if (!accountUid) return; return watchPhoto(accountUid, setPhotoState); }, [accountUid]);
+
+  /* signed in: share favourites, ingredients and (when there's no family list) the shopping list with the account */
+  const sync = useRef<{ uid: string; last: string; ready: boolean } | null>(null);
+  const familyRef = useRef(code);
+  useEffect(() => { familyRef.current = code; }, [code]);
+  const body = (x: { favs: string[]; kitchen: string[]; list: ListItem[] }, fam: string | null) => JSON.stringify({ favs: x.favs, kitchen: x.kitchen, list: fam ? null : x.list });
+  useEffect(() => {
+    if (!accountUid) { sync.current = null; return; }
+    sync.current = { uid: accountUid, last: '', ready: false };
+    return watchAccount(accountUid, (remote, first, pending) => {
+      const s = sync.current; if (!s || s.uid !== accountUid) return;
+      if (!first) {
+        const b = body(remote, familyRef.current);
+        if (pending && b === s.last) return;   // just our own save echoing back
+        s.last = b;                            // already saved there: don't send it back
+      }
+      setSaved(x => {
+        const next = first ? merge(remote, { favs: x.favs, kitchen: x.kitchen, list: x.list }) : remote;
+        return { ...x, favs: next.favs, kitchen: next.kitchen, list: x.family ? x.list : next.list };
+      });
+      s.ready = true;
+    });
+  }, [accountUid]);
+  useEffect(() => {
+    const s = sync.current; if (!s?.ready || !accountUid) return;
+    const now = body(saved, saved.family); if (now === s.last) return;
+    const t = setTimeout(() => { s.last = now; pushAccount(accountUid, saved, !saved.family).catch(() => { s.last = ''; }); }, 700);
+    return () => clearTimeout(t);
+  }, [saved, accountUid]);
+
   useEffect(() => {
     if (!code) return;
     // while shared, a copy of the family list is also kept on the phone (used offline, and kept if the list is left)
@@ -75,8 +120,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       () => setFamState('offline'));
     return () => { stop(); setFam(null); setFamState('connecting'); };
-  }, [code]);
+  }, [code, who?.uid]);
   const remote = (p: Promise<unknown>) => p.catch(() => setFamState('offline'));
+  // the phone's id is about to change: hand the family list over (the new id rejoins it straight away)
+  const handOver = async () => { if (code) await api().swapOut(code); };
   const view = useMemo(() => code && fam ? { ...saved, list: fam.list, checked: fam.checked } : saved, [saved, fam, code]);
 
   const retry = () => { setStatus('loading'); load(); };
@@ -102,6 +149,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     familyStart: async () => { const c = await api().create(saved.list, saved.checked); update(x => ({ ...x, family: c })); },
     familyJoin: async c => { await api().join(c, saved.list, saved.checked); update(x => ({ ...x, family: c })); },
     familyLeave: async () => { if (!code) return; await api().leave(code); update(x => ({ ...x, family: null })); },
+    account: accountUid && who ? { uid: accountUid, name: who.name, email: who.email, photo: photo || who.photoURL } : null,
+    signIn: kind => auth.signIn(kind, handOver),
+    signOut: () => auth.signOut(handOver),
+    deleteAccount: () => auth.deleteAccount(async uid => {
+      if (code) { await api().leave(code).catch(() => {}); update(x => ({ ...x, family: null })); }
+      await deleteAccountData(uid);
+    }),
+    setPhoto: async p => { if (accountUid) await savePhoto(accountUid, p); },
     planAdd: (day, id) => update(x => ({ ...x, plan: { ...x.plan, [day]: [...(x.plan[day] || []).filter(i => i !== id), id] } })),
     planRemove: (day, id) => update(x => ({ ...x, plan: { ...x.plan, [day]: (x.plan[day] || []).filter(i => i !== id) } })),
     setOffline: on => update(x => ({ ...x, offline: on })),

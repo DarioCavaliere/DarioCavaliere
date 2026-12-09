@@ -29,7 +29,7 @@ const clear = (hex: string) => hex.length === 7 ? hex + '00' : 'transparent';
 
 export function PillBar({ state, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
-  const { saved } = useApp();
+  const { saved, account } = useApp();
   const count = saved.list.length;
   return (
     <View pointerEvents="box-none" style={st.wrap}>
@@ -42,7 +42,7 @@ export function PillBar({ state, navigateToTab }: BottomTabBarProps) {
             style={[st.item, on && st.itemOn]} accessibilityRole="tab" accessibilityState={{ selected: on }}
             accessibilityLabel={route.name === 'list' && count ? `${t.label}, ${count} recipe${count === 1 ? '' : 's'}` : t.label}>
             <View>
-              {route.name === 'profile' ? <Avatar size={25} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
+              {route.name === 'profile' ? <Avatar size={25} uri={account?.photo} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
                 : <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />}
               {route.name === 'list' && count ? <View style={st.badge}><Text style={st.badgeText}>{count > 99 ? '99+' : count}</Text></View> : null}
             </View>
