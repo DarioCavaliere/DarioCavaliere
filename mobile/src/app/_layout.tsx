@@ -11,7 +11,9 @@ import { ModeProvider, useMode } from '@/ui/mode';
 import { C, F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
-SplashScreen.setOptions({ duration: 350, fade: true });   // the Daddolo logo fades into the home screen (iPhone)
+SplashScreen.setOptions({ duration: 500, fade: true });   // the Daddolo logo fades into the home screen (iPhone)
+const SPLASH_MIN = 1500;   // keep the logo up at least this long (ms), even when the app is ready sooner
+const started = Date.now();
 
 export default function RootLayout() {
   return <ModeProvider><Root /></ModeProvider>;
@@ -20,7 +22,11 @@ function Root() {
   const [fontsLoaded, fontError] = useFonts({ Unbounded_700Bold, Unbounded_800ExtraBold, Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, JetBrainsMono_400Regular, Modak_400Regular });
   const { dark, ready } = useMode();
   const go = (fontsLoaded || !!fontError) && ready;
-  useEffect(() => { if (go) SplashScreen.hideAsync(); }, [go]);
+  useEffect(() => {
+    if (!go) return;
+    const t = setTimeout(() => { SplashScreen.hideAsync(); }, Math.max(0, SPLASH_MIN - (Date.now() - started)));
+    return () => clearTimeout(t);
+  }, [go]);
   if (!go) return null;
   return (
     <AppProvider>
