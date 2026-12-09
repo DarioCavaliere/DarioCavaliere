@@ -3222,7 +3222,7 @@ document.addEventListener("click", async e => {
     await fbApi.signOut(fbAuth).catch(() => {}); toast("Signed out. Your items stay saved in your account.");
   } else if (act === "delete"){
     if (!confirm("Delete your Daddolo account and everything saved in it? This can't be undone.")) return;
-    try { await fbApi.deleteDoc(fbApi.doc(fbStore, "users", fbAuth.currentUser.uid)); await fbApi.deleteUser(fbAuth.currentUser); toast("Your account and saved items have been deleted."); }
+    try { await fbApi.deleteDoc(fbApi.doc(fbStore, "users", fbAuth.currentUser.uid)); await fbApi.deleteDoc(fbApi.doc(fbStore, "profiles", fbAuth.currentUser.uid)).catch(() => {}); await fbApi.deleteUser(fbAuth.currentUser); toast("Your account and saved items have been deleted."); }
     catch (err){ fbSay(err && err.code === "auth/requires-recent-login" ? "For your security, please sign out, sign in again, then delete your account." : "Couldn't delete your account right now. Please try again."); }
   }
 });

@@ -131,7 +131,7 @@
       await api.signOut(fbAuth).catch(() => {});
     } else if (act === "delete"){
       if (!confirm("Delete your Daddolo account and everything saved in it? This can't be undone.")) return;
-      try { await api.deleteDoc(docRef()); await api.deleteUser(fbAuth.currentUser); }
+      try { await api.deleteDoc(docRef()); await api.deleteDoc(api.doc(fbStore, "profiles", fbAuth.currentUser.uid)).catch(() => {}); await api.deleteUser(fbAuth.currentUser); }
       catch (err){ FB.err = err && err.code === "auth/requires-recent-login" ? "For your security, please sign out, sign in again, then delete your account." : "Couldn't delete your account right now. Please try again."; render(); }
     }
   });
