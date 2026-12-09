@@ -1,14 +1,16 @@
-// Sign in with Apple or Google, on the same Firebase accounts as daddolo.com.
+// Sign in with Apple, Google or an emailed link, on the same Firebase accounts as daddolo.com.
 // A phone that already uses a family list has an anonymous sign-in: signing in upgrades it (same id, so nothing is lost).
 // If that Apple or Google account already exists (for example from the website), the phone switches to it instead.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import {
-  deleteUser, GoogleAuthProvider, linkWithCredential, OAuthProvider, reauthenticateWithCredential, revokeAccessToken,
+  deleteUser, GoogleAuthProvider, isSignInWithEmailLink, sendSignInLinkToEmail, signInWithEmailLink, linkWithCredential, OAuthProvider, reauthenticateWithCredential, revokeAccessToken,
   signInWithCredential, signInWithPopup, signOut as fbSignOut, updateProfile, type AuthCredential, type User,
 } from 'firebase/auth';
 import { Platform } from 'react-native';
 import { getFb } from './firebase';
+import { SITE } from './recipes';
 
 const WEB_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID || '';
 const IOS_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID || '';
@@ -45,6 +47,9 @@ export type Provider = 'google' | 'apple';
 export function authProblem(e: any) {
   if (e?.code === 'auth/account-exists-with-different-credential') return 'You already have a Daddolo account with this email. Please sign in the way you did before (Apple or Google).';
   if (e?.code === 'auth/network-request-failed') return 'Please check your connection and try again.';
+  if (e?.code === 'auth/invalid-email') return 'That email address doesn’t look right.';
+  if (e?.code === 'auth/invalid-action-code' || e?.code === 'auth/expired-action-code') return 'That sign-in link has expired or was already used. Please ask for a new one.';
+  if (e?.code === 'auth/requires-recent-login') return 'For your safety, please sign out, sign in again with a new email link, and then delete your account.';
   return 'Signing in didn’t work this time. Please try again.';
 }
 
@@ -83,6 +88,25 @@ export async function signIn(kind: Provider, beforeSwitch: () => Promise<void>):
   return true;
 }
 
+/* ---- sign in with an emailed link (like the website): no password ----
+   The link goes to daddolo.com with app=1, which hands it straight to the app (daddolo://email-signin?link=…). */
+const EMAIL_KEY = 'daddolo-signin-email';
+export async function sendEmailLink(email: string) {
+  const { auth } = getFb();
+  await sendSignInLinkToEmail(auth, email.trim(), { url: SITE + '/?app=1', handleCodeInApp: true });
+  await AsyncStorage.setItem(EMAIL_KEY, email.trim());
+}
+export const emailAskedFor = () => AsyncStorage.getItem(EMAIL_KEY).catch(() => null);
+export const isEmailLink = (link: string) => isSignInWithEmailLink(getFb().auth, link);
+/** finish signing in with the link from the email. email: the address it was sent to (remembered on this phone) */
+export async function finishEmailLink(link: string, email: string, beforeSwitch: () => Promise<void>) {
+  const { auth } = getFb();
+  await auth.authStateReady();
+  await beforeSwitch();   // the phone's id changes to the account's (a family list is handed over and rejoined)
+  await signInWithEmailLink(auth, email.trim(), link);
+  await AsyncStorage.removeItem(EMAIL_KEY).catch(() => {});
+}
+
 export async function signOut(beforeSwitch: () => Promise<void>) {
   const { auth } = getFb();
   await beforeSwitch();
@@ -108,6 +132,11 @@ export async function deleteAccount(cleanup: (uid: string) => Promise<void>): Pr
       const c = await googleCredential(); if (!c) return false;
       await reauthenticateWithCredential(u, c);
     }
+  }
+  if (provider === 'password') {
+    // signed in with an email link: Firebase deletes an account only shortly after signing in, so check before deleting anything
+    const last = Date.parse(u.metadata.lastSignInTime || '');
+    if (!last || Date.now() - last > 4 * 60e3) throw Object.assign(new Error('requires-recent-login'), { code: 'auth/requires-recent-login' });
   }
   await cleanup(u.uid);
   await deleteUser(u);

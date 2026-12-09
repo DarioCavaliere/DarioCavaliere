@@ -36,7 +36,7 @@ type Ctx = {
   familyStart: () => Promise<void>; familyJoin: (code: string) => Promise<void>; familyLeave: () => Promise<void>;
   /** signed in with Apple or Google (null when not); photo: the picture they chose, or their Google photo */
   account: { uid: string; name: string; email: string; photo: string | null } | null;
-  signIn: (kind: auth.Provider) => Promise<boolean>; signOut: () => Promise<void>; deleteAccount: () => Promise<boolean>; setPhoto: (dataUri: string | null) => Promise<void>;
+  signIn: (kind: auth.Provider) => Promise<boolean>; finishEmail: (link: string, email: string) => Promise<void>; signOut: () => Promise<void>; deleteAccount: () => Promise<boolean>; setPhoto: (dataUri: string | null) => Promise<void>;
 };
 const C = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(C); if (!c) throw new Error('useApp outside AppProvider'); return c; };
@@ -162,6 +162,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     familyLeave: async () => { if (!code) return; await api().leave(code); update(x => ({ ...x, family: null })); },
     account: accountUid && who ? { uid: accountUid, name: who.name, email: who.email, photo: photo || who.photoURL } : null,
     signIn: kind => auth.signIn(kind, handOver),
+    finishEmail: (link, email) => auth.finishEmailLink(link, email, handOver),
     signOut: () => auth.signOut(handOver),
     deleteAccount: () => auth.deleteAccount(async uid => {
       if (code) { await api().leave(code).catch(() => {}); update(x => ({ ...x, family: null })); }

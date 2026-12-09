@@ -145,7 +145,7 @@ export default function Home() {
 const st = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 70 },   // logo in the middle, light/dark on the right
   logo: { width: 150, height: 60 },
-  slogan: { fontFamily: F.medium, fontSize: 12.5, lineHeight: 15, marginTop: -2, textAlign: 'center' },
+  slogan: { fontFamily: F.medium, fontSize: 12.5, lineHeight: 15, marginTop: 3.5, textAlign: 'center' },   // the same gap under the logo as on the website
   topBtns: { position: 'absolute', right: 0, flexDirection: 'row', gap: 8, alignItems: 'center' },
   topBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: LINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   searchRow: { flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 12, marginBottom: 14 },

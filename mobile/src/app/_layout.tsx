@@ -56,6 +56,7 @@ function Root() {
         <Stack.Screen name="kitchen" options={{ title: 'Your kitchen' }} />
         <Stack.Screen name="search" options={{ title: 'Search' }} />
         <Stack.Screen name="market" options={{ presentation: 'fullScreenModal', headerShown: false }} />
+        <Stack.Screen name="email-signin" options={{ title: 'Sign in' }} />
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
       {NOTIFY_SUPPORTED ? <OpenFromNotification /> : null}

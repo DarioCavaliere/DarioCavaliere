@@ -1,11 +1,11 @@
-// Sign in with Apple / Google, and the signed-in account: picture, sign out, delete account
+// Sign in with Apple / Google / an emailed link, and the signed-in account: picture, sign out, delete account
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { appleReady, authProblem, googleReady, type Provider } from '@/lib/auth';
+import { appleReady, authProblem, googleReady, sendEmailLink, type Provider } from '@/lib/auth';
 import { useApp } from '@/lib/store';
 import { Box, Btn, H, T } from './kit';
 import { C, F, LINE } from './theme';
@@ -29,7 +29,15 @@ export function SignInBox() {
     setBusy(true);
     try { await signIn(kind); } catch (e) { Alert.alert('Couldn’t sign in', authProblem(e)); } finally { setBusy(false); }
   };
-  if (!apple && !googleReady) return null;
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState('');
+  const sendLink = async () => {
+    const e = email.trim();
+    if (busy || !e) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { Alert.alert('Check your email address', 'That email address doesn’t look right.'); return; }
+    setBusy(true);
+    try { await sendEmailLink(e); setSent(e); } catch (err) { Alert.alert('Couldn’t send the link', authProblem(err)); } finally { setBusy(false); }
+  };
   return <Box color={C.lime} style={{ gap: 10 }}>
     <H size={18}>Sign in to Daddolo</H>
     <T>Keep your favourites, shopping list and ingredients on all your devices and on daddolo.com, and add your own profile picture.</T>
@@ -38,6 +46,17 @@ export function SignInBox() {
     {googleReady ? <Pressable onPress={() => go('google')} style={({ pressed }) => [st.google, pressed && { transform: [{ scale: .98 }] }]} accessibilityRole="button" accessibilityLabel="Continue with Google">
       <GoogleG /><Text style={st.googleText}>Continue with Google</Text>
     </Pressable> : null}
+    <Text style={st.or}>or with your email</Text>
+    <View style={st.emailRow}>
+      <TextInput value={email} onChangeText={t => { setEmail(t); setSent(''); }} placeholder="Your email address" placeholderTextColor="#6b6478"
+        keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress"
+        returnKeyType="send" onSubmitEditing={sendLink} style={st.email} accessibilityLabel="Your email address" />
+    </View>
+    <Btn primary label="Email me a link" onPress={sendLink} />
+    {sent ? <View style={st.sent} accessibilityLiveRegion="polite">
+      <Text style={st.sentT}>Check your inbox: we sent a sign-in link to <Text style={{ fontFamily: F.semi }}>{sent}</Text>.</Text>
+      <T style={{ fontSize: 13 }}>Open the email on this iPhone and tap the link. It opens daddolo.com for a moment and then comes back here, signed in.</T>
+    </View> : null}
     {busy ? <ActivityIndicator color={C.ink} /> : null}
     <T style={{ fontSize: 12, opacity: .8 }}>Free, no password needed. By signing in you agree to our privacy policy. Without an account, everything stays on this phone.</T>
   </Box>;
@@ -58,7 +77,7 @@ export function AccountBox() {
   if (!account) return null;
   const run = async (f: () => Promise<unknown>, fail: string) => {
     setBusy(true);
-    try { await f(); } catch { Alert.alert('Something went wrong', fail); } finally { setBusy(false); }
+    try { await f(); } catch (e: any) { Alert.alert('Something went wrong', e?.code === 'auth/requires-recent-login' ? authProblem(e) : fail); } finally { setBusy(false); }
   };
   const changePhoto = () => run(async () => { const p = await pickPhoto(); if (p) await setPhoto(p); }, 'Your picture couldn’t be saved. Please try again.');
   const confirmSignOut = () => Alert.alert('Sign out?', 'Your favourites and list stay on this phone, and in your account for next time.', [
@@ -81,6 +100,11 @@ export function AccountBox() {
   </Box>;
 }
 const st = StyleSheet.create({
+  or: { fontFamily: F.medium, fontSize: 13, color: C.ink, textAlign: 'center', marginTop: 2 },
+  emailRow: { width: '100%' },
+  email: { width: '100%', height: 50, borderRadius: 25, borderWidth: LINE, borderColor: C.ink, backgroundColor: '#fff', paddingHorizontal: 20, fontFamily: F.body, fontSize: 16, color: C.ink },
+  sent: { backgroundColor: '#fff', borderRadius: 18, borderWidth: 2, borderColor: C.ink, padding: 12, gap: 4 },
+  sentT: { fontFamily: F.body, fontSize: 14, color: C.ink },
   google: { height: 50, borderRadius: 25, backgroundColor: '#fff', borderWidth: LINE, borderColor: C.ink, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleText: { fontFamily: F.semi, fontSize: 16, color: '#1f1f1f' },
   signedRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
