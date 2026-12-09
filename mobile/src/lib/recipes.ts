@@ -16,9 +16,14 @@ const CACHE_KEY = 'daddolo-feed';
 export async function loadCachedFeed(): Promise<Recipe[] | null> {
   try { const s = await AsyncStorage.getItem(CACHE_KEY); if (!s) return null; const f = JSON.parse(s) as Feed; return f.recipes?.length ? f.recipes : null; } catch { return null; }
 }
+/** the copy of the website's recipes built into the app (site/tools/build.mjs writes it), used until daddolo.com can be reached */
+export function bundledFeed(): Recipe[] {
+  try { return ((require('../../assets/data/recipes.json') as Feed).recipes) || []; } catch { return []; }
+}
 export async function fetchFeed(): Promise<Recipe[] | null> {
   try {
-    const res = await fetch(FEED_URL, { headers: { Accept: 'application/json' } });
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);   // don't wait forever on a bad connection
+    const res = await fetch(FEED_URL, { headers: { Accept: 'application/json' }, signal: ctl.signal }).finally(() => clearTimeout(t));
     if (!res.ok) return null;
     const f = (await res.json()) as Feed;
     if (!f.recipes?.length) return null;

@@ -153,7 +153,8 @@ const st = StyleSheet.create({
   searchText: { flex: 1, fontFamily: F.body, fontSize: 15, color: '#6b6178' },
   plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingHorizontal: 16, height: 50, justifyContent: 'center' },
   plusText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
-  hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 72, color: '#b5306b', textAlign: 'center', marginTop: 4 },
+  // Modak is very tall (its natural line is 1.5× its size): give it that full line so iPhone doesn't clip the top, then pull the empty space back
+  hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 96, color: '#b5306b', textAlign: 'center', marginTop: -6, marginBottom: -20 },
   tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },
   clear: { textAlign: 'center', textDecorationLine: 'underline', fontFamily: F.semi, marginTop: 4, color: C.ink },
   boxHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },

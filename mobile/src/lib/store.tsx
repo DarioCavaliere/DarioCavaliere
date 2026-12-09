@@ -12,7 +12,7 @@ import { getFb } from './firebase';
 import { kitKey } from './kitchen';
 import { PLUS_LIVE } from './launch';
 import { checkPlus, onPlusChange } from './purchases';
-import { fetchFeed, loadCachedFeed, type Recipe } from './recipes';
+import { bundledFeed, fetchFeed, loadCachedFeed, type Recipe } from './recipes';
 import { deleteAccountData, merge, pushAccount, savePhoto, watchAccount, watchPhoto } from './sync';
 
 export const FREE_FAVS = 5;
@@ -49,11 +49,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => { offlineRef.current = saved.offline; }, [saved.offline]);
 
   const load = useCallback(async () => {
+    // show the recipes built into the app straight away, then swap in the latest from daddolo.com
+    setRecipes(r => r.length ? r : bundledFeed());
     const fresh = await fetchFeed();
     if (fresh) { setRecipes(fresh); setStatus('online'); return; }
-    // no connection: only Daddolo+ keeps recipes on the phone
+    // no connection: with offline recipes on, the last download (with its photos saved); otherwise the built-in copy
     const cached = offlineRef.current ? await loadCachedFeed() : null;
-    if (cached) { setRecipes(cached); setStatus('offline'); } else setStatus('error');
+    if (cached) setRecipes(cached);
+    setStatus('offline');
   }, []);
   useEffect(() => { (async () => {
     try { const s = await AsyncStorage.getItem(KEY); if (s) { const v = { ...EMPTY, ...JSON.parse(s) }; offlineRef.current = v.offline; setSaved(v); } } catch {}

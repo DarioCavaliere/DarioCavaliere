@@ -7,7 +7,13 @@ import { C } from './theme';
 /** shown instead of recipes while they load, or when there's no connection */
 export function RecipesGate({ children }: { children: React.ReactNode }) {
   const { status, recipes, retry, plus } = useApp();
-  if (recipes.length) return <>{children}</>;
+  if (recipes.length) return <>
+    {status === 'offline' ? <Box color={C.cream} style={{ marginTop: 16, gap: 8 }}>
+      <T>Can’t reach daddolo.com right now, so photos may be missing.</T>
+      <Btn label="Try again" onPress={retry} />
+    </Box> : null}
+    {children}
+  </>;
   if (status === 'loading') return <View style={{ padding: 40, alignItems: 'center' }}><ActivityIndicator color={C.ink} size="large" /></View>;
   return <Box color={C.cream} style={{ marginTop: 16, gap: 10 }}>
     <H size={20}>You’re offline</H>

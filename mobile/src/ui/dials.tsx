@@ -71,7 +71,8 @@ function Dial({ k, value, off, size, onChange, onGrab }: { k: DialKey; value: nu
       onAccessibilityAction={e => step(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
       onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true} onResponderTerminationRequest={() => false}
       onResponderGrant={grant} onResponderMove={fromTouch} onResponderRelease={release} onResponderTerminate={release}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill} pointerEvents="none">
+      {/* the ring is drawn on the dial's outer size, so it starts on the outside of the black border, not inside it */}
+      <Svg width={size} height={size} style={{ position: 'absolute', left: -LINE, top: -LINE }} pointerEvents="none">
         <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(22,22,22,.1)" strokeWidth={8} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={d.ring} strokeWidth={8} fill="none"
           strokeDasharray={`${circ * frac} ${circ}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />

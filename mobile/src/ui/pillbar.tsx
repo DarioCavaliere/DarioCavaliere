@@ -41,12 +41,12 @@ export function PillBar({ state, navigateToTab }: BottomTabBarProps) {
           return <Pressable key={route.key} onPress={() => { if (!on) { if (Platform.OS !== 'web') Haptics.selectionAsync(); navigateToTab(route.key); } }}
             style={[st.item, on && st.itemOn]} accessibilityRole="tab" accessibilityState={{ selected: on }}
             accessibilityLabel={route.name === 'list' && count ? `${t.label}, ${count} recipe${count === 1 ? '' : 's'}` : t.label}>
-            <View>
+            <View style={st.icon}>
               {route.name === 'profile' ? <Avatar size={25} uri={account?.photo} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
                 : <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />}
               {route.name === 'list' && count ? <View style={st.badge}><Text style={st.badgeText}>{count > 99 ? '99+' : count}</Text></View> : null}
             </View>
-            <Text style={[st.label, { color: on ? C.ink : C.barInk }]} numberOfLines={1}>{t.label}</Text>
+            <Text style={[st.label, { color: on ? C.ink : C.barInk }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.15}>{t.label}</Text>
           </Pressable>;
         })}
       </View>
@@ -58,9 +58,10 @@ const st = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   pill: { flexDirection: 'row', alignItems: 'center', height: PILL, width: '100%', maxWidth: 440, paddingHorizontal: 6, borderWidth: LINE, borderRadius: 999,
     alignSelf: 'center', shadowColor: '#000', shadowOpacity: .18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
-  item: { flex: 1, height: PILL - 14, borderRadius: 999, alignItems: 'center', justifyContent: 'center', gap: 1 },
+  item: { flex: 1, height: PILL - 14, borderRadius: 999, alignItems: 'center', justifyContent: 'center', gap: 1, paddingHorizontal: 4 },
+  icon: { height: 26, justifyContent: 'center', alignItems: 'center' },   // same height for the icons and the profile picture, so the labels line up
   itemOn: { backgroundColor: C.lime, borderWidth: 2, borderColor: C.ink },
-  label: { fontFamily: F.semi, fontSize: 11, lineHeight: 14 },
+  label: { fontFamily: F.semi, fontSize: 10, lineHeight: 13 },
   badge: { position: 'absolute', top: -6, right: -12, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: C.coral, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: F.semi, fontSize: 10.5, lineHeight: 13, color: C.ink },
 });
