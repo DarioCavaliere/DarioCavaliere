@@ -11,6 +11,7 @@ import { ModeProvider, useMode } from '@/ui/mode';
 import { C, F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 350, fade: true });   // the Daddolo logo fades into the home screen (iPhone)
 
 export default function RootLayout() {
   return <ModeProvider><Root /></ModeProvider>;
