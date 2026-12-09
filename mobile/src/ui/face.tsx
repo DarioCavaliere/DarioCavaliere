@@ -45,8 +45,8 @@ export function Spark({ size = 24 }: { size?: number }) {
   </Svg>;
 }
 
-/* "Meal type": a solid fork and spoon in the Japanese pink */
-export function Meal({ size = 28, color = '#f6b2ef' }: { size?: number; color?: string }) {
+/* "Meal type": a solid fork and spoon in the app purple */
+export function Meal({ size = 28, color = '#a48cf4' }: { size?: number; color?: string }) {
   return <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
     <Path d="M10.5 8v8M15 8v8M19.5 8v8" fill="none" stroke={color} strokeWidth={3.2} strokeLinecap="round" />
     <Path d="M8.9 15h12.2v1.5a6.1 6.1 0 0 1-12.2 0z" fill={color} />

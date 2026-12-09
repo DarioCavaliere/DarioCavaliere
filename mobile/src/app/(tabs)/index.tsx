@@ -112,7 +112,7 @@ export default function Home() {
           <View style={st.boxHead}><Icon name="basket-outline" /><Text style={st.boxTitle}>What’s in your kitchen?</Text></View>
           <T>Tell us what you’ve got. We’ll find something delicious to make{kitReady ? ` · ${kitReady} ready to cook` : ''}.</T>
           <KitPanel />
-          <Btn primary label="Find my recipes →" onPress={() => router.push('/kitchen')} style={{ marginTop: 14 }} />
+          <Btn primary label="Find my recipes" onPress={() => router.push('/kitchen')} style={{ marginTop: 14 }} />
         </Box>
       </Locked>
 
