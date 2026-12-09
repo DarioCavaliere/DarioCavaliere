@@ -75,7 +75,7 @@ Once, before the first run:
 ## Switching Daddolo+ on
 
 `src/lib/launch.ts` holds the switch. Add `"EXPO_PUBLIC_PLUS": "on"` to the `env` of the production profile in `eas.json`,
-set up RevenueCat and the store subscriptions, and submit a new build (Apple reviews a first subscription together with a new app version).
+add RevenueCat back (`npx expo install react-native-purchases`, then the one line in `src/lib/purchases.ts`), set up RevenueCat and the store subscriptions, and submit a new build (Apple reviews a first subscription together with a new app version).
 Free users then see the greyed-out features, the Daddolo+ page and the Plus button on the home screen. People already in a family list stay in it.
 
 ## Run it

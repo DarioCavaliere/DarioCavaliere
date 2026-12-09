@@ -14,9 +14,15 @@ type Pkg = { identifier: string; packageType: string; product: { priceString: st
 let Purchases: any = null;
 let configured = false;
 
+// RevenueCat (react-native-purchases) is left out of the launch build: Daddolo+ is off, and its iOS pod
+// didn't install on Expo's build servers. When switching Daddolo+ on: `npx expo install react-native-purchases`,
+// then make this return `(await import('react-native-purchases')).default`.
+async function loadRevenueCat(): Promise<any> { return null; }
+
 async function sdk() {
   if (!storeReady) return null;
-  if (!Purchases) Purchases = (await import('react-native-purchases')).default;
+  if (!Purchases) Purchases = await loadRevenueCat();
+  if (!Purchases) return null;
   if (!configured) { Purchases.configure({ apiKey: KEY }); configured = true; }
   return Purchases;
 }
