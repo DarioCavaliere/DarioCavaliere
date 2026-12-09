@@ -1,10 +1,11 @@
 // The offline recipes switch: saves every recipe and photo on the phone
 import { useState } from 'react';
-import { ActivityIndicator, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { downloadAll, removeAll } from '@/lib/offline';
 import { useApp } from '@/lib/store';
 import { T } from './kit';
 import { C, F } from './theme';
+import { Toggle } from './toggle';
 
 export function OfflineSwitch() {
   const app = useApp();
@@ -19,7 +20,7 @@ export function OfflineSwitch() {
   return <>
     <View style={st.row}>
       <View style={{ flex: 1 }}><Text style={st.t}>Offline recipes</Text><T style={{ fontSize: 13 }}>Saves all recipes and photos on this phone (about 25 MB), so you can cook without internet.</T></View>
-      <Switch value={app.saved.offline} onValueChange={toggle} disabled={!!dl} accessibilityLabel="Offline recipes" />
+      <Toggle on={app.saved.offline} onChange={toggle} disabled={!!dl} label="Offline recipes" />
     </View>
     {dl ? <View style={st.row}><ActivityIndicator color={C.ink} /><T>Downloading photos… {dl.done} of {dl.total}</T></View> : null}
   </>;
