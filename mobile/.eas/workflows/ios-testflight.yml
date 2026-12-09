@@ -1,0 +1,27 @@
+# Builds the iPhone app and sends it to TestFlight.
+# Starts when a commit whose message contains "[ios build]" is pushed to the app branch,
+# or by hand with: npx eas-cli workflow:run ios-testflight.yml
+# Before the first run, iOS signing and an App Store Connect API key must be set up (mobile/README.md, "iPhone builds").
+name: iPhone build to TestFlight
+
+on:
+  push:
+    branches: ['claude/exciting-sagan-owdanl']
+  workflow_dispatch: {}
+
+jobs:
+  build_ios:
+    name: Build the iPhone app
+    if: ${{ github.event_name != 'push' || contains(github.commit_message, '[ios build]') }}
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  testflight:
+    name: Send to TestFlight
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      changelog: 'New test build of Daddolo.'

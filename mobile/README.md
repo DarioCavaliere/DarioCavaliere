@@ -54,6 +54,24 @@ A phone already in a family list is upgraded in place, so it stays in the list.
 Until the IDs are set, the Google button is hidden. The Apple button shows only on iPhone and iPad.
 "Delete my account" in Profile deletes the sign-in, the saved items and the picture, as the App Store requires.
 
+## iPhone builds (Expo Workflows, started from GitHub)
+
+`.eas/workflows/ios-testflight.yml` builds the iPhone app on Expo's servers and sends it to TestFlight.
+It runs when a commit whose message contains `[ios build]` is pushed to the app branch, or by hand with `npx eas-cli workflow:run ios-testflight.yml`.
+
+Once, before the first run:
+1. expo.dev › project **Daddolo** › **GitHub** › install the Expo GitHub app and connect `DarioCavaliere/DarioCavaliere`, base directory `mobile`.
+2. iOS signing. Workflows can't sign in to Apple themselves, so this is done once from a computer with Node.js:
+   ```
+   git clone https://github.com/DarioCavaliere/DarioCavaliere && cd DarioCavaliere/mobile
+   git checkout claude/exciting-sagan-owdanl && npm install
+   npx eas-cli login                                   # your Expo account
+   npx eas-cli credentials -p ios                      # production › set up build credentials (Apple sign-in + code)
+                                                       # then: App Store Connect › Manage your API Key › set up for Expo Submit
+   ```
+   This registers `com.daddolo.app` with Sign in with Apple, and creates the certificate, the provisioning profile and a team API key. All of these are stored on Expo, not in the repo.
+3. Create the app in App Store Connect (name Daddolo, bundle ID `com.daddolo.app`), then put its Apple ID in `eas.json` › `submit.production.ios.ascAppId`.
+
 ## Switching Daddolo+ on
 
 `src/lib/launch.ts` holds the switch. Add `"EXPO_PUBLIC_PLUS": "on"` to the `env` of the production profile in `eas.json`,
