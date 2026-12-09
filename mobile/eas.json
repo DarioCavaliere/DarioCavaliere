@@ -6,16 +6,26 @@
   "build": {
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_DATA_URL": "https://www.daddolo.com" }
+      "env": {
+        "EXPO_PUBLIC_DATA_URL": "https://www.daddolo.com",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "710806478973-rsolsgpav3nfma4env586njar10c23oe.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "710806478973-lgh6d3ab272bnok18iv54vjom2333ga2.apps.googleusercontent.com"
+      }
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_DATA_URL": "https://www.daddolo.com" }
+      "env": {
+        "EXPO_PUBLIC_DATA_URL": "https://www.daddolo.com",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "710806478973-rsolsgpav3nfma4env586njar10c23oe.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "710806478973-lgh6d3ab272bnok18iv54vjom2333ga2.apps.googleusercontent.com"
+      }
     }
   },
   "submit": {
     "production": {
-      "android": { "track": "internal" }
+      "android": {
+        "track": "internal"
+      }
     }
   }
 }
