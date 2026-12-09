@@ -49,11 +49,11 @@ export function fmtTime(min: number) {
 
 /* the homepage filters, worked out by the website's own rules (tags in the feed) */
 export const MOODS = [
-  { key: 'cosy', label: 'A warm hug', face: '#dccdf7' },
-  { key: 'hungry', label: 'Starving', face: '#efc898' },
-  { key: 'quick', label: 'In a rush', face: '#f5dcb8' },
-  { key: 'sweet', label: 'Sweet tooth', face: '#e3a3e8' },
-  { key: 'healthy', label: 'Healthy', face: '#a9b8f0' },
+  { key: 'cosy', label: 'A warm hug', face: '#dccdf7', shape: 'circle' as const },
+  { key: 'hungry', label: 'Starving', face: '#efc898', shape: 'square' as const },
+  { key: 'quick', label: 'In a rush', face: '#f5dcb8', shape: 'bolt' as const },
+  { key: 'sweet', label: 'Sweet tooth', face: '#e3a3e8', shape: 'round' as const },
+  { key: 'healthy', label: 'Healthy', face: '#a9b8f0', shape: 'blob' as const },
 ];
 export const MEALS = [
   { key: 'breakfast', label: 'Breakfast' }, { key: 'starters', label: 'Starters' }, { key: 'lunch', label: 'Lunch' },

@@ -8,6 +8,7 @@ import { localPhoto } from '@/lib/offline';
 import { fmtTime, photoUrl, recipeUrl, type Recipe } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { C, CARD_COLORS, F, LINE } from './theme';
+import { Face, type FaceShape } from './face';
 
 /* text inside a coloured box is always dark; text sitting straight on the page follows light/dark mode */
 const OnCard = createContext(false);
@@ -33,10 +34,10 @@ export function Panel({ title, icon, children }: { title: string; icon?: string;
     <View style={s.wrap}>{children}</View>
   </View>;
 }
-export function Chip({ label, on, onPress, color, face, light }: { label: string; on?: boolean; onPress: () => void; color?: string; face?: string; light?: boolean }) {
+export function Chip({ label, on, onPress, color, face, shape, light }: { label: string; on?: boolean; onPress: () => void; color?: string; face?: string; shape?: FaceShape; light?: boolean }) {
   return <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!on }}
-    style={({ pressed }) => [s.chip, { backgroundColor: on ? C.ink : color || C.cream, borderColor: color && !light ? 'rgba(22,22,22,.18)' : 'rgba(22,22,22,.14)' }, pressed && { opacity: .8 }]}>
-    {face ? <View style={[s.face, { backgroundColor: face }]} /> : null}
+    style={({ pressed }) => [s.chip, face && shape ? { paddingVertical: 4, paddingLeft: 5, paddingRight: 16 } : null, { backgroundColor: on ? C.ink : color || C.cream, borderColor: color && !light ? 'rgba(22,22,22,.18)' : 'rgba(22,22,22,.14)' }, pressed && { opacity: .8 }]}>
+    {face && shape ? <Face shape={shape} color={face} size={34} /> : face ? <View style={[s.face, { backgroundColor: face }]} /> : null}
     <Text style={[s.chipText, { color: on || light ? '#fff' : C.ink }]}>{label}</Text>
   </Pressable>;
 }

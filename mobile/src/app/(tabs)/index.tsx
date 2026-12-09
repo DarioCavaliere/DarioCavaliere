@@ -89,7 +89,7 @@ export default function Home() {
         <Text style={st.hello}>{greet}</Text>
         <H size={26} style={{ textAlign: 'center' }}>What are you in the mood for today?</H>
         <Panel title="Mood" icon="✦">
-          {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+          {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} shape={m.shape} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Meal type" icon="🍴">
           {MEALS.map(m => <Chip key={m.key} label={m.label} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
