@@ -13,7 +13,8 @@ import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials'
 import { KitPanel } from '@/ui/kitchen';
 import { useMode } from '@/ui/mode';
 import { RecipesGate } from '@/ui/status';
-import { Spark } from '@/ui/face';
+import { Meal, Spark } from '@/ui/face';
+import { Hello } from '@/ui/hello';
 import { C, F, KITCHEN_COLORS, LINE, WIDE } from '@/ui/theme';
 
 /* chef's picks: a different mix each day */
@@ -22,7 +23,6 @@ function dailyMix<T extends { id: string }>(list: T[]) {
   const h = (id: string) => { let x = day; for (let i = 0; i < id.length; i++) x = (x * 31 + id.charCodeAt(i)) | 0; return x; };
   return [...list].sort((a, b) => h(a.id) - h(b.id));
 }
-const GREETS = ['Hello!', 'Ciao!', 'Hola!', 'Hi!'];
 
 /* the logo changes colour each time the app opens, as on the website: navy, lime or pink in light mode,
    purple, lime or pink in dark mode. The slogan takes the colour of the lettering. */
@@ -53,7 +53,6 @@ export default function Home() {
   const [scroll, setScroll] = useState(true);
   const maxTime = plus ? dialLimit(dials, 'time') : null, maxKcal = plus ? dialLimit(dials, 'kcal') : null;
   const [shown, setShown] = useState(8);
-  const greet = useMemo(() => GREETS[new Date().getDate() % GREETS.length], []);
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   const toggle = (k: string) => { setShown(8); setPicks(p => { const n = new Set(p); if (n.has(k)) n.delete(k); else n.add(k); return n; }); };
@@ -87,12 +86,12 @@ export default function Home() {
 
       <Box color={C.orange} style={{ borderRadius: 36, paddingHorizontal: 14 }}>
         <Eyebrow style={{ textAlign: 'center' }}>{today}</Eyebrow>
-        <Text style={st.hello}>{greet}</Text>
+        <Hello style={st.hello} />
         <H size={26} style={{ textAlign: 'center' }}>What are you in the mood for today?</H>
         <Panel title="Mood" icon={<Spark />}>
           {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} shape={m.shape} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
-        <Panel title="Meal type" icon="🍴">
+        <Panel title="Meal type" icon={<Meal />}>
           {MEALS.map(m => <Chip key={m.key} label={m.label} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Diet & kitchen" icon="🌿">
@@ -155,7 +154,7 @@ const st = StyleSheet.create({
   plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingHorizontal: 16, height: 50, justifyContent: 'center' },
   plusText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
   // Modak is very tall (its natural line is 1.5× its size): give it that full line so iPhone doesn't clip the top, then pull the empty space back
-  hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 96, color: '#b5306b', textAlign: 'center', marginTop: -6, marginBottom: -20 },
+  hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 96, textAlign: 'center', marginTop: -6, marginBottom: -20 },
   tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },
   clear: { textAlign: 'center', textDecorationLine: 'underline', fontFamily: F.semi, marginTop: 4, color: C.ink },
   boxHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },

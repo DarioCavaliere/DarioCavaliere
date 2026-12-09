@@ -44,3 +44,16 @@ export function Spark({ size = 24 }: { size?: number }) {
     <Path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#f2a33a" stroke="#f2a33a" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
   </Svg>;
 }
+
+/* "Meal type": a plate with a fork and knife, in clear outline */
+export function Meal({ size = 26, color = INK }: { size?: number; color?: string }) {
+  return <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
+    <G fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round">
+      <Path d="M31 9.4A18 18 0 1 0 22 43" />
+      <Path d="M19.9 13.2A12 12 0 1 0 22 37" />
+      <Path d="M24.6 13.3A12 12 0 0 1 27.5 14.2" />
+      <Path d="M30.5 10v7.5a3 3 0 0 0 6 0V10M33.5 10v7.5M33.5 20.5V40" />
+      <Path d="M41.5 40V10c2.6 2 3.6 8.5 2.6 16h-2.6" />
+    </G>
+  </Svg>;
+}
