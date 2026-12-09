@@ -12,8 +12,8 @@ export function RecipesGate({ children }: { children: React.ReactNode }) {
   return <Box color={C.cream} style={{ marginTop: 16, gap: 10 }}>
     <H size={20}>You’re offline</H>
     <T>Connect to the internet to load the recipes.</T>
-    {!plus ? <T>With Daddolo+ you can keep every recipe and photo on your phone and cook without a connection.</T> : <T>Turn on offline recipes in Settings to keep them on your phone next time.</T>}
+    {!plus ? <T>With Daddolo+ you can keep every recipe and photo on your phone and cook without a connection.</T> : <T>Turn on offline recipes in Profile to keep them on your phone next time.</T>}
     <Btn primary label="Try again" onPress={retry} />
-    {!plus ? <Btn label="See Daddolo+" onPress={() => router.push('/plus')} /> : <Btn label="Settings" onPress={() => router.push('/settings')} />}
+    {!plus ? <Btn label="See Daddolo+" onPress={() => router.push('/plus')} /> : <Btn label="Profile" onPress={() => router.navigate('/profile')} />}
   </Box>;
 }

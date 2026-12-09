@@ -33,7 +33,6 @@ function Root() {
         <Stack.Screen name="pick" options={{ presentation: 'modal', title: 'Choose a recipe' }} />
         <Stack.Screen name="kitchen" options={{ title: 'Your kitchen' }} />
         <Stack.Screen name="search" options={{ title: 'Search' }} />
-        <Stack.Screen name="settings" options={{ title: 'Menu' }} />
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
     </AppProvider>

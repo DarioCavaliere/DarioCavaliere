@@ -67,11 +67,10 @@ export default function Home() {
 
   return (
     <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: pill }}>
-      {/* top bar like the website on a phone: logo, menu, light/dark; then search (the shopping list is in the pill below) */}
+      {/* top bar: logo and light/dark; then search. The shopping list and profile are in the pill below */}
       <View style={st.top}>
         <Brand dark={dark} />
         <View style={st.topBtns}>
-          <TopBtn icon="menu" color={C.lime} label="Menu" onPress={() => router.push('/settings')} />
           <TopBtn icon={dark ? 'sunny-outline' : 'moon-outline'} color={C.pink} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onPress={toggleMode} />
         </View>
       </View>

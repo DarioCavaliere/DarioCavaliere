@@ -49,7 +49,7 @@ export default function Plus() {
   const open = (path: string) => WebBrowser.openBrowserAsync(SITE + path);
   const manage = () => WebBrowser.openBrowserAsync(Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions');
 
-  if (!PLUS_LIVE) return <Redirect href="/settings" />;   // Daddolo+ isn't switched on yet (lib/launch.ts)
+  if (!PLUS_LIVE) return <Redirect href="/profile" />;   // Daddolo+ isn't switched on yet (lib/launch.ts)
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }}>
       <Box color={C.orange} style={{ borderRadius: 36, alignItems: 'center' }}>

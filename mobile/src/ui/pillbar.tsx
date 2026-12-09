@@ -1,4 +1,4 @@
-// The floating pill at the bottom: Home, Favourites, Planner, List. Behind it, a fade from transparent to the page colour,
+// The floating pill at the bottom: Home, Favourites, Planner, List, Profile. Behind it, a fade from transparent to the page colour,
 // so recipes scroll softly underneath instead of being cut off (like the Uber app).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
@@ -7,6 +7,7 @@ import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '@/lib/store';
+import { Avatar } from './kit';
 import { C, F, LINE } from './theme';
 
 type Glyph = keyof typeof Ionicons.glyphMap;
@@ -15,6 +16,7 @@ const TABS: Record<string, { label: string; icon: Glyph; on: Glyph }> = {
   saved: { label: 'Favourites', icon: 'heart-outline', on: 'heart' },
   planner: { label: 'Planner', icon: 'calendar-outline', on: 'calendar' },
   list: { label: 'List', icon: 'basket-outline', on: 'basket' },
+  profile: { label: 'Profile', icon: 'person', on: 'person' },   // drawn as a round picture (Avatar)
 };
 const PILL = 66;
 const below = (bottom: number) => Math.max(bottom, 14);
@@ -40,7 +42,8 @@ export function PillBar({ state, navigateToTab }: BottomTabBarProps) {
             style={[st.item, on && st.itemOn]} accessibilityRole="tab" accessibilityState={{ selected: on }}
             accessibilityLabel={route.name === 'list' && count ? `${t.label}, ${count} recipe${count === 1 ? '' : 's'}` : t.label}>
             <View>
-              <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />
+              {route.name === 'profile' ? <Avatar size={25} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
+                : <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />}
               {route.name === 'list' && count ? <View style={st.badge}><Text style={st.badgeText}>{count > 99 ? '99+' : count}</Text></View> : null}
             </View>
             <Text style={[st.label, { color: on ? C.ink : C.barInk }]} numberOfLines={1}>{t.label}</Text>
