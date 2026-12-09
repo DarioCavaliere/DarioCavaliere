@@ -45,15 +45,13 @@ export function Spark({ size = 24 }: { size?: number }) {
   </Svg>;
 }
 
-/* "Meal type": a plate with a fork and knife, in clear outline */
-export function Meal({ size = 26, color = INK }: { size?: number; color?: string }) {
+/* "Meal type": a solid fork and spoon in the Japanese pink */
+export function Meal({ size = 28, color = '#f6b2ef' }: { size?: number; color?: string }) {
   return <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
-    <G fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round">
-      <Path d="M31 9.4A18 18 0 1 0 22 43" />
-      <Path d="M19.9 13.2A12 12 0 1 0 22 37" />
-      <Path d="M24.6 13.3A12 12 0 0 1 27.5 14.2" />
-      <Path d="M30.5 10v7.5a3 3 0 0 0 6 0V10M33.5 10v7.5M33.5 20.5V40" />
-      <Path d="M41.5 40V10c2.6 2 3.6 8.5 2.6 16h-2.6" />
-    </G>
+    <Path d="M10.5 8v8M15 8v8M19.5 8v8" fill="none" stroke={color} strokeWidth={3.2} strokeLinecap="round" />
+    <Path d="M8.9 15h12.2v1.5a6.1 6.1 0 0 1-12.2 0z" fill={color} />
+    <Path d="M13.2 21.5 12.3 39a2.7 2.7 0 0 0 5.4 0l-.9-17.5z" fill={color} />
+    <Ellipse cx={33} cy={14.5} rx={6.6} ry={8.6} fill={color} />
+    <Path d="M31.3 21 30.4 39a2.6 2.6 0 0 0 5.2 0L34.7 21z" fill={color} />
   </Svg>;
 }
