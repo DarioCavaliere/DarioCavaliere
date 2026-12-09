@@ -30,6 +30,13 @@ In the free app, Plus features appear greyed out with an "Unlock with Daddolo+" 
   person to leave deletes it. The rules are in `site/firestore.rules`. Invite links like `daddolo://family?code=ABCD2345` open the join screen.
 - Purchases go through RevenueCat (`src/lib/purchases.ts`), with an entitlement called `plus`. Before launch.ts switches Daddolo+ on, RevenueCat is never started.
 
+## New-recipe notifications
+
+Off until the person turns them on in Profile (the iPhone asks permission). Worked out on the phone, with no server and no push token:
+`src/lib/notify.ts` registers a background task (expo-background-task), iOS runs it when it chooses (often overnight, not after the
+app is swiped away), it downloads `app-recipes.json` and shows a local notification for recipe IDs it hasn't seen. Recipes loaded
+in the app count as seen. `enableRemoteNotifications` is false in app.json, so no APNs key or push entitlement is needed.
+
 ## Firebase setup for the family list (once, in the Firebase console, project dadofood-11d07)
 
 1. Authentication › Sign-in method › add **Anonymous** and enable it.

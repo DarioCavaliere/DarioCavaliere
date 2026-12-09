@@ -10,6 +10,7 @@ import { SITE } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { AccountBox, SignInBox } from '@/ui/account';
 import { Avatar, Box, H, Icon, T } from '@/ui/kit';
+import { NotifyRow } from '@/ui/notify';
 import { OfflineSwitch } from '@/ui/offline';
 import { usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
@@ -48,6 +49,7 @@ export default function Profile() {
         <Row icon="people-outline" label="Family shopping list" note={family ? `Shared · code ${family.code.slice(0, 4)}-${family.code.slice(4)}` : 'Share one list with the people you shop with'} onPress={() => router.push('/family')} />
       </Box>
       <Box color={C.cream} style={{ gap: 4 }}>
+        <NotifyRow />
         <Row icon="information-circle-outline" label="About Daddolo" onPress={() => open('/about/')} />
         <Row icon="mail-outline" label="Contact us" onPress={() => open('/contact/')} />
         <Row icon="shield-checkmark-outline" label="Privacy policy" onPress={() => open('/privacy/')} />

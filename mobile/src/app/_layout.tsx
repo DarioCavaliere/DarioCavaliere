@@ -2,10 +2,13 @@ import { JetBrainsMono_400Regular } from '@expo-google-fonts/jetbrains-mono';
 import { Modak_400Regular } from '@expo-google-fonts/modak';
 import { Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold } from '@expo-google-fonts/poppins';
 import { Unbounded_700Bold, Unbounded_800ExtraBold, useFonts } from '@expo-google-fonts/unbounded';
+import * as Notifications from 'expo-notifications';
+import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { NOTIFY_SUPPORTED } from '@/lib/notify';   // also defines the background check, so iOS can run it while the app is closed
 import { AppProvider } from '@/lib/store';
 import { ModeProvider, useMode } from '@/ui/mode';
 import { C, F } from '@/ui/theme';
@@ -14,6 +17,18 @@ SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 500, fade: true });   // the Daddolo logo fades into the home screen (iPhone)
 const SPLASH_MIN = 1500;   // keep the logo up at least this long (ms), even when the app is ready sooner
 const started = Date.now();
+
+/* tapping a "new recipe" notification opens that recipe (or the home screen, when several were added) */
+function OpenFromNotification() {
+  const last = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!last || last.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
+    const id = last.notification.request.content.data?.id;
+    if (typeof id === 'string' && id) router.push({ pathname: '/recipe/[id]', params: { id } });
+    Notifications.clearLastNotificationResponse();
+  }, [last]);
+  return null;
+}
 
 export default function RootLayout() {
   return <ModeProvider><Root /></ModeProvider>;
@@ -42,6 +57,7 @@ function Root() {
         <Stack.Screen name="search" options={{ title: 'Search' }} />
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
+      {NOTIFY_SUPPORTED ? <OpenFromNotification /> : null}
     </AppProvider>
   );
 }
