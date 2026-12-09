@@ -3021,9 +3021,9 @@
   "course": "Secondi",
   "kitchen": "Italian",
   "kitchenKey": "italian",
-  "time": 90,
+  "time": 30,
   "serves": 4,
-  "kcal": 660,
+  "kcal": 560,
   "diet": "",
   "vegetarian": false,
   "spicy": false,
@@ -3032,28 +3032,24 @@
    "Egg"
   ],
   "ingredients": [
-   "400 g bread flour",
-   "1 tsp dried yeast",
-   "280 ml warm water",
-   "1 tsp salt",
+   "4 puccia flatbreads, from the bakery",
    "400 g minced beef",
    "1 tsp ground cumin",
    "1 tsp sweet paprika",
    "1 egg",
    "30 g breadcrumbs",
+   "1 tsp salt",
    "2 tomatoes, sliced",
    "1 handful rocket"
   ],
   "steps": [
-   "Mix the flour, yeast, warm water and salt and knead into a soft, slightly sticky dough. Cover and leave it to rise for about an hour, until doubled.",
-   "Divide into 4, shape round flat breads about 1 cm thick and rest them for 20 minutes. Bake at 230°C for about 12 minutes, until puffed and pale golden.",
-   "Meanwhile, mix the beef with the cumin, paprika, egg, breadcrumbs and salt, roll into small balls and fry them in a pan until browned and cooked through.",
+   "Mix the beef with the cumin, paprika, egg, breadcrumbs and salt, roll into small balls and fry them in a pan until browned and cooked through.",
+   "Meanwhile, warm the puccia in a hot oven for 3 to 4 minutes, so they're soft inside and lightly crisp outside.",
    "Split the warm breads open and fill them with the meatballs, tomato slices and rocket."
   ],
   "keep": "Keep the filling in an airtight container in the fridge for up to 2 days, separate from the bread or tortillas and the fresh toppings. Reheat the filling in a hot pan and warm the bread just before serving.",
   "photo": true,
   "tags": [
-   "cosy",
    "hungry",
    "lunch",
    "dinner"
