@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { fmtTime, scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
-import { Box, Btn, Eyebrow, H, Photo, Pills, RoundBtn, shareRecipe, T, useFavourite } from '@/ui/kit';
+import { Box, Btn, Eyebrow, H, Photo, Pills, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
 import { C, F, LINE, WIDE } from '@/ui/theme';
 
 export default function RecipeScreen() {
@@ -51,7 +51,7 @@ export default function RecipeScreen() {
 
       <H size={20} style={{ marginTop: 24, marginBottom: 8 }}>Method</H>
       {r.steps.map((p, i) => <View key={i} style={st.step}><Text style={st.num}>{i + 1}</Text><T style={{ flex: 1 }}>{p}</T></View>)}
-      {r.keep ? <View style={st.keep}><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></View> : null}
+      {r.keep ? <View style={st.keep}><CardText><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></CardText></View> : null}
       <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Calories, diet labels and allergens are worked out from the ingredients and are estimates.</T>
     </ScrollView>
   );

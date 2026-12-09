@@ -12,8 +12,8 @@ const tab = (name: Glyph, on: Glyph) => function Icon({ focused, color }: { focu
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   return (
-    <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: C.ink, tabBarInactiveTintColor: '#5b4f73',
-      tabBarStyle: { backgroundColor: C.cream, borderTopWidth: 2.5, borderTopColor: C.ink, height: 64 + insets.bottom, paddingBottom: insets.bottom + 6 }, tabBarLabelStyle: { fontFamily: F.semi, fontSize: 11, lineHeight: 15 }, tabBarItemStyle: { paddingVertical: 4 },
+    <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: C.barInk, tabBarInactiveTintColor: C.barMuted,
+      tabBarStyle: { backgroundColor: C.bar, borderTopWidth: 2.5, borderTopColor: C.barInk, height: 64 + insets.bottom, paddingBottom: insets.bottom + 6 }, tabBarLabelStyle: { fontFamily: F.semi, fontSize: 11, lineHeight: 15 }, tabBarItemStyle: { paddingVertical: 4 },
       sceneStyle: { backgroundColor: C.bg } }}>
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: tab('home-outline', 'home') }} />
       <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: tab('search-outline', 'search') }} />

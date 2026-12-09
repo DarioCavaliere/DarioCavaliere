@@ -10,6 +10,7 @@ import { useApp } from '@/lib/store';
 import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCard, T } from '@/ui/kit';
 import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials';
 import { KitPanel } from '@/ui/kitchen';
+import { useMode } from '@/ui/mode';
 import { RecipesGate } from '@/ui/status';
 import { C, F, KITCHEN_COLORS, LINE, WIDE } from '@/ui/theme';
 
@@ -21,10 +22,29 @@ function dailyMix<T extends { id: string }>(list: T[]) {
 }
 const GREETS = ['Hello!', 'Ciao!', 'Hola!', 'Hi!'];
 
+/* the logo changes colour each time the app opens, as on the website: navy, lime or pink in light mode,
+   purple, lime or pink in dark mode. The slogan takes the colour of the lettering. */
+const LOGOS = { 4: require('@/assets/images/logo-4.png'), 5: require('@/assets/images/logo-5.png'), 6: require('@/assets/images/logo-6.png'), 7: require('@/assets/images/logo-7.png') };
+const INK: Record<number, string> = { 4: '#1F1A33', 5: '#A48CF4', 6: '#D8F26E', 7: '#F6B2EF' };
+const SLOT = Math.floor(Math.random() * 3);
+function Brand({ dark }: { dark: boolean }) {
+  const n = (dark ? [5, 6, 7] : [4, 6, 7])[SLOT] as keyof typeof LOGOS;
+  return <View accessible accessibilityLabel="Daddolo, food for every mood">
+    <Image source={LOGOS[n]} style={st.logo} contentFit="contain" />
+    <Text style={[st.slogan, { color: INK[n] }]}>Food for every mood</Text>
+  </View>;
+}
+function TopBtn({ icon, color, label, onPress }: { icon: React.ComponentProps<typeof Icon>['name']; color: string; label: string; onPress: () => void }) {
+  return <Pressable onPress={onPress} style={({ pressed }) => [st.topBtn, { backgroundColor: color }, pressed && { transform: [{ scale: .94 }] }]} accessibilityRole="button" accessibilityLabel={label} hitSlop={4}>
+    <Icon name={icon} size={21} />
+  </Pressable>;
+}
+
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { recipes, plus, saved } = useApp();
+  const { dark, toggle: toggleMode } = useMode();
   const [picks, setPicks] = useState<Set<string>>(new Set());
   const [dials, setDials] = useState<DialState>(DIAL_START);
   const [scroll, setScroll] = useState(true);
@@ -45,16 +65,23 @@ export default function Home() {
 
   return (
     <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
+      {/* the same top bar as the website on a phone: logo, shopping list, menu, light/dark; then search */}
       <View style={st.top}>
-        <Image source={require('@/assets/images/logo.png')} style={st.logo} contentFit="contain" accessibilityLabel="Daddolo" />
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-          {PLUS_LIVE ? <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
-            <Text style={st.plusText}>{plus ? 'Plus ✓' : 'Daddolo+'}</Text>
-          </Pressable> : null}
-          <Pressable onPress={() => router.push('/settings')} style={st.gear} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={6}>
-            <Icon name="settings-outline" size={22} />
-          </Pressable>
+        <Brand dark={dark} />
+        <View style={st.topBtns}>
+          <TopBtn icon="basket-outline" color={C.orange} label="Shopping list" onPress={() => router.navigate('/list')} />
+          <TopBtn icon="menu" color={C.lime} label="Menu" onPress={() => router.push('/settings')} />
+          <TopBtn icon={dark ? 'sunny-outline' : 'moon-outline'} color={C.pink} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onPress={toggleMode} />
         </View>
+      </View>
+      <View style={st.searchRow}>
+        <Pressable onPress={() => router.navigate({ pathname: '/search', params: { focus: String(Date.now()) } })} style={st.search} accessibilityRole="search" accessibilityLabel="Search recipes or ingredients">
+          <Icon name="search" size={19} />
+          <Text style={st.searchText} numberOfLines={1}>Search recipes or ingredients</Text>
+        </Pressable>
+        {PLUS_LIVE ? <Pressable onPress={() => router.push('/plus')} style={[st.plusBtn, plus && { backgroundColor: C.lime }]} accessibilityRole="button">
+          <Text style={st.plusText}>{plus ? 'Plus ✓' : 'Daddolo+'}</Text>
+        </Pressable> : null}
       </View>
 
       <Box color={C.orange} style={{ borderRadius: 36, paddingHorizontal: 14 }}>
@@ -116,10 +143,15 @@ export default function Home() {
 }
 
 const st = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  logo: { width: 150, height: 56 },
-  plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingVertical: 8, paddingHorizontal: 14 },
-  gear: { width: 44, height: 44, borderRadius: 22, borderWidth: LINE, borderColor: C.ink, backgroundColor: C.cream, alignItems: 'center', justifyContent: 'center' },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  logo: { width: 136, height: 54 },
+  slogan: { fontFamily: F.medium, fontSize: 12.5, lineHeight: 15, marginTop: -2, marginLeft: 4 },
+  topBtns: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  topBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: LINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+  searchRow: { flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 12, marginBottom: 14 },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderWidth: LINE, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 16, height: 50 },
+  searchText: { flex: 1, fontFamily: F.body, fontSize: 15, color: '#6b6178' },
+  plusBtn: { borderWidth: LINE, borderColor: C.ink, borderRadius: 999, backgroundColor: C.pink, paddingHorizontal: 16, height: 50, justifyContent: 'center' },
   plusText: { fontFamily: F.semi, fontSize: 14, color: C.ink },
   hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 72, color: '#b5306b', textAlign: 'center', marginTop: 4 },
   tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },

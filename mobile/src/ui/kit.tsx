@@ -2,21 +2,30 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { Alert, Pressable, Share, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { localPhoto } from '@/lib/offline';
 import { fmtTime, photoUrl, recipeUrl, type Recipe } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { C, CARD_COLORS, F, LINE } from './theme';
 
-export const T = ({ style, children, ...p }: { style?: StyleProp<TextStyle>; children: ReactNode; numberOfLines?: number }) =>
-  <Text {...p} style={[s.body, style]}>{children}</Text>;
-export const H = ({ style, children, size = 22 }: { style?: StyleProp<TextStyle>; children: ReactNode; size?: number }) =>
-  <Text style={[s.display, { fontSize: size, lineHeight: size * 1.2 }, style]}>{children}</Text>;
-export const Eyebrow = ({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) => <Text style={[s.eyebrow, style]}>{children}</Text>;
+/* text inside a coloured box is always dark; text sitting straight on the page follows light/dark mode */
+const OnCard = createContext(false);
+export const CardText = ({ children }: { children: ReactNode }) => <OnCard.Provider value>{children}</OnCard.Provider>;
+const useInk = (muted?: boolean) => useContext(OnCard) ? (muted ? C.muted : C.ink) : (muted ? C.onBgMuted : C.onBg);
+
+export function T({ style, children, ...p }: { style?: StyleProp<TextStyle>; children: ReactNode; numberOfLines?: number }) {
+  return <Text {...p} style={[s.body, { color: useInk() }, style]}>{children}</Text>;
+}
+export function H({ style, children, size = 22 }: { style?: StyleProp<TextStyle>; children: ReactNode; size?: number }) {
+  return <Text style={[s.display, { fontSize: size, lineHeight: size * 1.2, color: useInk() }, style]}>{children}</Text>;
+}
+export function Eyebrow({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  return <Text style={[s.eyebrow, { color: useInk(true) }, style]}>{children}</Text>;
+}
 
 export function Box({ children, color = C.cream, style }: { children: ReactNode; color?: string; style?: StyleProp<ViewStyle> }) {
-  return <View style={[s.box, { backgroundColor: color }, style]}>{children}</View>;
+  return <View style={[s.box, { backgroundColor: color }, style]}><CardText>{children}</CardText></View>;
 }
 export function Panel({ title, icon, children }: { title: string; icon?: string; children: ReactNode }) {
   return <View style={s.panel}>
@@ -83,7 +92,7 @@ export function RecipeCard({ r, index = 0 }: { r: Recipe; index?: number }) {
   const fav = useFavourite();
   const bg = CARD_COLORS[index % CARD_COLORS.length];
   return <Pressable onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: r.id } })} accessibilityRole="link" accessibilityLabel={r.title}
-    style={({ pressed }) => [s.card, { backgroundColor: bg }, pressed && { transform: [{ scale: .985 }] }]}>
+    style={({ pressed }) => [s.card, { backgroundColor: bg }, pressed && { transform: [{ scale: .985 }] }]}><CardText>
     <View>
       <Photo r={r} />
       <View style={s.cardBtns}>
@@ -95,7 +104,7 @@ export function RecipeCard({ r, index = 0 }: { r: Recipe; index?: number }) {
     <H size={18} style={{ marginTop: 2 }}>{r.title}</H>
     <T numberOfLines={3} style={{ marginTop: 4 }}>{r.summary}</T>
     <View style={{ marginTop: 10 }}><Pills white={bg === C.cream} items={[fmtTime(r.time), `serves ${r.serves}`, r.kcal ? `≈ ${r.kcal} kcal` : '']} /></View>
-  </Pressable>;
+  </CardText></Pressable>;
 }
 
 export const s = StyleSheet.create({

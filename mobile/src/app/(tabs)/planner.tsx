@@ -33,7 +33,7 @@ export default function Planner() {
       <H size={26}>Meal planner</H>
       <View style={st.weekNav}>
         <Pressable onPress={() => setWeek(w => w - 1)} style={st.nav} accessibilityLabel="Previous week"><Icon name="chevron-back" /></Pressable>
-        <Text style={st.weekLabel}>{week === 0 ? 'This week' : week === 1 ? 'Next week' : week === -1 ? 'Last week' : `${days[0].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${days[6].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`}</Text>
+        <Text style={[st.weekLabel, { color: C.onBg }]}>{week === 0 ? 'This week' : week === 1 ? 'Next week' : week === -1 ? 'Last week' : `${days[0].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${days[6].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`}</Text>
         <Pressable onPress={() => setWeek(w => w + 1)} style={st.nav} accessibilityLabel="Next week"><Icon name="chevron-forward" /></Pressable>
       </View>
       {days.map((d, i) => {
