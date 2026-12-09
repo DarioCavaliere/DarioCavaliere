@@ -30,7 +30,7 @@ const INK: Record<number, string> = { 4: '#1F1A33', 5: '#A48CF4', 6: '#D8F26E', 
 const SLOT = Math.floor(Math.random() * 3);
 function Brand({ dark }: { dark: boolean }) {
   const n = (dark ? [5, 6, 7] : [4, 6, 7])[SLOT] as keyof typeof LOGOS;
-  return <View accessible accessibilityLabel="Daddolo, food for every mood">
+  return <View accessible accessibilityLabel="Daddolo, food for every mood" style={{ alignItems: 'center' }}>
     <Image source={LOGOS[n]} style={st.logo} contentFit="contain" />
     <Text style={[st.slogan, { color: INK[n] }]}>Food for every mood</Text>
   </View>;
@@ -143,10 +143,10 @@ export default function Home() {
 }
 
 const st = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  logo: { width: 136, height: 54 },
-  slogan: { fontFamily: F.medium, fontSize: 12.5, lineHeight: 15, marginTop: -2, marginLeft: 4 },
-  topBtns: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 70 },   // logo in the middle, light/dark on the right
+  logo: { width: 150, height: 60 },
+  slogan: { fontFamily: F.medium, fontSize: 12.5, lineHeight: 15, marginTop: -2, textAlign: 'center' },
+  topBtns: { position: 'absolute', right: 0, flexDirection: 'row', gap: 8, alignItems: 'center' },
   topBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: LINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   searchRow: { flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 12, marginBottom: 14 },
   search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderWidth: LINE, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 16, height: 50 },
