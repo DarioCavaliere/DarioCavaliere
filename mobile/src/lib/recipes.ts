@@ -5,6 +5,7 @@ export type Recipe = {
   id: string; slug: string; title: string; summary: string; category: string; course: string; kitchen: string; kitchenKey: string;
   time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
   ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
+  faq?: [string, string][];   // "Good to know" questions and answers, on some recipes
 };
 type Feed = { v: number; updated: string; recipes: Recipe[] };
 
@@ -33,6 +34,11 @@ export async function fetchFeed(): Promise<Recipe[] | null> {
 }
 
 export const photoUrl = (r: Recipe, wide = true) => r.photo ? `${DATA}/assets/food/${r.id}${wide ? '-wide' : ''}.webp` : null;
+/** more recipes from the same kitchen, the same kind of dish first (as on the website) */
+export function related(all: Recipe[], r: Recipe, n = 4) {
+  const same = all.filter(x => x.id !== r.id && x.kitchen === r.kitchen);
+  return [...same.filter(x => x.category === r.category), ...same.filter(x => x.category !== r.category)].slice(0, n);
+}
 export const recipeUrl = (r: Recipe) => `${SITE}/recipes/${r.slug}/`;
 
 export function fmtTime(min: number) {
@@ -117,5 +123,6 @@ export function scaleLine(line: string, factor: number) {
   const m = line.match(LEAD); if (!m) return line;
   const a = parseNum(m[1]); if (!a) return line;
   const b = m[3] ? parseNum(m[3]) : 0;
-  return niceNum(a * factor) + (b ? `${m[2] === 'to' ? ' to ' : '-'}${niceNum(b * factor)}` : '') + line.slice(m[0].length);
+  const lead = m[0].trimEnd();   // the amount, without the space after it, which stays with the rest of the line
+  return niceNum(a * factor) + (b ? `${m[2] === 'to' ? ' to ' : '-'}${niceNum(b * factor)}` : '') + line.slice(lead.length);
 }

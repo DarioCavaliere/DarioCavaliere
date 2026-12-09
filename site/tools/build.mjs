@@ -390,7 +390,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 const appFeed = JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
   id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
   time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
-  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, tags: r.tags || [], healthy: r.healthy || 0 })) });
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, tags: r.tags || [], healthy: r.healthy || 0, faq: FAQS[r.id] })) });
 write("data/app-recipes.json", appFeed);
 // the same feed built into the app, so it has recipes even before it can reach daddolo.com
 if (existsSync(path.join(ROOT, "mobile/assets"))) { mkdirSync(path.join(ROOT, "mobile/assets/data"), { recursive: true }); writeFileSync(path.join(ROOT, "mobile/assets/data/recipes.json"), appFeed); }
