@@ -18,15 +18,16 @@ import { deleteAccountData, merge, pushAccount, savePhoto, watchAccount, watchPh
 
 export const FREE_FAVS = 5;
 type ListItem = { id: string; serves: number };
-type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null };
-const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [], family: null };
+export type ListSort = 'aisle' | 'recipe' | 'az';
+type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null; listSort: ListSort };
+const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [], family: null, listSort: 'aisle' };
 const KEY = 'daddolo-saved';
 
 type Ctx = {
   ready: boolean; recipes: Recipe[]; byId: Map<string, Recipe>; status: 'loading' | 'online' | 'offline' | 'error'; retry: () => void;
   plus: boolean; storePlus: boolean; saved: Saved;
   toggleFav: (id: string) => 'added' | 'removed' | 'limit';
-  addToList: (id: string, serves: number) => void; removeFromList: (id: string) => void; toggleChecked: (key: string) => void; clearList: () => void;
+  addToList: (id: string, serves: number) => void; removeFromList: (id: string) => void; toggleChecked: (key: string) => void; setChecked: (keys: string[], on: boolean) => void; setListSort: (s: ListSort) => void; clearList: () => void;
   planAdd: (day: string, id: string) => void; planRemove: (day: string, id: string) => void;
   setOffline: (on: boolean) => void; setPreviewPlus: (on: boolean) => void; setStorePlus: (on: boolean) => void;
   kitAdd: (text: string) => void; kitRemove: (i: number) => void; kitClear: () => void;
@@ -148,6 +149,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       : update(x => ({ ...x, list: x.list.filter(i => i.id !== id), checked: x.checked.filter(k => !k.startsWith(id + '|')) })),
     toggleChecked: key => code ? void remote(api().check(code, key, !view.checked.includes(key)))
       : update(x => ({ ...x, checked: x.checked.includes(key) ? x.checked.filter(k => k !== key) : [...x.checked, key] })),
+    setChecked: (keys, on) => {
+      if (!keys.length) return;
+      if (code) { void remote(api().checkMany(code, keys, on)); return; }
+      update(x => { const c = new Set(x.checked); keys.forEach(k => on ? c.add(k) : c.delete(k)); return { ...x, checked: [...c] }; });
+    },
+    setListSort: listSort => update(x => ({ ...x, listSort })),
     clearList: () => code ? void remote(api().clear(code)) : update(x => ({ ...x, list: [], checked: [] })),
     family: code ? { code, members: fam?.members ?? 1, state: famState } : null,
     familyStart: async () => { const c = await api().create(saved.list, saved.checked); update(x => ({ ...x, family: c })); },

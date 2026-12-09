@@ -93,6 +93,8 @@ export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
       ? updateDoc(ref(code), new FieldPath('list', id), deleteField(), 'checked', arrayRemove(...checkedKeys), 'updatedAt', serverTimestamp())
       : updateDoc(ref(code), new FieldPath('list', id), deleteField(), 'updatedAt', serverTimestamp()),
     check: (code: string, key: string, on: boolean) => updateDoc(ref(code), { checked: on ? arrayUnion(key) : arrayRemove(key), updatedAt: serverTimestamp() }),
+    /** tick or untick several ingredient lines at once (one merged item in the shopping list can cover several recipes) */
+    checkMany: (code: string, keys: string[], on: boolean) => updateDoc(ref(code), { checked: on ? arrayUnion(...keys) : arrayRemove(...keys), updatedAt: serverTimestamp() }),
     clear: (code: string) => updateDoc(ref(code), { list: {}, checked: [], updatedAt: serverTimestamp() }),
   };
 }
