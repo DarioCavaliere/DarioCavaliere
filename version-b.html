@@ -229,6 +229,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-w
 .m-list a:hover{background:var(--accent-soft)}
 .m-thumb{width:40px;height:40px}
 .m-more{font-size:.88rem}
+.m-about{display:block;text-align:center;margin-top:12px}
 .m-empty{margin:0;color:var(--muted);font-size:.9rem}
 .m-chips{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:640px){#shareBtn{padding-inline:14px;font-size:.84rem}}
@@ -1009,7 +1010,7 @@ footer{color:var(--ink)}
   <footer><p class="legend" id="legend"></p>
   <div class="fine">
     <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
-    <p>© <span class="fine-year">2026</span> Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.<span class="pub-only"> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a> · <a href="#contact">Contact</a></span></p>
+    <p>© <span class="fine-year">2026</span> Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.<span class="pub-only"> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a></span></p>
   </div>
   </footer>
 </div>
@@ -3101,7 +3102,7 @@ function renderMenu(){
     <section class="m-sec"><div class="m-row"><h2 class="m-h">Recent searches</h2>${prefs.searches.length ? `<button class="linkish" type="button" id="clearSearches">Clear</button>` : ""}</div>
       ${prefs.searches.length ? `<div class="m-chips">${prefs.searches.map(s => `<button class="chip" type="button" data-search="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : `<p class="m-empty">Your searches will show up here.</p>`}
     </section>
-    <section class="m-sec"><a class="btn m-contact" href="#contact">✉&nbsp; Contact us</a></section>`;
+    <section class="m-sec"><a class="btn m-contact" href="#contact">✉&nbsp; Contact us</a><a class="m-more m-about" href="/about/">About Daddolo</a></section>`;
 }
 function setMenu(open){
   menuPanel.hidden = !open; menuBtn.setAttribute("aria-expanded", open);

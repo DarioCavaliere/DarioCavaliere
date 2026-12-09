@@ -108,7 +108,7 @@ ${extra}</head>`;
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="209" height="78"><span>${esc(cfg.tagline)}</span></a>
 <form class="search" role="search" action="/" method="get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" maxlength="80"><div class="sugg" id="sugg" role="listbox" hidden></div></form>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
-const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
     <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
@@ -267,6 +267,64 @@ ${footer()}
 `;
 }
 
+/* ---------- about ---------- */
+function aboutPage(){
+  const n = recipes.length;
+  const kitchens = ["Italian", "Japanese", "Middle Eastern", "Mexican", "Indian"].map(k => [k, recipes.filter(r => r.kitchen === k).length]).filter(([, c]) => c);
+  const cats = Object.entries(recipes.reduce((o, r) => (o[r.category] = (o[r.category] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1]);
+  const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
+  return head({ title: `About – ${cfg.siteName}`, description: `What Daddolo is: ${n} easy home recipes you can pick by mood, meal, diet, kitchen, time and calories, with a shopping list and a what's-in-your-kitchen finder.`, url: "/about/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<main class="legal-page">
+  <header class="rhead"><p class="eyebrow">About</p><h1>About Daddolo</h1>
+  <p class="lede">Daddolo is a free recipe website for everyday home cooking. Instead of starting from a list of dishes, you start from how you feel: a warm hug, starving, in a rush, a sweet tooth or something healthy, and Daddolo shows you what to cook.</p></header>
+  ${S("What you'll find", `<p>${n} recipes, from quick weekday dinners to slow Sunday cooking:</p>
+    <ul>${kitchens.map(([k, c]) => `<li><b>${esc(k)}</b> kitchen: ${c} recipes</li>`).join("")}</ul>
+    <p>They cover ${cats.map(([c, k]) => `${esc(c.toLowerCase())} (${k})`).join(", ")}. Browse them all on the <a href="/recipes/">all recipes</a> page.</p>`)}
+  ${S("How it works", `<ul>
+    <li><b>Pick by mood, meal, diet or kitchen.</b> Combine them, like Starving + Dinner + Italian, and the list narrows as you go.</li>
+    <li><b>Time and calories.</b> Turn the dials to see only dishes ready in the time you have, or under a number of calories per serving.</li>
+    <li><b>What's in your kitchen?</b> Type the ingredients you have and see what you can make now, or with one or two more things.</li>
+    <li><b>Every recipe scales.</b> Change the number of servings and the ingredients follow.</li>
+    <li><b>Shopping list.</b> Add a recipe and its ingredients are grouped by aisle, ready for the shop.</li>
+    <li><b>Favourites.</b> Save the dishes you love with the heart. Sign in if you'd like them on all your devices.</li></ul>`)}
+  ${S("About the numbers and labels", `<p>Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from each recipe's ingredient list. They're useful estimates, not guarantees, so always check product labels if you have an allergy or a dietary condition. Food photos show the finished dish; yours may look a little different.</p>`)}
+  ${S("Who's behind it", `<p>Daddolo is an independent project run by its owner, and it's free to use. A few ads help keep it that way. We keep as little data about you as possible, as explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
+  ${S("Say hello", `<p>Found a recipe that didn't work, have an idea, or want to share your own recipe? We'd love to hear from you on the <a href="/contact/">contact page</a>, or add your recipe with the <a href="/#share">Add your recipe</a> button.</p>`)}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
+/* ---------- contact ---------- */
+function contactPage(){
+  const mail = cfg.contactEmail || "";
+  const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
+  return head({ title: `Contact – ${cfg.siteName}`, description: "Get in touch with Daddolo: questions, ideas, a recipe that didn't work, or a recipe of your own to share.", url: "/contact/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: cfg.siteName }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<main class="legal-page">
+  <header class="rhead"><p class="eyebrow">Get in touch</p><h1>Contact</h1>
+  <p class="lede">Questions, ideas, a recipe that didn't work, or just a hello? We read every message.</p></header>
+  ${S("Send us a message", `<p>The quickest way to reach us is the message form. Your name and email are optional; leave your email only if you'd like a reply.</p>
+    <p><a class="btn primary" href="/#contact">✉&nbsp; Open the message form</a></p>`)}
+  ${mail ? S("Email", `<p>You can also write to <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>`) : ""}
+  ${S("Share your recipe", `<p>Have a dish your family asks for again and again? Use the <a href="/#share">Add your recipe</a> button. We review every recipe before it appears on the site; what happens to recipes you send is explained in our <a href="/terms/">terms of use</a>.</p>`)}
+  ${S("Your data", `<p>To see, correct or delete what we keep about you, see our <a href="/privacy/">privacy policy</a>. If you have an account, you can delete it at any time from the menu (☰).</p>`)}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
 /* ---------- terms of use ---------- */
 function termsPage(){
   const mail = cfg.contactEmail || "", upd = "29 November 2026";
@@ -329,6 +387,8 @@ write("404.html", head({ title: `Page not found – ${cfg.siteName}`, descriptio
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
 write("terms/index.html", termsPage());
+write("about/index.html", aboutPage());
+write("contact/index.html", contactPage());
 if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 // removed recipes send visitors (and Google) to a similar dish instead of a "not found" page
 if (cfg.redirects) write("_redirects", Object.entries(cfg.redirects).flatMap(([from, to]) => [`${from} ${to} 301`, `${from.replace(/\/$/, "")} ${to} 301`]).join("\n") + "\n");
@@ -337,6 +397,8 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${abs("/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/recipes/")}</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${abs("/about/")}</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${abs("/contact/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/privacy/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/terms/")}</loc><lastmod>${today}</lastmod></url>
 ${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp`))}</image:loc></image:image>` : ""}</url>`).join("\n")}

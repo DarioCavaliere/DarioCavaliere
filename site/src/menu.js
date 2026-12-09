@@ -107,7 +107,7 @@
       <section class="m-sec"><div class="m-row"><h2 class="m-h">Recent searches</h2>${searches.length ? `<button class="linkish" type="button" data-clear>Clear</button>` : ""}</div>
         ${searches.length ? `<div class="m-chips">${searches.map(s => `<a class="chip" href="/?q=${encodeURIComponent(s)}">${esc(s)}</a>`).join("")}</div>` : `<p class="m-empty">Your searches will show up here.</p>`}
       </section>
-      <section class="m-sec"><a class="btn m-contact" href="/#contact">✉&nbsp; Contact us</a></section>`;
+      <section class="m-sec"><a class="btn m-contact" href="/contact/">✉&nbsp; Contact us</a><a class="m-more m-about" href="/about/">About Daddolo</a></section>`;
   }
   function setMenu(open){
     panel.hidden = !open; btn.setAttribute("aria-expanded", open);

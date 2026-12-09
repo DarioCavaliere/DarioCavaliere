@@ -176,6 +176,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .m-list a:hover{background:rgba(22,22,22,.06)}
 .m-list img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #161616;flex:none}
 .m-more{font-weight:600;font-size:.9rem}
+.m-about{display:block;text-align:center;margin-top:12px}
 .m-chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--cream);border:2px solid #161616;border-radius:999px;padding:5px 13px;font-weight:600;font-size:.86rem;text-decoration:none;color:var(--ink)}
 .m-contact{width:100%}
