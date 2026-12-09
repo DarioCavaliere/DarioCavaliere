@@ -13,6 +13,7 @@ import { DIAL_START, dialLimit, TimeCalories, type DialState } from '@/ui/dials'
 import { KitPanel } from '@/ui/kitchen';
 import { useMode } from '@/ui/mode';
 import { RecipesGate } from '@/ui/status';
+import { Spark } from '@/ui/face';
 import { C, F, KITCHEN_COLORS, LINE, WIDE } from '@/ui/theme';
 
 /* chef's picks: a different mix each day */
@@ -88,7 +89,7 @@ export default function Home() {
         <Eyebrow style={{ textAlign: 'center' }}>{today}</Eyebrow>
         <Text style={st.hello}>{greet}</Text>
         <H size={26} style={{ textAlign: 'center' }}>What are you in the mood for today?</H>
-        <Panel title="Mood" icon="✦">
+        <Panel title="Mood" icon={<Spark />}>
           {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} shape={m.shape} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Meal type" icon="🍴">

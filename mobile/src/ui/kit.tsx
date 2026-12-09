@@ -28,9 +28,9 @@ export function Eyebrow({ children, style }: { children: ReactNode; style?: Styl
 export function Box({ children, color = C.cream, style }: { children: ReactNode; color?: string; style?: StyleProp<ViewStyle> }) {
   return <View style={[s.box, { backgroundColor: color }, style]}><CardText>{children}</CardText></View>;
 }
-export function Panel({ title, icon, children }: { title: string; icon?: string; children: ReactNode }) {
+export function Panel({ title, icon, children }: { title: string; icon?: ReactNode; children: ReactNode }) {
   return <View style={s.panel}>
-    <View style={s.panelHead}>{icon ? <Text style={s.panelIcon}>{icon}</Text> : null}<Text style={s.panelTitle}>{title}</Text></View>
+    <View style={s.panelHead}>{typeof icon === 'string' ? <Text style={s.panelIcon}>{icon}</Text> : icon || null}<Text style={s.panelTitle}>{title}</Text></View>
     <View style={s.wrap}>{children}</View>
   </View>;
 }

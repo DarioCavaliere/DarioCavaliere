@@ -37,3 +37,10 @@ export function Face({ shape, color, size = 34 }: { shape: FaceShape; color: str
   }
   return <Svg width={size} height={size} viewBox="0 0 100 100" accessible={false}>{body}{feat}</Svg>;
 }
+
+/* the orange sparkle in front of "Mood" on the website (PANEL_IC.spark) */
+export function Spark({ size = 24 }: { size?: number }) {
+  return <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
+    <Path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#f2a33a" stroke="#f2a33a" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+  </Svg>;
+}
