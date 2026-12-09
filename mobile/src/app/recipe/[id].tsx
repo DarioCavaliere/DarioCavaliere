@@ -1,12 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { useMemo, useState } from 'react';
+import { Image } from 'expo-image';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { annotateSteps, fmtAmount } from '@/lib/methodQty';
 import { fmtTime, related, scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Eyebrow, H, Icon, Photo, Pills, RecipeCard, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
 import { C, F, LINE, WIDE } from '@/ui/theme';
+
+/* the website's allergen icons (assets/allergens), by the allergen names in the recipe feed */
+const ALLERGEN_ICONS: Record<string, number> = {
+  Gluten: require('@/assets/images/allergens/gluten.png'), Dairy: require('@/assets/images/allergens/milk.png'), Egg: require('@/assets/images/allergens/egg.png'),
+  Nuts: require('@/assets/images/allergens/treenuts.png'), Peanuts: require('@/assets/images/allergens/peanut.png'), Soy: require('@/assets/images/allergens/soy.png'),
+  Fish: require('@/assets/images/allergens/fish.png'), Crustaceans: require('@/assets/images/allergens/crustaceans.png'), Molluscs: require('@/assets/images/allergens/molluscs.png'),
+  Sesame: require('@/assets/images/allergens/sesame.png'), Celery: require('@/assets/images/allergens/celery.png'), Mustard: require('@/assets/images/allergens/mustard.png'),
+  Sulphites: require('@/assets/images/allergens/sulphites.png'), Lupin: require('@/assets/images/allergens/lupin.png'),
+};
 
 export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -37,7 +47,13 @@ export default function RecipeScreen() {
       <H size={28} style={{ marginTop: 4 }}>{r.title}</H>
       <T style={{ marginTop: 8 }}>{r.summary}</T>
       <View style={{ marginTop: 12 }}><Pills items={[fmtTime(r.time), `serves ${r.serves}`, r.kcal ? `≈ ${r.kcal} kcal per serving` : '', r.diet === 'Vegan' ? 'vegan' : r.vegetarian || r.diet === 'Vegetarian' ? 'vegetarian' : '', r.spicy ? 'spicy' : '']} /></View>
-      {r.allergens.length ? <T style={{ marginTop: 8, fontSize: 13 }}>Contains: {r.allergens.join(', ')}</T> : null}
+      {r.allergens.length ? <View style={st.algRow} accessible accessibilityLabel={`Contains ${r.allergens.join(', ')}`}>
+        <T style={st.algH}>Contains</T>
+        {r.allergens.map(a => <View key={a} style={[st.alg, !ALLERGEN_ICONS[a] && { paddingLeft: 12 }]}>
+          {ALLERGEN_ICONS[a] ? <Image source={ALLERGEN_ICONS[a]} style={st.algIcon} /> : null}
+          <Text style={st.algText}>{a}</Text>
+        </View>)}
+      </View> : null}
 
       <Box color={C.cream} style={{ marginTop: 18 }}>
         <View style={st.ingHead}>
@@ -92,6 +108,11 @@ const st = StyleSheet.create({
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stepBtn: { width: 34, height: 34, borderRadius: 17, borderWidth: LINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
   serves: { fontFamily: F.semi, fontSize: 14, lineHeight: 20, color: C.ink, minWidth: 86, textAlign: 'center' },
+  algRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 10 },
+  algH: { fontFamily: F.semi, fontSize: 11, letterSpacing: 1.5, textTransform: 'uppercase', marginRight: 2 },
+  alg: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.cream, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingVertical: 3, paddingLeft: 3, paddingRight: 12 },
+  algIcon: { width: 24, height: 24, borderRadius: 12 },
+  algText: { fontFamily: F.semi, fontSize: 13, color: C.ink },
   ing: { flexDirection: 'row', gap: 10, paddingVertical: 5 },
   box: { paddingTop: 1 },
   done: { opacity: .5, textDecorationLine: 'line-through' },
