@@ -1,0 +1,63 @@
+// The floating pill at the bottom: Home, Favourites, Planner, List. Behind it, a fade from transparent to the page colour,
+// so recipes scroll softly underneath instead of being cut off (like the Uber app).
+import Ionicons from '@expo/vector-icons/Ionicons';
+import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useApp } from '@/lib/store';
+import { C, F, LINE } from './theme';
+
+type Glyph = keyof typeof Ionicons.glyphMap;
+const TABS: Record<string, { label: string; icon: Glyph; on: Glyph }> = {
+  index: { label: 'Home', icon: 'home-outline', on: 'home' },
+  saved: { label: 'Favourites', icon: 'heart-outline', on: 'heart' },
+  planner: { label: 'Planner', icon: 'calendar-outline', on: 'calendar' },
+  list: { label: 'List', icon: 'basket-outline', on: 'basket' },
+};
+const PILL = 66;
+const below = (bottom: number) => Math.max(bottom, 14);
+
+/** room to leave at the bottom of each tab's page, so the pill never covers the last item */
+export function usePillSpace() { return below(useSafeAreaInsets().bottom) + PILL + 28; }
+
+/** a fully see-through version of the page colour (plain 'transparent' fades through grey on iPhone) */
+const clear = (hex: string) => hex.length === 7 ? hex + '00' : 'transparent';
+
+export function PillBar({ state, navigateToTab }: BottomTabBarProps) {
+  const insets = useSafeAreaInsets();
+  const { saved } = useApp();
+  const count = saved.list.length;
+  return (
+    <View pointerEvents="box-none" style={st.wrap}>
+      <LinearGradient pointerEvents="none" colors={[clear(C.bg), C.bg]} locations={[0, 0.55]} style={[st.fade, { height: below(insets.bottom) + PILL + 56 }]} />
+      <View style={[st.pill, { marginBottom: below(insets.bottom), backgroundColor: C.bar, borderColor: C.barInk }]} accessibilityRole="tablist">
+        {state.routes.map((route, i) => {
+          const t = TABS[route.name]; if (!t) return null;
+          const on = state.index === i;
+          return <Pressable key={route.key} onPress={() => { if (!on) { if (Platform.OS !== 'web') Haptics.selectionAsync(); navigateToTab(route.key); } }}
+            style={[st.item, on && st.itemOn]} accessibilityRole="tab" accessibilityState={{ selected: on }}
+            accessibilityLabel={route.name === 'list' && count ? `${t.label}, ${count} recipe${count === 1 ? '' : 's'}` : t.label}>
+            <View>
+              <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />
+              {route.name === 'list' && count ? <View style={st.badge}><Text style={st.badgeText}>{count > 99 ? '99+' : count}</Text></View> : null}
+            </View>
+            <Text style={[st.label, { color: on ? C.ink : C.barInk }]} numberOfLines={1}>{t.label}</Text>
+          </Pressable>;
+        })}
+      </View>
+    </View>
+  );
+}
+const st = StyleSheet.create({
+  wrap: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingHorizontal: 16 },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  pill: { flexDirection: 'row', alignItems: 'center', height: PILL, width: '100%', maxWidth: 440, paddingHorizontal: 6, borderWidth: LINE, borderRadius: 999,
+    alignSelf: 'center', shadowColor: '#000', shadowOpacity: .18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
+  item: { flex: 1, height: PILL - 14, borderRadius: 999, alignItems: 'center', justifyContent: 'center', gap: 1 },
+  itemOn: { backgroundColor: C.lime, borderWidth: 2, borderColor: C.ink },
+  label: { fontFamily: F.semi, fontSize: 11, lineHeight: 14 },
+  badge: { position: 'absolute', top: -6, right: -12, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: C.coral, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { fontFamily: F.semi, fontSize: 10.5, lineHeight: 13, color: C.ink },
+});

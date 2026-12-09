@@ -80,6 +80,13 @@ export const shareRecipe = (r: Recipe) => Share.share({ message: `${r.title} on 
 
 type IconName = keyof typeof Ionicons.glyphMap;
 export const Icon = ({ name, size = 20, color = C.ink }: { name: IconName; size?: number; color?: string }) => <Ionicons name={name} size={size} color={color} />;
+/** 🔍 next to a page title: opens Search ready to type */
+export function SearchBtn() {
+  return <Pressable onPress={() => router.push({ pathname: '/search', params: { focus: String(Date.now()) } })} accessibilityRole="button" accessibilityLabel="Search recipes" hitSlop={6}
+    style={({ pressed }) => [s.round, { width: 44, height: 44, borderRadius: 22, backgroundColor: C.cream }, pressed && { transform: [{ scale: .94 }] }]}>
+    <Ionicons name="search" size={20} color={C.ink} />
+  </Pressable>;
+}
 export function RoundBtn({ icon, on, onPress, label }: { icon: IconName; on?: boolean; onPress: () => void; label: string }) {
   return <Pressable onPress={onPress} accessibilityLabel={label} accessibilityRole="button" hitSlop={6}
     style={({ pressed }) => [s.round, on && { backgroundColor: C.coral }, pressed && { transform: [{ scale: .92 }] }]}>

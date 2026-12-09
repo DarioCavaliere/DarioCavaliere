@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { usePillSpace } from '@/ui/pillbar';
 import { scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, H, Icon, T } from '@/ui/kit';
@@ -8,13 +9,14 @@ import { C, F, WIDE } from '@/ui/theme';
 
 export default function List() {
   const insets = useSafeAreaInsets();
+  const pill = usePillSpace();
   const { saved, byId, toggleChecked, removeFromList, clearList, family } = useApp();
   const items = saved.list.map(i => ({ ...i, r: byId.get(i.id) })).filter(i => !!i.r);
   const asText = () => items.map(({ r, serves }) => `${r!.title} (${serves} servings)\n` + r!.ingredients.map((l, n) => `${saved.checked.includes(`${r!.id}|${n}`) ? '✓' : '•'} ${scaleLine(l, serves / (r!.serves || 1))}`).join('\n')).join('\n\n');
   const sendText = () => Share.share({ message: `Daddolo shopping list\n\n${asText()}` }).catch(() => {});
 
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: 40 }}>
+    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill }}>
       <H size={26}>Shopping list</H>
       {family ? <Pressable onPress={() => router.push('/family')} accessibilityRole="button">
         <Box color={C.lime} style={st.fam}>

@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { usePillSpace } from '@/ui/pillbar';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
 import { kitMatches } from '@/lib/kitchen';
 import { PLUS_LIVE } from '@/lib/launch';
@@ -42,6 +43,7 @@ function TopBtn({ icon, color, label, onPress }: { icon: React.ComponentProps<ty
 
 export default function Home() {
   const insets = useSafeAreaInsets();
+  const pill = usePillSpace();
   const { width } = useWindowDimensions();
   const { recipes, plus, saved } = useApp();
   const { dark, toggle: toggleMode } = useMode();
@@ -64,18 +66,17 @@ export default function Home() {
   const dialCount = useMemo(() => maxTime == null && maxKcal == null ? (picks.size ? results.length : recipes.length) : filterRecipes(recipes, picks, maxTime, maxKcal).length, [recipes, picks, maxTime, maxKcal, results]);
 
   return (
-    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: 40 }}>
-      {/* the same top bar as the website on a phone: logo, shopping list, menu, light/dark; then search */}
+    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: pill }}>
+      {/* top bar like the website on a phone: logo, menu, light/dark; then search (the shopping list is in the pill below) */}
       <View style={st.top}>
         <Brand dark={dark} />
         <View style={st.topBtns}>
-          <TopBtn icon="basket-outline" color={C.orange} label="Shopping list" onPress={() => router.navigate('/list')} />
           <TopBtn icon="menu" color={C.lime} label="Menu" onPress={() => router.push('/settings')} />
           <TopBtn icon={dark ? 'sunny-outline' : 'moon-outline'} color={C.pink} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onPress={toggleMode} />
         </View>
       </View>
       <View style={st.searchRow}>
-        <Pressable onPress={() => router.navigate({ pathname: '/search', params: { focus: String(Date.now()) } })} style={st.search} accessibilityRole="search" accessibilityLabel="Search recipes or ingredients">
+        <Pressable onPress={() => router.push({ pathname: '/search', params: { focus: String(Date.now()) } })} style={st.search} accessibilityRole="search" accessibilityLabel="Search recipes or ingredients">
           <Icon name="search" size={19} />
           <Text style={st.searchText} numberOfLines={1}>Search recipes or ingredients</Text>
         </Pressable>
