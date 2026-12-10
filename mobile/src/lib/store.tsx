@@ -17,7 +17,7 @@ import { bundledFeed, fetchFeed, loadCachedFeed, type Recipe } from './recipes';
 import { deleteAccountData, merge, pushAccount, savePhoto, watchAccount, watchPhoto } from './sync';
 
 export const FREE_FAVS = 5;
-type ListItem = { id: string; serves: number };
+type ListItem = { id: string; serves: number; have?: number[] };   // have: ingredient lines already at home (ticked on the recipe page), left off the list
 export type ListSort = 'aisle' | 'recipe' | 'az';
 type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null; listSort: ListSort;
   taste: { since: number; shopped: string[] } };   // for "Picked for you" (lib/picked.ts): when the app was first used, and recipes put on the shopping list (kept on the phone only)
@@ -28,7 +28,8 @@ type Ctx = {
   ready: boolean; recipes: Recipe[]; byId: Map<string, Recipe>; status: 'loading' | 'online' | 'offline' | 'error'; retry: () => void;
   plus: boolean; storePlus: boolean; saved: Saved;
   toggleFav: (id: string) => 'added' | 'removed' | 'limit';
-  addToList: (id: string, serves: number) => void; removeFromList: (id: string) => void; toggleChecked: (key: string) => void; setChecked: (keys: string[], on: boolean) => void; setListSort: (s: ListSort) => void; clearList: () => void;
+  /** have: the recipe's ingredient lines you already have (left off the list); leave it out to keep what was set before */
+  addToList: (id: string, serves: number, have?: number[]) => void; removeFromList: (id: string) => void; toggleChecked: (key: string) => void; setChecked: (keys: string[], on: boolean) => void; setListSort: (s: ListSort) => void; clearList: () => void;
   planAdd: (day: string, id: string) => void; planRemove: (day: string, id: string) => void;
   setOffline: (on: boolean) => void; setPreviewPlus: (on: boolean) => void; setStorePlus: (on: boolean) => void;
   kitAdd: (text: string) => void; kitRemove: (i: number) => void; kitClear: () => void;
@@ -147,9 +148,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const value: Ctx = {
     ready: loaded, recipes, byId, status, retry, plus, storePlus, saved: view, toggleFav,
-    addToList: (id, serves) => {
+    addToList: (id, serves, have) => {
       update(x => ({ ...x, taste: { ...x.taste, shopped: [id, ...x.taste.shopped.filter(s => s !== id)].slice(0, 200) } }));
-      if (code) void remote(api().add(code, id, serves)); else update(x => ({ ...x, list: [...x.list.filter(i => i.id !== id), { id, serves }] }));
+      const before = view.list.find(i => i.id === id);
+      const keep = have === undefined ? before?.have : have.length ? [...have].sort((a, b) => a - b) : undefined;
+      if (code) void remote(have === undefined && before ? api().serves(code, id, serves) : api().add(code, id, serves, keep));
+      else update(x => ({ ...x, list: x.list.some(i => i.id === id) ? x.list.map(i => i.id === id ? (keep ? { id, serves, have: keep } : { id, serves }) : i) : [...x.list, keep ? { id, serves, have: keep } : { id, serves }] }));
     },
     removeFromList: id => code ? void remote(api().remove(code, id, view.checked.filter(k => k.startsWith(id + '|'))))
       : update(x => ({ ...x, list: x.list.filter(i => i.id !== id), checked: x.checked.filter(k => !k.startsWith(id + '|')) })),

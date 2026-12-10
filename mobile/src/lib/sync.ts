@@ -9,7 +9,11 @@ import { getFb } from './firebase';
 export type Synced = { favs: string[]; kitchen: string[]; list: Item[] };
 type Remote = { favs?: unknown; kitchen?: unknown; list?: { recipes?: unknown } };
 const strings = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()) : [];
-const items = (v: unknown): Item[] => Array.isArray(v) ? v.filter(x => x && typeof x.id === 'string').map(x => ({ id: x.id, serves: Math.max(1, Math.round(Number(x.serves) || 1)) })) : [];
+const haveOf = (h: unknown) => Array.isArray(h) ? h.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 80).slice(0, 80) : [];
+// have: ingredient lines already at home, left off the shopping list (same field as on the website)
+const items = (v: unknown): Item[] => Array.isArray(v) ? v.filter(x => x && typeof x.id === 'string').map(x => {
+  const it: Item = { id: x.id, serves: Math.max(1, Math.round(Number(x.serves) || 1)) }; const have = haveOf(x.have); if (have.length) it.have = have; return it;
+}) : [];
 export const fromRemote = (d: Remote | undefined): Synced => ({ favs: strings(d?.favs), kitchen: strings(d?.kitchen).slice(0, 40), list: items(d?.list?.recipes) });
 
 /** the first time a phone signs in: keep everything from both sides */

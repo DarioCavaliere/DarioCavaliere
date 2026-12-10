@@ -5,8 +5,12 @@
   const read = () => { try { return JSON.parse(localStorage.getItem("dado-prefs") || "{}") || {}; } catch { return {}; } };
   const entry = p => p.list && Array.isArray(p.list.recipes) ? p.list.recipes.find(x => x && x.id === add.dataset.id) : null;
   const cur = () => typeof serves === "number" ? serves : Number(add.dataset.serves) || 2;
-  const paint = () => { const e = entry(read()), same = e && Number(e.serves) === cur();
-    add.textContent = same ? "✓ In your shopping list" : e ? `Update list to ${cur()} serving${cur() === 1 ? "" : "s"}` : "Add to shopping list";
+  // ingredients ticked on the page count as "I have this already" and stay off the shopping list (saved as the recipe's "have")
+  const boxes = [...document.querySelectorAll(".ing input[type=checkbox]")];
+  const ticks = () => boxes.map((b, n) => b.checked ? n : -1).filter(n => n >= 0);
+  const sameTicks = e => (Array.isArray(e.have) ? e.have.slice().sort((a, b) => a - b) : []).join() === ticks().join();
+  const paint = () => { const e = entry(read()), same = e && Number(e.serves) === cur() && sameTicks(e);
+    add.textContent = same ? "✓ In your shopping list" : e ? (Number(e.serves) !== cur() ? `Update list to ${cur()} serving${cur() === 1 ? "" : "s"}` : "Update shopping list") : "Add to shopping list";
     add.classList.toggle("done", !!same); view.hidden = !e; };
   // "Cooking for": rescale the amounts at the start of each ingredient line
   const UNI = {"½":.5,"⅓":1/3,"⅔":2/3,"¼":.25,"¾":.75,"⅛":.125};
@@ -50,6 +54,8 @@
     draw();
   }
   if (add){
+    const had = entry(read()); if (had && Array.isArray(had.have)) had.have.forEach(n => { if (boxes[n]) boxes[n].checked = true; });
+    boxes.forEach(b => b.addEventListener("change", paint));
     paint();
     add.addEventListener("click", () => {
       const p = read();
@@ -58,8 +64,13 @@
       if (!p.list.qty || typeof p.list.qty !== "object") p.list.qty = {};
       if (!p.list.sort) p.list.sort = "aisle";
       const e = entry(p);
-      if (e) e.serves = cur(); else p.list.recipes.push({ id: add.dataset.id, serves: cur() });
-      try { localStorage.setItem("dado-prefs", JSON.stringify(p)); say("Added. Your list merges it with your other recipes."); }
+      const it = e || { id: add.dataset.id, serves: cur() }; if (!e) p.list.recipes.push(it);
+      it.serves = cur(); const h = ticks(); if (h.length) it.have = h; else delete it.have;
+      // "Picked for you" on the homepage learns from what goes on the list
+      try { const t = JSON.parse(localStorage.getItem("dado-taste") || "null") || { since: Date.now(), shopped: [] };
+        t.shopped = [it.id, ...(Array.isArray(t.shopped) ? t.shopped : []).filter(x => x !== it.id)].slice(0, 200); if (typeof t.since !== "number") t.since = Date.now();
+        localStorage.setItem("dado-taste", JSON.stringify(t)); } catch {}
+      try { localStorage.setItem("dado-prefs", JSON.stringify(p)); say(h.length ? "Added. The ticked ingredients stay off the list, since you have them." : "Added. Your list merges it with your other recipes."); }
       catch { say("Couldn't save to your list in this browser."); }
       paint();
     });

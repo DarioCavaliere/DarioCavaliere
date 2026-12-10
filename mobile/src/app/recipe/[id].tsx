@@ -21,12 +21,16 @@ const ALLERGEN_ICONS: Record<string, number> = {
 
 export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { byId, recipes, saved, addToList, plus } = useApp();
+  const { byId, recipes, saved, addToList, plus, ready } = useApp();
   const pill = usePillSpace();
   const fav = useFavourite();
   const r = byId.get(String(id));
   const [serves, setServes] = useState(r?.serves || 2);
-  const [ticked, setTicked] = useState<Set<number>>(new Set());   // ingredients ticked off while cooking
+  // ingredients ticked here: already at home, so they stay off the shopping list (starts with what you ticked when you added it)
+  const [ticked, setTicked] = useState<Set<number>>(() => new Set(saved.list.find(i => i.id === String(id))?.have || []));
+  // the saved list loads a moment after a fresh start: pick up the ticks once it's there
+  const [seeded, setSeeded] = useState(ready);
+  if (ready && !seeded) { setSeeded(true); setTicked(new Set(saved.list.find(i => i.id === String(id))?.have || [])); }
   const [open, setOpen] = useState<number | null>(null);           // the "Good to know" answer that's open
   const steps = useMemo(() => r ? annotateSteps(r.steps, r.ingredients) : [], [r]);
   const more = useMemo(() => r ? related(recipes, r) : [], [recipes, r]);
@@ -34,6 +38,8 @@ export default function RecipeScreen() {
   const factor = serves / (r.serves || 1);
   const inList = saved.list.find(i => i.id === r.id);
   const isFav = saved.favs.includes(r.id);
+  const sameTicks = (inList?.have || []).join() === [...ticked].sort((a, b) => a - b).join();
+  const same = !!inList && inList.serves === serves && sameTicks;
 
   const addPlan = () => plus ? router.push({ pathname: '/pick', params: { add: r.id } })
     : Alert.alert('Plan your week with Daddolo+', 'The weekly meal planner is part of Daddolo+.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
@@ -66,15 +72,16 @@ export default function RecipeScreen() {
             <Pressable onPress={() => setServes(n => Math.min(24, n + 1))} style={st.stepBtn} accessibilityLabel="More servings" hitSlop={6}><Icon name="add" size={20} /></Pressable>
           </View>
         </View>
-        {/* tap an ingredient to tick it off while cooking, as on the website */}
+        {/* tap an ingredient to tick it off: while cooking, or because you have it already (it then stays off the shopping list) */}
         {r.ingredients.map((l, i) => { const on = ticked.has(i);
           return <Pressable key={i} style={st.ing} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
             onPress={() => setTicked(t => { const n = new Set(t); if (n.has(i)) n.delete(i); else n.add(i); return n; })}>
             <View style={st.box}><Icon name={on ? 'checkbox' : 'square-outline'} size={20} /></View>
             <T style={[{ flex: 1 }, on && st.done]}>{scaleLine(l, factor)}</T>
           </Pressable>; })}
-        <Btn primary style={{ marginTop: 14 }} label={inList && inList.serves === serves ? '✓ In your shopping list' : inList ? `Update list to ${serves} servings` : 'Add to shopping list'}
-          onPress={() => addToList(r.id, serves)} />
+        <Btn primary style={{ marginTop: 14 }} label={same ? '✓ In your shopping list' : inList ? (inList.serves !== serves ? `Update list to ${serves} servings` : 'Update shopping list') : 'Add to shopping list'}
+          onPress={() => same ? router.navigate('/list') : addToList(r.id, serves, [...ticked])} />
+        {ticked.size && !same ? <T style={st.haveNote}>Ticked ingredients stay off the list: you have them already.</T> : null}
         <Btn style={{ marginTop: 10 }} label={plus ? 'Add to my week' : 'Add to my week  ·  Plus'} onPress={addPlan} />
       </Box>
 
@@ -119,6 +126,7 @@ const st = StyleSheet.create({
   ing: { flexDirection: 'row', gap: 10, paddingVertical: 5 },
   box: { paddingTop: 1 },
   done: { opacity: .5, textDecorationLine: 'line-through' },
+  haveNote: { fontSize: 13, textAlign: 'center', marginTop: 8 },
   mq: { fontFamily: F.semi, fontSize: 14, color: C.ink, backgroundColor: C.cream },
   faq: { borderBottomWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(22,22,22,.18)' },
   faqQ: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },

@@ -2694,7 +2694,7 @@ const SL_EMPTY = () => ({recipes: [], extras: [], checked: [], qty: {}, hidden: 
 prefs.list = SL_EMPTY();
 function slSanitize(l){
   const o = SL_EMPTY(); if (!l || typeof l !== "object") return o;
-  if (Array.isArray(l.recipes)) o.recipes = l.recipes.filter(x => x && typeof x.id === "string").map(x => ({id: x.id, serves: Math.max(1, Math.min(99, Math.round(+x.serves) || 1))})).slice(0, 40);
+  if (Array.isArray(l.recipes)) o.recipes = l.recipes.filter(x => x && typeof x.id === "string").map(x => { const o2 = {id: x.id, serves: Math.max(1, Math.min(99, Math.round(+x.serves) || 1))}; const h = Array.isArray(x.have) ? x.have.filter(n => Number.isInteger(n) && n >= 0 && n < 80).slice(0, 80) : []; if (h.length) o2.have = h; return o2; }).slice(0, 40);
   if (Array.isArray(l.extras)) o.extras = l.extras.filter(x => x && typeof x.text === "string" && x.text.trim()).map(x => ({id: String(x.id || Math.random().toString(36).slice(2)), text: x.text.slice(0, 80)})).slice(0, 200);
   if (Array.isArray(l.checked)) o.checked = l.checked.filter(x => typeof x === "string").slice(0, 400);
   if (Array.isArray(l.hidden)) o.hidden = l.hidden.filter(x => typeof x === "string").slice(0, 400);
@@ -2705,10 +2705,12 @@ function slSanitize(l){
 const slSave = () => { savePrefs(); slBadge(); };
 const slRecipe = id => allRecipes().find(r => r.id === id);
 const slInList = id => prefs.list.recipes.find(x => x.id === id);
-function slAddRecipe(id, serves){
+/* haveLines: ingredients ticked on the recipe page (you have them already), so they stay off the list */
+function slAddRecipe(id, serves, haveLines){
   const r = slRecipe(id); if (!r) return;
-  const L = prefs.list, have = L.recipes.find(x => x.id === id);
-  if (have) have.serves = serves; else L.recipes.push({id, serves});
+  const L = prefs.list, have = L.recipes.find(x => x.id === id), h = (haveLines || []).filter(n => Number.isInteger(n));
+  const entry = have || {id, serves}; if (!have) L.recipes.push(entry);
+  entry.serves = serves; if (h.length) entry.have = h; else delete entry.have;
   tasteShopped(id);
   const keys = new Set((r.ingredients || []).map(l => slParse(l).key));
   L.hidden = L.hidden.filter(k => !keys.has(k)); L.checked = L.checked.filter(k => !keys.has(k));
@@ -2720,10 +2722,10 @@ function slRemoveRecipe(id){ prefs.list.recipes = prefs.list.recipes.filter(x =>
 /* every ingredient line from the chosen recipes plus your own extras, scaled to the servings you picked */
 function slEntries(){
   const out = [];
-  for (const {id, serves} of prefs.list.recipes){
+  for (const {id, serves, have} of prefs.list.recipes){
     const r = slRecipe(id); if (!r) continue;
-    const f = serves / (Number(r.serves) || 1);
-    for (const line of r.ingredients || []){ const p = slParse(line); if (!p.name) continue; out.push({...p, value: p.value === null ? null : p.value * f, from: r.title, rid: r.id}); }
+    const f = serves / (Number(r.serves) || 1), skip = new Set(have || []);
+    for (const [n, line] of (r.ingredients || []).entries()){ if (skip.has(n)) continue; const p = slParse(line); if (!p.name) continue; out.push({...p, value: p.value === null ? null : p.value * f, from: r.title, rid: r.id}); }
   }
   for (const x of prefs.list.extras){ const p = slParse(x.text); if (p.name) out.push({...p, from: "", rid: "", extra: x.id}); }
   return out.filter(e => !prefs.list.hidden.includes(e.key));
@@ -3571,7 +3573,9 @@ function renderDetail(id){
     </article>`;
   const base = Number(r.serves) || 1;
   const drawIng = () => {
-    const checked = [...document.querySelectorAll("#ing input")].map(i => i.checked);
+    // first draw: tick what you said you already have when you added it to the shopping list
+    const prev = [...document.querySelectorAll("#ing input")], had = slInList(r.id)?.have || [];
+    const checked = prev.length ? prev.map(i => i.checked) : (r.ingredients || []).map((_, i) => had.includes(i));
     document.getElementById("ing").innerHTML = (r.ingredients||[]).map((l,i) =>
       `<li><label><input type="checkbox" id="ing-${i}" ${checked[i]?"checked":""}><span>${ingHTML(l, serves/base)}</span></label></li>`).join("");
     document.getElementById("servesOut").textContent = serves;
@@ -3580,12 +3584,16 @@ function renderDetail(id){
   };
   const addBtn = document.getElementById("addList"), viewList = document.getElementById("viewList");
   function paintAdd(){
-    const have = slInList(r.id), same = have && have.serves === serves;
+    const have = slInList(r.id), same = have && have.serves === serves && sameTicks(have);
     addBtn.classList.toggle("in", !!same);
-    addBtn.innerHTML = same ? `${SL_ICON.check} In your shopping list` : have ? `${SL_ICON.basket} Update list to ${serves} serving${serves === 1 ? "" : "s"}` : `${SL_ICON.basket} Add to shopping list`;
+    addBtn.innerHTML = same ? `${SL_ICON.check} In your shopping list` : have ? (have.serves !== serves ? `${SL_ICON.basket} Update list to ${serves} serving${serves === 1 ? "" : "s"}` : `${SL_ICON.basket} Update shopping list`) : `${SL_ICON.basket} Add to shopping list`;
     viewList.hidden = !have;
   }
-  addBtn.onclick = () => { if (slInList(r.id)?.serves === serves){ location.hash = "list"; return; } slAddRecipe(r.id, serves); try { haptic(false); } catch {} paintAdd(); };
+  // ingredients ticked here count as "I have this already" and stay off the shopping list
+  const ticks = () => [...document.querySelectorAll("#ing input")].map((i, n) => i.checked ? n : -1).filter(n => n >= 0);
+  const sameTicks = x => (x.have || []).slice().sort((a, b) => a - b).join() === ticks().join();
+  document.getElementById("ing").addEventListener("change", () => paintAdd());
+  addBtn.onclick = () => { const x = slInList(r.id); if (x && x.serves === serves && sameTicks(x)){ location.hash = "list"; return; } slAddRecipe(r.id, serves, ticks()); try { haptic(false); } catch {} paintAdd(); };
   drawIng();
   document.getElementById("minus").onclick = () => { if (serves > 1){ serves--; drawIng(); } };
   document.getElementById("plus").onclick = () => { if (serves < 99){ serves++; drawIng(); } };

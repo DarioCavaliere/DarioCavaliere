@@ -5,7 +5,8 @@
 import { signInAnonymously, type Auth } from 'firebase/auth';
 import { arrayRemove, arrayUnion, deleteDoc, deleteField, doc, FieldPath, getDoc, onSnapshot, serverTimestamp, setDoc, updateDoc, type Firestore } from 'firebase/firestore';
 
-export type Item = { id: string; serves: number };
+/** have: ingredient lines (by position) ticked on the recipe page as already at home, left off the list */
+export type Item = { id: string; serves: number; have?: number[] };
 export type FamilyList = { list: Item[]; checked: string[]; members: number };
 type Fb = { auth: Auth; db: Firestore };
 
@@ -20,13 +21,14 @@ export function newCode(random: (n: number) => Uint8Array) {
   return out;
 }
 
-type Raw = { members?: string[]; list?: Record<string, { serves?: number; at?: number }>; checked?: string[] };
+type Raw = { members?: string[]; list?: Record<string, { serves?: number; at?: number; have?: number[] }>; checked?: string[] };
 const fromRaw = (d: Raw): FamilyList => ({
   members: (d.members || []).length,
   checked: d.checked || [],
-  list: Object.entries(d.list || {}).sort((a, b) => (a[1].at || 0) - (b[1].at || 0)).map(([id, v]) => ({ id, serves: Number(v.serves) || 1 })),
+  list: Object.entries(d.list || {}).sort((a, b) => (a[1].at || 0) - (b[1].at || 0)).map(([id, v]) => { const have = cleanHave(v.have); return have.length ? { id, serves: Number(v.serves) || 1, have } : { id, serves: Number(v.serves) || 1 }; }),
 });
-const entry = (serves: number) => ({ serves, at: Date.now() });
+const cleanHave = (h: unknown) => Array.isArray(h) ? h.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 80).slice(0, 80) : [];
+const entry = (serves: number, have?: number[], at = Date.now()) => have?.length ? { serves, at, have } : { serves, at };
 /* a code with no list behind it is refused like a private one (so codes can't be probed): both mean "no such list" */
 const missing = (e: any) => e?.code === 'not-found' || e?.code === 'permission-denied';
 
@@ -43,7 +45,7 @@ export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
       for (let i = 0; i < 5; i++) {
         const code = newCode(random);
         try {
-          await setDoc(ref(code), { members: [uid], list: Object.fromEntries(list.map((x, n) => [x.id, { serves: x.serves, at: Date.now() + n }])), checked, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          await setDoc(ref(code), { members: [uid], list: Object.fromEntries(list.map((x, n) => [x.id, entry(x.serves, x.have, Date.now() + n)])), checked, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
           return code;
         } catch (e: any) { if (e?.code !== 'permission-denied') throw e; }   // that code is taken: try another
       }
@@ -57,7 +59,7 @@ export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
       const add = list.filter(x => !have.has(x.id));
       if (add.length) {
         const args: unknown[] = [];
-        add.forEach((x, n) => args.push(new FieldPath('list', x.id), { serves: x.serves, at: Date.now() + n }));
+        add.forEach((x, n) => args.push(new FieldPath('list', x.id), entry(x.serves, x.have, Date.now() + n)));
         const keys = checked.filter(k => add.some(x => k.startsWith(x.id + '|')));
         if (keys.length) args.push('checked', arrayUnion(...keys));
         // @ts-ignore: updateDoc takes field/value pairs
@@ -88,7 +90,9 @@ export function familyApi(fb: Fb, random: (n: number) => Uint8Array) {
       if (members.length <= 1) await deleteDoc(ref(code));
       else await updateDoc(ref(code), { members: arrayRemove(uid), updatedAt: serverTimestamp() });
     },
-    add: (code: string, id: string, serves: number) => updateDoc(ref(code), new FieldPath('list', id), entry(serves), 'updatedAt', serverTimestamp()),
+    add: (code: string, id: string, serves: number, have?: number[]) => updateDoc(ref(code), new FieldPath('list', id), entry(serves, have), 'updatedAt', serverTimestamp()),
+    /** change the servings only, keeping what's ticked as already at home */
+    serves: (code: string, id: string, serves: number) => updateDoc(ref(code), new FieldPath('list', id, 'serves'), serves, 'updatedAt', serverTimestamp()),
     remove: (code: string, id: string, checkedKeys: string[]) => checkedKeys.length
       ? updateDoc(ref(code), new FieldPath('list', id), deleteField(), 'checked', arrayRemove(...checkedKeys), 'updatedAt', serverTimestamp())
       : updateDoc(ref(code), new FieldPath('list', id), deleteField(), 'updatedAt', serverTimestamp()),

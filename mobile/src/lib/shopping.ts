@@ -92,12 +92,13 @@ export type ShopItem = {
 type Entry = Parsed & { from: string; rid: string; line: string };
 
 /** every ingredient line from the recipes on the list, scaled to the servings chosen */
-function entries(list: { id: string; serves: number }[], byId: Map<string, Recipe>): Entry[] {
+function entries(list: { id: string; serves: number; have?: number[] }[], byId: Map<string, Recipe>): Entry[] {
   const out: Entry[] = [];
-  for (const { id, serves } of list) {
+  for (const { id, serves, have } of list) {
+    const skip = new Set(have || []);   // ticked on the recipe page: already at home
     const r = byId.get(id); if (!r) continue;
     const f = serves / (Number(r.serves) || 1);
-    r.ingredients.forEach((raw, n) => { const p = slParse(raw); if (p.name) out.push({ ...p, value: p.value === null ? null : p.value * f, from: r.title, rid: r.id, line: `${id}|${n}` }); });
+    r.ingredients.forEach((raw, n) => { if (skip.has(n)) return; const p = slParse(raw); if (p.name) out.push({ ...p, value: p.value === null ? null : p.value * f, from: r.title, rid: r.id, line: `${id}|${n}` }); });
   }
   return out;
 }
@@ -118,7 +119,7 @@ const byName = (a: ShopItem, b: ShopItem) => a.name.localeCompare(b.name);
 
 export type ShopGroup = { title: string; color: string; items: ShopItem[] };
 /** the list still to buy, in groups: by aisle (supermarket section), by recipe, or A to Z. Plus what's already in the basket. */
-export function shoppingList(list: { id: string; serves: number }[], byId: Map<string, Recipe>, checked: Set<string>, sort: 'aisle' | 'recipe' | 'az') {
+export function shoppingList(list: { id: string; serves: number; have?: number[] }[], byId: Map<string, Recipe>, checked: Set<string>, sort: 'aisle' | 'recipe' | 'az') {
   const es = entries(list, byId), all = merge(es);
   const left = all.filter(i => !isDone(i, checked)), done = all.filter(i => isDone(i, checked)).sort(byName);
   let groups: ShopGroup[];
@@ -133,7 +134,7 @@ export function shoppingList(list: { id: string; serves: number }[], byId: Map<s
   return { total: all.length, left, done, groups: groups.filter(g => g.items.length) };
 }
 /** the list as text, grouped by aisle, for sharing */
-export function shoppingText(list: { id: string; serves: number }[], byId: Map<string, Recipe>, checked: Set<string>) {
+export function shoppingText(list: { id: string; serves: number; have?: number[] }[], byId: Map<string, Recipe>, checked: Set<string>) {
   const { left } = shoppingList(list, byId, checked, 'aisle');
   const lines = ['Daddolo shopping list', ''];
   for (const s of SL_SECTIONS) {
