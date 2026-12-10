@@ -63,8 +63,11 @@ export function Pills({ items, white }: { items: string[]; white?: boolean }) {
 }
 export function Photo({ r, style, wide = true }: { r: Recipe; style?: StyleProp<ViewStyle>; wide?: boolean }) {
   const uri = localPhoto(r.id) || photoUrl(r, wide);
+  // the photo gets its own rounded corners just inside the black frame, and the frame is filled with the same black,
+  // so no light line shows between the photo and the frame (the old white fill peeked through at the clipped edge)
+  const radius = Number(StyleSheet.flatten([s.photo, style])?.borderRadius) || 22;
   return <View style={[s.photo, style]}>
-    {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={`Photo of ${r.title}`} />
+    {uri ? <Image source={{ uri }} style={[StyleSheet.absoluteFill, { borderRadius: Math.max(0, radius - LINE) }]} contentFit="cover" transition={150} accessibilityLabel={`Photo of ${r.title}`} />
       : <View style={[StyleSheet.absoluteFill, s.noPhoto]}><Text style={s.noPhotoText}>Photo coming soon</Text></View>}
   </View>;
 }
@@ -142,7 +145,7 @@ export const s = StyleSheet.create({
   btnText: { fontFamily: F.semi, fontSize: 16 },
   pill: { backgroundColor: C.pill, borderRadius: 999, paddingVertical: 5, paddingHorizontal: 10 },
   pillText: { fontFamily: F.mono, fontSize: 12, color: '#2a2433' },
-  photo: { borderWidth: LINE, borderColor: C.ink, borderRadius: 22, overflow: 'hidden', aspectRatio: 16 / 10, backgroundColor: '#fff' },
+  photo: { borderWidth: LINE, borderColor: C.ink, borderRadius: 22, overflow: 'hidden', aspectRatio: 16 / 10, backgroundColor: C.ink },
   noPhoto: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.cream },
   noPhotoText: { fontFamily: F.semi, fontSize: 13, color: C.muted },
   card: { borderWidth: LINE, borderColor: C.ink, borderRadius: 30, padding: 14, paddingBottom: 16 },
