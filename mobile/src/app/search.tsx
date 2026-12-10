@@ -5,18 +5,20 @@ import { searchRecipes } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Icon, RecipeCard, T } from '@/ui/kit';
 import { RecipesGate } from '@/ui/status';
+import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
 
 export default function Search() {
   const { recipes } = useApp();
+  const pill = usePillSpace();
   const [q, setQ] = useState('');
   // the search box on the home screen opens this tab ready to type
   const { focus } = useLocalSearchParams<{ focus?: string }>();
   const input = useRef<TextInputInstance>(null);
   useEffect(() => { if (focus) setTimeout(() => input.current?.focus(), 250); }, [focus]);
   const hits = useMemo(() => searchRecipes(recipes, q), [recipes, q]);
-  return (
-    <ScrollView style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: 4, paddingBottom: 40 }}>
+  return (<View style={{ flex: 1, backgroundColor: C.bg }}>
+    <ScrollView style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: 4, paddingBottom: pill }}>
       <View style={st.field}>
         <Icon name="search" />
         <TextInput ref={input} value={q} onChangeText={setQ} placeholder="Recipes or ingredients" placeholderTextColor="#6b6178" style={st.input}
@@ -29,7 +31,8 @@ export default function Search() {
         </> : <T>No recipes match “{q.trim()}”.</T>) : <T>Try “aubergine”, “ramen” or “quick pasta”.</T>}
       </RecipesGate>
     </ScrollView>
-  );
+    <StackPill />
+  </View>);
 }
 const st = StyleSheet.create({
   field: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderWidth: LINE, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 16, marginBottom: 14 },

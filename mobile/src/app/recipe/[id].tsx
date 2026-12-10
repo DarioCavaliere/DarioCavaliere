@@ -7,6 +7,7 @@ import { annotateSteps, fmtAmount } from '@/lib/methodQty';
 import { fmtTime, related, scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Eyebrow, H, Icon, Photo, Pills, RecipeCard, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
+import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
 
 /* the website's allergen icons (assets/allergens), by the allergen names in the recipe feed */
@@ -21,6 +22,7 @@ const ALLERGEN_ICONS: Record<string, number> = {
 export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { byId, recipes, saved, addToList, plus } = useApp();
+  const pill = usePillSpace();
   const fav = useFavourite();
   const r = byId.get(String(id));
   const [serves, setServes] = useState(r?.serves || 2);
@@ -36,8 +38,8 @@ export default function RecipeScreen() {
   const addPlan = () => plus ? router.push({ pathname: '/pick', params: { add: r.id } })
     : Alert.alert('Plan your week with Daddolo+', 'The weekly meal planner is part of Daddolo+.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
 
-  return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }}>
+  return (<View style={{ flex: 1, backgroundColor: C.bg }}>
+    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }}>
       <Stack.Screen options={{ title: '', headerRight: () => <View style={{ flexDirection: 'row', gap: 8, marginRight: Platform.OS === 'web' ? 12 : 0 }}>
         <RoundBtn icon={isFav ? 'heart' : 'heart-outline'} on={isFav} onPress={() => fav(r)} label={isFav ? 'Remove from favourites' : 'Save to favourites'} />
         <RoundBtn icon="share-outline" onPress={() => shareRecipe(r)} label="Share" />
@@ -100,7 +102,8 @@ export default function RecipeScreen() {
         {more.map((x, i) => <View key={x.id} style={{ marginBottom: 14 }}><RecipeCard r={x} index={i} /></View>)}
       </> : null}
     </ScrollView>
-  );
+    <StackPill />
+  </View>);
 }
 
 const st = StyleSheet.create({

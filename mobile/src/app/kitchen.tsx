@@ -8,6 +8,7 @@ import { useApp } from '@/lib/store';
 import { Box, Btn, H, Locked, Photo, T } from '@/ui/kit';
 import { KitPanel } from '@/ui/kitchen';
 import { RecipesGate } from '@/ui/status';
+import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, WIDE } from '@/ui/theme';
 
 function KitCard({ x }: { x: KitMatch }) {
@@ -40,10 +41,11 @@ function Group({ title, sub, list, limit }: { title: string; sub: string; list: 
 
 export default function Kitchen() {
   const { recipes, saved, plus, kitClear } = useApp();
+  const pill = usePillSpace();
   const [more, setMore] = useState(false);
   const m = useMemo(() => kitMatches(recipes, saved.kitchen), [recipes, saved.kitchen]);
   const ready = m.filter(x => !x.miss.length), almost = m.filter(x => x.miss.length && x.miss.length <= 2), insp = m.filter(x => x.miss.length > 2);
-  return <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+  return <View style={{ flex: 1, backgroundColor: C.bg }}><ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }} keyboardShouldPersistTaps="handled">
     <Stack.Screen options={{ title: 'Your kitchen' }} />
     <Locked locked={!plus}>
       <Box color={C.pink} style={{ borderRadius: 36 }}>
@@ -63,7 +65,7 @@ export default function Kitchen() {
           {!more && m.length > 12 ? <Btn label="Show more" onPress={() => setMore(true)} /> : null}
         </>}
     </RecipesGate> : null}
-  </ScrollView>;
+  </ScrollView><StackPill /></View>;
 }
 
 const st = StyleSheet.create({

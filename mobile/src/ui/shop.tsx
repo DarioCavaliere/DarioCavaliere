@@ -1,27 +1,30 @@
 // One line of the shopping list (tick box, name, where it's from, quantity) and a section heading.
-// big: the larger version used in Supermarket mode.
+// big: the larger version used in Supermarket mode. dark: light text and lime ticks, for Supermarket mode in dark mode.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { isDone, type ShopItem } from '@/lib/shopping';
 import { Icon } from './kit';
 import { C, F } from './theme';
 
-export function ShopRow({ it, checked, onToggle, showFrom = true, big }: { it: ShopItem; checked: Set<string>; onToggle: (it: ShopItem, on: boolean) => void; showFrom?: boolean; big?: boolean }) {
+const NIGHT = '#f6f1ff';
+
+export function ShopRow({ it, checked, onToggle, showFrom = true, big, dark }: { it: ShopItem; checked: Set<string>; onToggle: (it: ShopItem, on: boolean) => void; showFrom?: boolean; big?: boolean; dark?: boolean }) {
   const on = isDone(it, checked);
   const from = it.from.length > 1 ? `${it.from.length} recipes` : it.from[0] || '';
   return <Pressable onPress={() => onToggle(it, !on)} style={[st.row, big && st.rowBig]} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
     accessibilityLabel={`${it.name}${it.qtyText ? ', ' + it.qtyText : ''}`}>
-    <View style={[st.box, big && st.boxBig, on && { backgroundColor: C.ink }]}>{on ? <Icon name="checkmark" size={big ? 22 : 15} color="#fff" /> : null}</View>
+    <View style={[st.box, big && st.boxBig, dark && { borderColor: NIGHT, backgroundColor: 'transparent' }, on && { backgroundColor: dark ? C.lime : C.ink, borderColor: dark ? C.lime : C.ink }]}>
+      {on ? <Icon name="checkmark" size={big ? 22 : 15} color={dark ? C.ink : '#fff'} /> : null}</View>
     <View style={{ flex: 1 }}>
-      <Text style={[st.name, big && st.nameBig, on && st.struck]}>{it.name}</Text>
+      <Text style={[st.name, big && st.nameBig, dark && { color: NIGHT }, on && st.struck]}>{it.name}</Text>
       {showFrom && from && !big ? <Text style={st.from} numberOfLines={1}>{from}</Text> : null}
     </View>
-    {it.qtyText ? <Text style={[st.qty, big && st.qtyBig, on && st.struck]}>{it.qtyText}</Text> : null}
+    {it.qtyText ? <Text style={[st.qty, big && st.qtyBig, dark && { color: NIGHT }, on && st.struck]}>{it.qtyText}</Text> : null}
   </Pressable>;
 }
-export function GroupHead({ title, color, n, big }: { title: string; color: string; n?: number; big?: boolean }) {
+export function GroupHead({ title, color, n, big, dark }: { title: string; color: string; n?: number; big?: boolean; dark?: boolean }) {
   return <View style={st.gh}>
-    <View style={[st.dot, { backgroundColor: color }]} />
-    <Text style={[st.ghT, big && { fontSize: 18 }]} numberOfLines={1}>{title}</Text>
+    <View style={[st.dot, { backgroundColor: color }, dark && { borderColor: NIGHT }]} />
+    <Text style={[st.ghT, big && { fontSize: 18 }, dark && { color: NIGHT }]} numberOfLines={1}>{title}</Text>
     {n !== undefined ? <Text style={st.ghN}>{n} item{n === 1 ? '' : 's'}</Text> : null}
   </View>;
 }
