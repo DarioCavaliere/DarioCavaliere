@@ -1,7 +1,7 @@
 // Daddolo+: type what you have, see what you can cook
 import { router, Stack } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { kitMatches, type KitMatch } from '@/lib/kitchen';
 import { fmtTime } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
@@ -10,6 +10,7 @@ import { KitPanel } from '@/ui/kitchen';
 import { RecipesGate } from '@/ui/status';
 import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 function KitCard({ x }: { x: KitMatch }) {
   const { addToList, saved } = useApp();
@@ -45,7 +46,7 @@ export default function Kitchen() {
   const [more, setMore] = useState(false);
   const m = useMemo(() => kitMatches(recipes, saved.kitchen), [recipes, saved.kitchen]);
   const ready = m.filter(x => !x.miss.length), almost = m.filter(x => x.miss.length && x.miss.length <= 2), insp = m.filter(x => x.miss.length > 2);
-  return <View style={{ flex: 1, backgroundColor: C.bg }}><ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }} keyboardShouldPersistTaps="handled">
+  return <View style={{ flex: 1, backgroundColor: C.bg }}><FloatScroll style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }} keyboardShouldPersistTaps="handled">
     <Stack.Screen options={{ title: 'Your kitchen' }} />
     <Locked locked={!plus}>
       <Box color={C.pink} style={{ borderRadius: 36 }}>
@@ -65,7 +66,7 @@ export default function Kitchen() {
           {!more && m.length > 12 ? <Btn label="Show more" onPress={() => setMore(true)} /> : null}
         </>}
     </RecipesGate> : null}
-  </ScrollView><StackPill /></View>;
+  </FloatScroll><StackPill /></View>;
 }
 
 const st = StyleSheet.create({

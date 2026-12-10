@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePillSpace } from '@/ui/pillbar';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
@@ -17,6 +17,7 @@ import { RecipesGate } from '@/ui/status';
 import { Meal, Spark } from '@/ui/face';
 import { Hello } from '@/ui/hello';
 import { C, F, KITCHEN_COLORS, LINE, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 /* chef's picks: a different mix each day */
 function dailyMix<T extends { id: string }>(list: T[]) {
@@ -68,7 +69,7 @@ export default function Home() {
   const dialCount = useMemo(() => maxTime == null && maxKcal == null ? (picks.size ? results.length : recipes.length) : filterRecipes(recipes, picks, maxTime, maxKcal).length, [recipes, picks, maxTime, maxKcal, results]);
 
   return (
-    <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: pill }}>
+    <FloatScroll scrollEnabled={scroll} keyboardShouldPersistTaps="handled" style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 8, paddingBottom: pill }}>
       {/* top bar: logo and light/dark; then search. The shopping list and profile are in the pill below */}
       <View style={st.top}>
         <Brand dark={dark} />
@@ -148,7 +149,7 @@ export default function Home() {
           {picksList.length > shown ? <Btn label="See more" onPress={() => setShown(n => n + 8)} /> : null}
         </>}
       </RecipesGate>
-    </ScrollView>
+    </FloatScroll>
   );
 }
 

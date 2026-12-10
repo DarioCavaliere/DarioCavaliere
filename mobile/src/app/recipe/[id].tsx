@@ -2,13 +2,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { useMemo, useState } from 'react';
 import { Image } from 'expo-image';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { annotateSteps, fmtAmount } from '@/lib/methodQty';
 import { fmtTime, related, scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Eyebrow, H, Icon, Photo, Pills, RecipeCard, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
 import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 /* the website's allergen icons (assets/allergens), by the allergen names in the recipe feed */
 const ALLERGEN_ICONS: Record<string, number> = {
@@ -45,7 +46,7 @@ export default function RecipeScreen() {
     : Alert.alert('Plan your week with Daddolo+', 'The weekly meal planner is part of Daddolo+.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
 
   return (<View style={{ flex: 1, backgroundColor: C.bg }}>
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }}>
+    <FloatScroll style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }}>
       <Stack.Screen options={{ title: '', headerRight: () => <View style={{ flexDirection: 'row', gap: 8, marginRight: Platform.OS === 'web' ? 12 : 0 }}>
         <RoundBtn icon={isFav ? 'heart' : 'heart-outline'} on={isFav} onPress={() => fav(r)} label={isFav ? 'Remove from favourites' : 'Save to favourites'} />
         <RoundBtn icon="share-outline" onPress={() => shareRecipe(r)} label="Share" />
@@ -108,7 +109,7 @@ export default function RecipeScreen() {
         <H size={20} style={{ marginTop: 28, marginBottom: 12 }}>More {(r.kitchen || 'everyday').toLowerCase()} recipes</H>
         {more.map((x, i) => <View key={x.id} style={{ marginBottom: 14 }}><RecipeCard r={x} index={i} /></View>)}
       </> : null}
-    </ScrollView>
+    </FloatScroll>
     <StackPill />
   </View>);
 }

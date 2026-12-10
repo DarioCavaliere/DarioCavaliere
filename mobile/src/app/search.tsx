@@ -1,12 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 import { searchRecipes } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
 import { Icon, RecipeCard, T } from '@/ui/kit';
 import { RecipesGate } from '@/ui/status';
 import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 export default function Search() {
   const { recipes } = useApp();
@@ -18,7 +19,7 @@ export default function Search() {
   useEffect(() => { if (focus) setTimeout(() => input.current?.focus(), 250); }, [focus]);
   const hits = useMemo(() => searchRecipes(recipes, q), [recipes, q]);
   return (<View style={{ flex: 1, backgroundColor: C.bg }}>
-    <ScrollView style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: 4, paddingBottom: pill }}>
+    <FloatScroll search={false} style={{ backgroundColor: C.bg }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: 4, paddingBottom: pill }}>
       <View style={st.field}>
         <Icon name="search" />
         <TextInput ref={input} value={q} onChangeText={setQ} placeholder="Recipes or ingredients" placeholderTextColor="#6b6178" style={st.input}
@@ -30,7 +31,7 @@ export default function Search() {
           {hits.slice(0, 40).map((r, i) => <View key={r.id} style={{ marginBottom: 14 }}><RecipeCard r={r} index={i} /></View>)}
         </> : <T>No recipes match “{q.trim()}”.</T>) : <T>Try “aubergine”, “ramen” or “quick pasta”.</T>}
       </RecipesGate>
-    </ScrollView>
+    </FloatScroll>
     <StackPill />
   </View>);
 }

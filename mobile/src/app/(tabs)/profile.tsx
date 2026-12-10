@@ -3,7 +3,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PLUS_LIVE } from '@/lib/launch';
 import { SITE } from '@/lib/recipes';
@@ -14,6 +14,7 @@ import { NotifyRow } from '@/ui/notify';
 import { OfflineSwitch } from '@/ui/offline';
 import { usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 function Row({ icon, label, note, onPress }: { icon: React.ComponentProps<typeof Icon>['name']; label: string; note?: string; onPress: () => void }) {
   return <Pressable onPress={onPress} style={st.row} accessibilityRole="button">
@@ -29,7 +30,7 @@ export default function Profile() {
   const pill = usePillSpace();
   const open = (path: string) => WebBrowser.openBrowserAsync(SITE + path);
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill, gap: 14 }}>
+    <FloatScroll style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill, gap: 14 }}>
       <View style={st.head}>
         <Avatar size={64} color={C.onBg} uri={account?.photo} />
         <View style={{ flex: 1 }}>
@@ -56,7 +57,7 @@ export default function Profile() {
         <Row icon="document-text-outline" label="Terms of use" onPress={() => open('/terms/')} />
       </Box>
       <T style={{ textAlign: 'center', fontSize: 12, opacity: .7 }}>Daddolo {Constants.expoConfig?.version ?? ''} · daddolo.com</T>
-    </ScrollView>
+    </FloatScroll>
   );
 }
 const st = StyleSheet.create({

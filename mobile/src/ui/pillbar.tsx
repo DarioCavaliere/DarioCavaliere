@@ -24,6 +24,8 @@ const below = (bottom: number) => Math.max(bottom, 14);
 
 /** room to leave at the bottom of each tab's page, so the pill never covers the last item */
 export function usePillSpace() { return below(useSafeAreaInsets().bottom) + PILL + 28; }
+/** how far the top of the pill is from the bottom of the screen (for things floating just above it) */
+export function usePillTop() { return below(useSafeAreaInsets().bottom) + PILL; }
 
 /** a fully see-through version of the page colour (plain 'transparent' fades through grey on iPhone) */
 const clear = (hex: string) => hex.length === 7 ? hex + '00' : 'transparent';

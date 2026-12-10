@@ -2,7 +2,7 @@
 // sorted by supermarket section, by recipe or A to Z, with Supermarket mode for the shop itself.
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { shoppingList, shoppingText, type ShopItem } from '@/lib/shopping';
 import { useApp, type ListSort } from '@/lib/store';
@@ -10,6 +10,7 @@ import { Box, Btn, H, Icon, T } from '@/ui/kit';
 import { usePillSpace } from '@/ui/pillbar';
 import { GroupHead, ShopRow } from '@/ui/shop';
 import { C, F, WIDE } from '@/ui/theme';
+import { FloatScroll } from '@/ui/floating';
 
 const SORTS: [ListSort, string][] = [['aisle', 'Aisle'], ['recipe', 'Recipe'], ['az', 'A to Z']];
 
@@ -26,7 +27,7 @@ export default function List() {
   const pct = L.total ? L.done.length / L.total : 0;
 
   return (
-    <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill }}>
+    <FloatScroll style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingTop: insets.top + 12, paddingBottom: pill }}>
       <H size={26} style={{ color: C.onBg }}>Shopping list</H>
       <T style={{ color: C.onBgMuted, marginTop: 4 }}>Everything you need for your next meals, merged into one list and sorted by supermarket section.</T>
       {family ? <Pressable onPress={() => router.push('/family')} accessibilityRole="button">
@@ -98,7 +99,7 @@ export default function List() {
           <Text style={[st.link, { color: C.onBg }]}>Start a new list</Text>
         </Pressable>
       </>}
-    </ScrollView>
+    </FloatScroll>
   );
 }
 const st = StyleSheet.create({
