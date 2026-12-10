@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePillSpace } from '@/ui/pillbar';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
 import { kitMatches } from '@/lib/kitchen';
+import { becauseText, pickedForYou } from '@/lib/picked';
 import { PLUS_LIVE } from '@/lib/launch';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Chip, Eyebrow, H, Icon, Locked, Panel, Photo, Pills, RecipeCard, T } from '@/ui/kit';
@@ -61,6 +62,7 @@ export default function Home() {
   const kitReady = useMemo(() => plus ? kitMatches(recipes, saved.kitchen).filter(x => !x.miss.length).length : 0, [recipes, saved.kitchen, plus]);
   const dotd = useMemo(() => dishOfDay(recipes), [recipes]);
   const picksList = useMemo(() => dailyMix(recipes), [recipes]);
+  const forYou = useMemo(() => pickedForYou(recipes, [...saved.favs, ...saved.taste.shopped], saved.taste.since), [recipes, saved.favs, saved.taste]);
   const label = [pickTitle(picks), maxTime ? `≤ ${maxTime} min` : '', maxKcal ? `≤ ${maxKcal} kcal` : ''].filter(Boolean).join(' · ');
   const clear = () => { setPicks(new Set()); setDials(DIAL_START); };
   const dialCount = useMemo(() => maxTime == null && maxKcal == null ? (picks.size ? results.length : recipes.length) : filterRecipes(recipes, picks, maxTime, maxKcal).length, [recipes, picks, maxTime, maxKcal, results]);
@@ -133,6 +135,14 @@ export default function Home() {
               <View style={{ marginTop: 10 }}><Pills white items={[fmtTime(dotd.time), `serves ${dotd.serves}`, dotd.kcal ? `≈ ${dotd.kcal} kcal` : '']} /></View>
             </Box>
           </Pressable> : null}
+          {forYou.length ? <>
+            <H size={22} style={{ marginTop: 24 }}>Picked for you</H>
+            <T style={{ color: C.onBgMuted, marginBottom: 12 }}>Based on the recipes you save and shop for</T>
+            {forYou.map((p, i) => <View key={p.r.id} style={{ marginBottom: 16 }}>
+              <RecipeCard r={p.r} index={i + 2} />
+              <View style={st.why}><Icon name="heart" size={15} color={C.coral} /><Text style={[st.whyText, { color: C.onBg }]}>{becauseText(p)}</Text></View>
+            </View>)}
+          </> : null}
           <H size={22} style={{ marginTop: 24, marginBottom: 12 }}>Chef’s picks</H>
           {picksList.slice(0, shown).map((r, i) => <View key={r.id} style={{ marginBottom: 14 }}><RecipeCard r={r} index={i} /></View>)}
           {picksList.length > shown ? <Btn label="See more" onPress={() => setShown(n => n + 8)} /> : null}
@@ -156,6 +166,8 @@ const st = StyleSheet.create({
   // Modak is very tall (its natural line is 1.5× its size): give it that full line so iPhone doesn't clip the top, then pull the empty space back
   hello: { fontFamily: F.logo, fontSize: 64, lineHeight: 96, textAlign: 'center', marginTop: -6, marginBottom: -20 },
   tip: { textAlign: 'center', marginTop: 14, fontSize: 13 },
+  why: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8, paddingHorizontal: 6 },
+  whyText: { flex: 1, fontFamily: F.semi, fontSize: 13, lineHeight: 18 },
   clear: { textAlign: 'center', textDecorationLine: 'underline', fontFamily: F.semi, marginTop: 4, color: C.ink },
   boxHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   boxTitle: { fontFamily: F.display, fontSize: 16, color: C.ink },

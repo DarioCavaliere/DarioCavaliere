@@ -19,8 +19,9 @@ import { deleteAccountData, merge, pushAccount, savePhoto, watchAccount, watchPh
 export const FREE_FAVS = 5;
 type ListItem = { id: string; serves: number };
 export type ListSort = 'aisle' | 'recipe' | 'az';
-type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null; listSort: ListSort };
-const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [], family: null, listSort: 'aisle' };
+type Saved = { favs: string[]; list: ListItem[]; checked: string[]; plan: Record<string, string[]>; offline: boolean; previewPlus: boolean; kitchen: string[]; family: string | null; listSort: ListSort;
+  taste: { since: number; shopped: string[] } };   // for "Picked for you" (lib/picked.ts): when the app was first used, and recipes put on the shopping list (kept on the phone only)
+const EMPTY: Saved = { favs: [], list: [], checked: [], plan: {}, offline: false, previewPlus: false, kitchen: [], family: null, listSort: 'aisle', taste: { since: 0, shopped: [] } };
 const KEY = 'daddolo-saved';
 
 type Ctx = {
@@ -62,6 +63,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => { (async () => {
     try { const s = await AsyncStorage.getItem(KEY); if (s) { const v = { ...EMPTY, ...JSON.parse(s) }; offlineRef.current = v.offline; setSaved(v); } } catch {}
+    // the week before "Picked for you" appears starts counting on the first launch
+    setSaved(x => x.taste?.since ? x : { ...x, taste: { since: Date.now(), shopped: Array.isArray(x.taste?.shopped) ? x.taste.shopped : [] } });
     setLoaded(true);
     load();
     if (PLUS_LIVE) { setStorePlus(await checkPlus()); onPlusChange(setStorePlus); }
@@ -144,7 +147,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const value: Ctx = {
     ready: loaded, recipes, byId, status, retry, plus, storePlus, saved: view, toggleFav,
-    addToList: (id, serves) => code ? void remote(api().add(code, id, serves)) : update(x => ({ ...x, list: [...x.list.filter(i => i.id !== id), { id, serves }] })),
+    addToList: (id, serves) => {
+      update(x => ({ ...x, taste: { ...x.taste, shopped: [id, ...x.taste.shopped.filter(s => s !== id)].slice(0, 200) } }));
+      if (code) void remote(api().add(code, id, serves)); else update(x => ({ ...x, list: [...x.list.filter(i => i.id !== id), { id, serves }] }));
+    },
     removeFromList: id => code ? void remote(api().remove(code, id, view.checked.filter(k => k.startsWith(id + '|'))))
       : update(x => ({ ...x, list: x.list.filter(i => i.id !== id), checked: x.checked.filter(k => !k.startsWith(id + '|')) })),
     toggleChecked: key => code ? void remote(api().check(code, key, !view.checked.includes(key)))

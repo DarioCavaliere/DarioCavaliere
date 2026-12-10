@@ -67,6 +67,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-w
 .status{font-size:.88rem;color:var(--muted);min-height:1.4em;margin-top:6px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:8px}
+.pfy{display:flex;flex-direction:column;gap:8px}.pfy > .card-wrap{flex:1}
+.pfy-why{display:flex;align-items:center;gap:6px;margin:0 6px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.pfy-why svg{width:15px;height:15px;flex:none;fill:#f2765c;stroke:#161616;stroke-width:1.6}
 .card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card h3{font-family:var(--body);font-weight:600;font-size:1.15rem;letter-spacing:-.005em}
@@ -2213,6 +2216,66 @@ function dishOfDay(){
   const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   return list[(day * 7919) % list.length];   // a big prime step, so neighbouring days land far apart in the list
 }
+/* "Picked for you": recipes like the ones you favourite or put on your shopping list (the same rules as the app, mobile/src/lib/picked.ts).
+   Worked out in your browser; nothing is sent anywhere. It waits a week and for at least 3 liked recipes, so it never shows random guesses.
+   Alike = shared main ingredients (rare ones count most, so salt and oil barely matter), same kind of dish, same kitchen.
+   If everything you like is vegan (or vegetarian), only vegan (or vegetarian) recipes are suggested. The mix changes once a day. */
+const PICK_DAYS = 7, PICK_MIN = 3, DAY_MS = 864e5;
+function tasteGet(){
+  let t = null; try { t = JSON.parse(localStorage.getItem("dado-taste") || "null"); } catch {}
+  if (!t || typeof t.since !== "number") t = {since: Date.now(), shopped: []};
+  if (!Array.isArray(t.shopped)) t.shopped = [];
+  return t;
+}
+function tasteSave(t){ try { localStorage.setItem("dado-taste", JSON.stringify(t)); } catch {} }
+tasteSave(tasteGet());   // remembers the first visit, so the week starts counting
+function tasteShopped(id){ const t = tasteGet(); t.shopped = [id, ...t.shopped.filter(x => x !== id)].slice(0, 200); tasteSave(t); }
+const pfyVeg = r => traits(r).veg;
+const pfyVegan = r => MEALS.find(m => m.key === "vegan").test(r);
+const pfySweet = r => r.category === "Desserts" || r.category === "Baking";
+const pfyKeys = new Map();
+const pfyKeysOf = r => { const c = pfyKeys.get(r); if (c) return c; const k = new Set((r.ingredients || []).map(l => slParse(l).key).filter(Boolean)); pfyKeys.set(r, k); return k; };
+function pfyAlike(a, b, idf){
+  const ka = pfyKeysOf(a), kb = pfyKeysOf(b);
+  let shared = 0, total = 0;
+  for (const k of ka){ const w = idf.get(k) || 0; total += w; if (kb.has(k)) shared += w; }
+  for (const k of kb) if (!ka.has(k)) total += idf.get(k) || 0;
+  let s = total ? shared / total * 6 : 0;
+  if (a.course && a.course === b.course) s += 2; else if (a.category === b.category) s += 1;
+  if (a.cuisine && a.cuisine === b.cuisine) s += 1.5;
+  if (pfySweet(a) !== pfySweet(b)) s -= 3;
+  return s;
+}
+function pfyDayOrder(list, day){
+  let seed = (day * 2654435761) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function pickedForYou(n = 4){
+  const t = tasteGet(), now = Date.now();
+  if (now - t.since < PICK_DAYS * DAY_MS) return [];
+  const all = allRecipes(), byId = new Map(all.map(r => [r.id, r]));
+  const liked = [...new Set([...prefs.favs, ...t.shopped])].map(id => byId.get(id)).filter(Boolean);
+  if (liked.length < PICK_MIN) return [];
+  const savoury = liked.filter(r => !pfySweet(r));
+  const onlyVegan = savoury.length > 0 && savoury.every(pfyVegan), onlyVeg = savoury.length > 0 && savoury.every(pfyVeg);
+  const df = new Map(); for (const r of all) for (const k of pfyKeysOf(r)) df.set(k, (df.get(k) || 0) + 1);
+  const idf = new Map([...df].map(([k, c]) => [k, Math.log(all.length / c)]));
+  const likedSet = new Set(liked.map(r => r.id));
+  const scored = all.filter(r => !likedSet.has(r.id) && (!onlyVegan || pfyVegan(r)) && (!onlyVeg || pfyVeg(r))).map(r => {
+    const each = liked.map(l => ({l, s: pfyAlike(r, l, idf)})).sort((a, b) => b.s - a.s);
+    const score = each.slice(0, 3).reduce((sum, x, i) => sum + x.s / (i + 1), 0);
+    return {r, score, because: each.filter(x => x.s >= 4).slice(0, 2).map(x => x.l)};
+  }).filter(x => x.because.length && x.score >= 5).sort((a, b) => b.score - a.score || a.r.id.localeCompare(b.r.id));
+  return pfyDayOrder(scored.slice(0, n * 2), Math.floor(now / DAY_MS)).slice(0, n).sort((a, b) => b.score - a.score);
+}
+function pickedHTML(){
+  const list = pickedForYou(); if (!list.length) return "";
+  return `<div class="section-h"><h3>Picked for you</h3><span>Based on the recipes you save and shop for</span></div>
+    <div class="grid pfy-grid">${list.map(x => `<div class="pfy">${cardHTML(x.r)}<p class="pfy-why">${ICON.heart}Because you liked ${x.because.map(b => esc(b.title)).join(" and ")}</p></div>`).join("")}</div>`;
+}
 /* panel headers on the homepage: icon, bold title, a thin line and a short italic hint */
 const PI = (p, c = "#161616") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const PANEL_IC = {
@@ -2350,6 +2413,7 @@ function renderHome(){
       <div class="top-side">${timerTileHTML()}${dishOfDayHTML()}</div>
     </section>
     <section id="comboResults" class="mood-results combo-results"></section>
+    ${pickedHTML()}
     ${kitHomeHTML()}
     <div class="section-h"><h3>Chef's picks</h3><span>A fresh mix from every kitchen on each visit</span></div>
     <div class="grid">${picksShown.map(cardHTML).join("")}</div>
@@ -2645,6 +2709,7 @@ function slAddRecipe(id, serves){
   const r = slRecipe(id); if (!r) return;
   const L = prefs.list, have = L.recipes.find(x => x.id === id);
   if (have) have.serves = serves; else L.recipes.push({id, serves});
+  tasteShopped(id);
   const keys = new Set((r.ingredients || []).map(l => slParse(l).key));
   L.hidden = L.hidden.filter(k => !keys.has(k)); L.checked = L.checked.filter(k => !keys.has(k));
   for (const k of keys) delete L.qty[k];
