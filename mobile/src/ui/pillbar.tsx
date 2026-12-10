@@ -20,6 +20,8 @@ const TABS: Record<string, { label: string; icon: Glyph; on: Glyph }> = {
   profile: { label: 'Profile', icon: 'person', on: 'person' },   // drawn as a round picture (Avatar)
 };
 const PILL = 66;
+/** as thick as the lines of the outline icons next to it (Ionicons draw 32/512 of their size: about 1.4 at 23) */
+const ICON_LINE = 1.4;
 const below = (bottom: number) => Math.max(bottom, 14);
 
 /** room to leave at the bottom of each tab's page, so the pill never covers the last item */
@@ -66,7 +68,7 @@ function Pill({ active, names, onPick, alwaysPick }: { active: string | null; na
             style={[st.item, on && st.itemOn]} accessibilityRole="tab" accessibilityState={{ selected: on }}
             accessibilityLabel={name === 'list' && count ? `${t.label}, ${count} recipe${count === 1 ? '' : 's'}` : t.label}>
             <View style={st.icon}>
-              {name === 'profile' ? <Avatar size={25} uri={account?.photo} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
+              {name === 'profile' ? <Avatar size={25} line={ICON_LINE} uri={account?.photo} color={on ? C.ink : C.barInk} bg={on ? C.cream : 'transparent'} />
                 : <Ionicons name={on ? t.on : t.icon} size={23} color={on ? C.ink : C.barInk} />}
               {name === 'list' && count ? <View style={st.badge}><Text style={st.badgeText}>{count > 99 ? '99+' : count}</Text></View> : null}
             </View>
@@ -86,6 +88,6 @@ const st = StyleSheet.create({
   icon: { height: 26, justifyContent: 'center', alignItems: 'center' },   // same height for the icons and the profile picture, so the labels line up
   itemOn: { backgroundColor: C.lime, borderWidth: 2, borderColor: C.ink },
   label: { fontFamily: F.semi, fontSize: 10, lineHeight: 13 },
-  badge: { position: 'absolute', top: -6, right: -12, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: C.coral, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: -6, right: -12, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: C.coral, borderWidth: ICON_LINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: F.semi, fontSize: 10.5, lineHeight: 13, color: C.ink },
 });

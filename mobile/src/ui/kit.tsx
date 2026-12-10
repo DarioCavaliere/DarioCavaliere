@@ -85,8 +85,8 @@ export const shareRecipe = (r: Recipe) => Share.share({ message: `${r.title} on 
 type IconName = keyof typeof Ionicons.glyphMap;
 export const Icon = ({ name, size = 20, color = C.ink }: { name: IconName; size?: number; color?: string }) => <Ionicons name={name} size={size} color={color} />;
 /** the round profile picture: the person's photo once accounts exist, a person outline until then */
-export function Avatar({ size = 28, uri, color = C.ink, bg = 'transparent' }: { size?: number; uri?: string | null; color?: string; bg?: string }) {
-  const box = { width: size, height: size, borderRadius: size / 2, borderWidth: size > 40 ? LINE : 1.8, borderColor: color, backgroundColor: bg, overflow: 'hidden' as const, alignItems: 'center' as const, justifyContent: 'center' as const };
+export function Avatar({ size = 28, uri, color = C.ink, bg = 'transparent', line }: { size?: number; uri?: string | null; color?: string; bg?: string; line?: number }) {
+  const box = { width: size, height: size, borderRadius: size / 2, borderWidth: line ?? (size > 40 ? LINE : 1.8), borderColor: color, backgroundColor: bg, overflow: 'hidden' as const, alignItems: 'center' as const, justifyContent: 'center' as const };
   return <View style={box}>
     {uri ? <Image source={{ uri }} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel="Your profile picture" />
       : <Ionicons name="person" size={size * 0.56} color={color} style={{ marginTop: size * 0.16 }} />}
