@@ -16,7 +16,7 @@ import { C, F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 150, fade: true });   // hands over to the animated splash, which looks identical
-const SPLASH_MIN = 1000;   // keep the still logo up at least this long (ms) before it bounces away
+const SPLASH_MIN = 800;   // keep the still logo up at least this long (ms) before the hat starts bouncing
 const started = Date.now();
 
 /* tapping a "new recipe" notification opens that recipe (or the home screen, when several were added) */
