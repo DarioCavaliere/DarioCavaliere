@@ -7,15 +7,16 @@ import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NOTIFY_SUPPORTED } from '@/lib/notify';   // also defines the background check, so iOS can run it while the app is closed
 import { AppProvider } from '@/lib/store';
 import { ModeProvider, useMode } from '@/ui/mode';
+import { AnimatedSplash } from '@/ui/splash';
 import { C, F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
-SplashScreen.setOptions({ duration: 500, fade: true });   // the Daddolo logo fades into the home screen (iPhone)
-const SPLASH_MIN = 1500;   // keep the logo up at least this long (ms), even when the app is ready sooner
+SplashScreen.setOptions({ duration: 150, fade: true });   // hands over to the animated splash, which looks identical
+const SPLASH_MIN = 1000;   // keep the still logo up at least this long (ms) before it bounces away
 const started = Date.now();
 
 /* tapping a "new recipe" notification opens that recipe (or the home screen, when several were added) */
@@ -37,11 +38,12 @@ function Root() {
   const [fontsLoaded, fontError] = useFonts({ Unbounded_700Bold, Unbounded_800ExtraBold, Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, JetBrainsMono_400Regular, Modak_400Regular });
   const { dark, ready } = useMode();
   const go = (fontsLoaded || !!fontError) && ready;
-  useEffect(() => {
-    if (!go) return;
-    const t = setTimeout(() => { SplashScreen.hideAsync(); }, Math.max(0, SPLASH_MIN - (Date.now() - started)));
-    return () => clearTimeout(t);
-  }, [go]);
+  const [anim, setAnim] = useState<'wait' | 'play' | 'done'>('wait');
+  // the animated splash is drawn: drop the native one and start bouncing once the minimum time is up
+  const shown = useCallback(() => {
+    setTimeout(() => { SplashScreen.hideAsync().catch(() => {}).finally(() => setAnim('play')); }, Math.max(0, SPLASH_MIN - (Date.now() - started)));
+  }, []);
+  const done = useCallback(() => setAnim('done'), []);
   if (!go) return null;
   return (
     <AppProvider>
@@ -60,6 +62,7 @@ function Root() {
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
       {NOTIFY_SUPPORTED ? <OpenFromNotification /> : null}
+      {anim !== 'done' ? <AnimatedSplash dark={dark} start={anim === 'play'} onShown={shown} onDone={done} /> : null}
     </AppProvider>
   );
 }
