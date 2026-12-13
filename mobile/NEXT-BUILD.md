@@ -1,0 +1,22 @@
+# App 1.0.2: changes for the next build
+
+Expo builds for December are used up, so build after **1 January 2027**.
+1.0.1 (build 18, the bouncing-hat splash) is already submitted to Apple.
+
+## Code changes (need a new build)
+
+- [ ] **Splash: no light-to-dark jump.**
+  - **Problem:** iOS draws the launch screen before the app runs, so it can only follow the iPhone's light/dark setting. The animated splash follows the app's own choice (moon or sun button, saved in `src/ui/mode.tsx`). When the two differ, the splash starts in one colour and jumps to the other.
+  - **Fix:** in `src/ui/splash.tsx` and `src/app/_layout.tsx`, colour the animated splash with the iPhone's setting (`useColorScheme()`), not the app's choice. Home then fades in underneath in the app's colours.
+- [ ] **"Add your recipe" (optional).** Add a link in the app that opens the form on daddolo.com (`#share`). The app has no way to add a recipe yet. Decide whether to add it before the build.
+- [ ] Set `version` in `app.json` to **1.0.2**.
+
+## App Store Connect (no build needed, but goes in with 1.0.2)
+
+- [ ] **Subtitle:** `Dinner ideas for every mood` (27/30 characters).
+- [ ] **Keywords:** don't repeat words that are already in the name or subtitle (daddolo, dinner, ideas, food, every, mood). Use the space for others, such as recipes, recipe, meal planner, shopping list, grocery, italian, healthy, quick, easy, cook, pasta, vegan.
+- [ ] **What's New:** for example "Smoother start screen in dark mode, plus small improvements."
+
+## Known issue until 1.0.2 is live
+
+When the app's light/dark choice differs from the iPhone's, the start screen briefly shows the iPhone's colour before switching.
