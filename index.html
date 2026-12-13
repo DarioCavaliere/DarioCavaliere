@@ -957,6 +957,23 @@ footer{color:var(--ink)}
   .p-box .meal-chip{padding-left:11px}
   .p-box .meal-chip > svg:first-child{width:20px;height:20px}
 }
+/* "Daddolo is on iPhone": a card under the mood picker and a line in the menu. Hidden on Android (iPhone app only for now) */
+.app-card{display:flex;align-items:center;gap:28px;margin-top:20px;background:#d8f26e;color:#161616;border:var(--b-line,2.5px solid #161616);border-radius:36px;padding:22px 40px 0;min-height:190px;overflow:hidden}
+.app-card .app-ph{flex:none;align-self:flex-start;width:118px;background:#161616;border-radius:22px 22px 0 0;padding:4px 4px 0}
+.app-card .app-ph span{display:block;position:relative;border-radius:18px 18px 0 0;overflow:hidden;background:#a48cf4;padding-top:16px;height:164px}
+.app-card .app-ph span::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:34px;height:9px;border-radius:9px;background:#000}
+.app-card .app-ph img{display:block;width:100%;height:auto}
+.app-card .app-txt{flex:1;min-width:0;padding-bottom:22px}
+.app-card h2{font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2.4vw,1.75rem);letter-spacing:-.02em;margin:0 0 6px;color:#161616}
+.app-card p{margin:0;line-height:1.5;color:#161616}
+.app-badge{flex:none;display:block;margin:0 8px 22px 0;border-radius:9px}
+.app-badge img{display:block;height:56px;width:auto}
+.app-badge:focus-visible{outline:3px solid #161616;outline-offset:3px}
+@media (max-width:700px){.app-card{flex-wrap:wrap;gap:16px;padding:24px;min-height:0}.app-card .app-ph{display:none}.app-card .app-txt{padding:0;flex-basis:100%}.app-badge{margin:0}.app-badge img{height:52px}}
+.m-app{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f6b2ef;color:#161616;border-radius:18px;padding:12px 14px;text-decoration:none}
+.m-app b{display:block;font-size:.95rem}.m-app small{display:block;font-size:.8rem;opacity:.85}
+.m-app img{height:38px;width:auto;flex:none}
+:root.is-android .app-card,:root.is-android .m-app-sec{display:none}
 </style>
 
 <section class="hero" id="hero" aria-label="Featured dishes" hidden>
@@ -2413,6 +2430,7 @@ function renderHome(){
       <div class="top-side">${timerTileHTML()}${dishOfDayHTML()}</div>
     </section>
     <section id="comboResults" class="mood-results combo-results"></section>
+    ${appCardHTML()}
     ${pickedHTML()}
     ${kitHomeHTML()}
     <div class="section-h"><h3>Chef's picks</h3><span>A fresh mix from every kitchen on each visit</span></div>
@@ -3151,6 +3169,11 @@ function rememberSearch(q){
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-fav]"); if (b){ e.preventDefault(); toggleFav(b.dataset.fav); } });
 
+/* the iPhone app on the App Store (Android visitors don't see these: there's no Android app yet) */
+const APP_URL = "https://apps.apple.com/app/daddolo/id6845081588";
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("is-android");
+const APP_BADGE = `<img src="/img/app/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">`;
+const appCardHTML = () => `<section class="app-card" aria-labelledby="appCardH"><span class="app-ph" aria-hidden="true"><span><img src="/img/app/app-home.webp" alt="" width="300" height="652" loading="lazy"></span></span><div class="app-txt"><h2 id="appCardH">Daddolo is on iPhone</h2><p>Your moods, recipes, planner and shopping list, in your pocket. Free, no ads.</p></div><a class="app-badge" href="${APP_URL}" target="_blank" rel="noopener">${APP_BADGE}</a></section>`;
 const menuBtn = document.getElementById("menuBtn"), menuPanel = document.getElementById("menuPanel");
 function renderMenu(){
   if (!menuPanel) return;
@@ -3159,6 +3182,7 @@ function renderMenu(){
     ? `<div class="m-acct"><img src="${esc(me.avatarUrl)}" alt="Your profile photo" width="40" height="40"><div><b>${esc(me.name || "Signed in")}</b><small>Signed in with your Claude account. Your favourites follow you to other devices.</small></div></div>`
     : `<div class="m-acct"><span class="m-avatar">${ICON.user}</span><div><b>${window.DADO_PUBLIC ? "Your kitchen" : "Browsing as a guest"}</b><small>${window.DADO_PUBLIC ? "Favourites, your shopping list and your ingredients are saved in this browser." : "Sign in to Claude to log in here. Until then, favourites are saved in this browser only."}</small></div></div>`);
   menuPanel.innerHTML = `
+    <section class="m-sec m-app-sec"><a class="m-app" href="${APP_URL}" target="_blank" rel="noopener"><span><b>Get the iPhone app</b><small>Free on the App Store</small></span><img src="/img/app/app-store-badge.svg" alt="" width="114" height="38"></a></section>
     <section class="m-sec"><h2 class="m-h">Account</h2>${acct}</section>
     <section class="m-sec"><div class="m-row"><h2 class="m-h">Favourites</h2><span class="m-count">${favList.length}</span></div>
       ${favList.length ? `<ul class="m-list">${favList.slice(0, 6).map(r => `<li><a href="${recipeHref(r)}">${dishArt(r, "m-thumb")}<span>${esc(r.title)}</span></a></li>`).join("")}</ul><a class="m-more" href="#saved">${favList.length > 6 ? `See all ${favList.length} favourites` : "Open favourites"}</a>` : `<p class="m-empty">Tap the heart on any recipe to save it here.</p>`}

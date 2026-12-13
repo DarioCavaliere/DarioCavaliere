@@ -81,6 +81,7 @@ ${moveScript()}${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" 
 <link rel="canonical" href="${esc(abs(url))}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#a48cf4">
+<meta name="apple-itunes-app" content="app-id=6845081588">
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
 <meta property="og:locale" content="${esc(cfg.locale)}">
 <meta property="og:type" content="${type}">
@@ -380,6 +381,8 @@ write("recipes/index.html", recipesIndex());
 mkdirSync(path.join(DIST, "assets/food"), { recursive: true });
 for (const f of readdirSync(path.join(ROOT, "assets/food"))) if (f.endsWith(".webp")) copyFileSync(path.join(ROOT, "assets/food", f), path.join(DIST, "assets/food", f));
 for (const f of ["site.css"]) write(`css/${f}`, readFileSync(path.join(SITE, "src", f)));
+mkdirSync(path.join(DIST, "img/app"), { recursive: true });   // App Store badge and app screenshot for the "Daddolo is on iPhone" card
+for (const f of readdirSync(path.join(ROOT, "assets/app"))) copyFileSync(path.join(ROOT, "assets/app", f), path.join(DIST, "img/app", f));
 mkdirSync(path.join(DIST, "img/allergens"), { recursive: true });
 for (const k of Object.values(ALG)) copyFileSync(path.join(ROOT, "assets/allergens", k + ".png"), path.join(DIST, "img/allergens", k + ".png"));
 for (const f of readdirSync(path.join(SITE, "src/fonts"))) write(`fonts/${f}`, readFileSync(path.join(SITE, "src/fonts", f)));
