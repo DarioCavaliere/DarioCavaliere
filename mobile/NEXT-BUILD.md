@@ -8,7 +8,12 @@ Expo builds for December are used up, so build after **1 January 2027**.
 - [ ] **Splash: no light-to-dark jump.**
   - **Problem:** iOS draws the launch screen before the app runs, so it can only follow the iPhone's light/dark setting. The animated splash follows the app's own choice (moon or sun button, saved in `src/ui/mode.tsx`). When the two differ, the splash starts in one colour and jumps to the other.
   - **Fix:** in `src/ui/splash.tsx` and `src/app/_layout.tsx`, colour the animated splash with the iPhone's setting (`useColorScheme()`), not the app's choice. Home then fades in underneath in the app's colours.
-- [ ] **"Add your recipe" (optional).** Add a link in the app that opens the form on daddolo.com (`#share`). The app has no way to add a recipe yet. Decide whether to add it before the build.
+- [ ] **"Add your recipe" button (decided: option A).**
+  - **What:** a round lime (#D8F26E) button with a "+" icon, at the top of Home, just left of the moon/sun button.
+  - **Look:** same size and dark outline as the moon/sun button, with a small gap between them. Lime in both light and dark mode.
+  - **Tap:** opens the "Add your recipe" form on daddolo.com (`https://www.daddolo.com/#share`).
+  - **VoiceOver label:** "Add your recipe".
+  - **No photo or camera in the app for now**, so no new permissions are needed.
 - [ ] Set `version` in `app.json` to **1.0.2**.
 
 ## App Store Connect (no build needed, but goes in with 1.0.2)
