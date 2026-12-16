@@ -4255,6 +4255,60 @@
   "healthy": 0
  },
  {
+  "id": "r-mezze-cavolfiore-zafferano",
+  "slug": "",
+  "title": "Mezze maniche con crema di cavolfiore e zafferano, zucchine e mandorle",
+  "summary": "Pasta in a creamy yellow cauliflower and saffron sauce, with golden courgettes, pecorino romano and chopped almonds for crunch.",
+  "category": "Mains",
+  "course": "Primi",
+  "kitchen": "Italian",
+  "kitchenKey": "italian",
+  "time": 35,
+  "serves": 2,
+  "kcal": 660,
+  "diet": "",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Nuts",
+   "Sulphites"
+  ],
+  "ingredients": [
+   "200 g mezze maniche",
+   "1 cauliflower",
+   "7–8 saffron threads",
+   "2 courgettes",
+   "40 g almonds",
+   "40 g pecorino romano, grated, plus extra to serve",
+   "1 garlic clove",
+   "Extra virgin olive oil, to taste",
+   "Salt, to taste",
+   "Black pepper, to taste",
+   "A splash of white wine (optional)"
+  ],
+  "steps": [
+   "Cut the cauliflower into pieces and boil it for 7–8 minutes, until soft. Keep the cooking water.",
+   "Meanwhile, cut the courgettes into small cubes. Roughly chop the almonds into pieces of different sizes, so you get more than one texture.",
+   "Put the soft cauliflower in a blender with a little olive oil and some pepper, and blend until smooth. Add the saffron and keep blending until you have a creamy yellow sauce.",
+   "Bring the cauliflower water back to the boil, add a little salt and cook the pasta until 2 minutes before the cooking time on the packet.",
+   "Meanwhile, fry the courgettes in a pan with a little olive oil, the garlic clove and some pepper for 6–7 minutes, or until golden outside. If you like, deglaze with a splash of white wine, but it isn't necessary.",
+   "Drain the pasta and tip it into the pan with the courgettes. Let it finish cooking there for the last 2 minutes.",
+   "Turn off the heat. Add the saffron cauliflower cream and the 40 g of pecorino romano, and stir well until creamy.",
+   "Serve hot, topped with as much extra pecorino as you like, black pepper and the almonds for some crunch. For extra flavour, toast the almonds in a dry pan first."
+  ],
+  "keep": "Keep it in an airtight container in the fridge for up to 2 days. Reheat it in a pan with a splash of water to loosen the sauce, or let it come to room temperature if it's an oil-based dish.",
+  "photo": true,
+  "tags": [
+   "cosy",
+   "lunch",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0
+ },
+ {
   "id": "r-risotto-arancia",
   "slug": "",
   "title": "Risotto al burro con arancia, Parmigiano e bottarga",
