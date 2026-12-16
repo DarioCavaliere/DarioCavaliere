@@ -14,13 +14,18 @@ Expo builds for December are used up, so build after **1 January 2027**.
   - **Tap:** opens the "Add your recipe" form on daddolo.com (`https://www.daddolo.com/#share`).
   - **VoiceOver label:** "Add your recipe".
   - **No photo or camera in the app for now**, so no new permissions are needed.
+- [ ] **"New recipes" section on Home, like the website.**
+  - **What:** when nothing is chosen yet (no mood, meal type, diet, kitchen or time/calorie filter), Home shows a "New recipes" section with the **3 newest recipes**, and a **"Show all [number]"** pill underneath that opens the full list. The number comes from the recipe list itself, never typed in.
+  - **When options are chosen:** the matching recipes replace the new ones, as now. Clearing the choices brings the 3 new ones back.
+  - **Where "newest" comes from:** on the website it's the `ADDED` list in `index.html` (recipe id and date, newest first). Add that order to the app feed so the app doesn't need a new build for each new recipe: for example, give each recipe an `added` date in `site/tools/export-recipes.mjs` and in the feed written by `site/tools/build.mjs`. Then the app sorts by it, newest first. Recipes without a date go last.
+  - **Also in the website zip:** the feed change needs a website build and upload too, before or together with the app release.
 - [ ] Set `version` in `app.json` to **1.0.2**.
 
 ## App Store Connect (no build needed, but goes in with 1.0.2)
 
 - [ ] **Subtitle:** `Dinner ideas for every mood` (27/30 characters).
 - [ ] **Keywords:** don't repeat words that are already in the name or subtitle (daddolo, dinner, ideas, food, every, mood). Use the space for others, such as recipes, recipe, meal planner, shopping list, grocery, italian, healthy, quick, easy, cook, pasta, vegan.
-- [ ] **What's New:** for example "Smoother start screen in dark mode, plus small improvements."
+- [ ] **What's New:** for example "See the newest recipes on Home, add your own recipe from the + button, and a smoother start screen in dark mode."
 
 ## Known issue until 1.0.2 is live
 
