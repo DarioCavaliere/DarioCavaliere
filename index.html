@@ -2539,6 +2539,18 @@ const dialShort = () => { const p = []; if (dialOn("time") && !dialAny("time")) 
 function placeDotd(active){
   document.body.classList.toggle("dotd-moved", active);
 }
+/* Newest recipes, shown under the three boxes until a choice is made. When you add a recipe, add its id and date at the top. */
+const ADDED = {
+  "r-mezze-cavolfiore-zafferano":"2026-12-16",
+  "h-tamago-sando":"2026-12-05", "r-carbonara-zucchine":"2026-12-05", "r-burrata-avocado":"2026-12-05",
+  "r-focaccia-rosmarino":"2026-12-05", "r-peperoni-ripieni":"2026-12-05", "r-peperoni-menta":"2026-12-05",
+  "x-apple-cake":"2026-11-28"
+};
+const ADDED_ORDER = Object.keys(ADDED);
+function recentRecipes(n){
+  const all = allRecipes(), rank = id => { const i = ADDED_ORDER.indexOf(id); return i < 0 ? 1e6 : i; };
+  return all.map((r, i) => [r, i]).sort((a, b) => rank(a[0].id) - rank(b[0].id) || b[1] - a[1]).slice(0, n).map(x => x[0]);
+}
 function paintDialResults(){
   ["time", "kcal"].forEach(k => { const w = document.getElementById("wrap-" + k); if (w) w.toggleAttribute("data-off", !dialOn(k)); });
   document.querySelectorAll(".seg [data-mode]").forEach(b => b.setAttribute("aria-checked", b.dataset.mode === state.dialMode));
@@ -2559,6 +2571,13 @@ function paintDialResults(){
       : `<b>${n}</b> dish${n === 1 ? "" : "es"} · ${esc(dialShort())}`;
     if (count){ count.className = "mood-count mood-hint"; count.innerHTML = TIP_HTML; }
     if (!box) return;
+    if (!dialShort() && state.dialMode !== "none" && !state.timeAll){
+      // nothing chosen yet: the newest recipes, with "Show all" underneath
+      box.innerHTML = `<div class="section-h"><h3>New recipes</h3><span>The latest dishes on Daddolo</span></div><div class="grid">${recentRecipes(3).map(cardHTML).join("")}</div>
+        <div class="look-actions"><button class="btn" type="button" id="timeAll">Show all ${n}</button></div>`;
+      document.getElementById("timeAll").onclick = () => { state.timeAll = true; paintDialResults(); };
+      return;
+    }
     const shown = state.timeAll ? list : list.slice(0, 6);
     box.innerHTML = n ? `<div class="grid">${shown.map(cardHTML).join("")}</div>
       ${n > 6 ? `<div class="look-actions"><button class="btn" type="button" id="timeAll">${state.timeAll ? "Show fewer" : `Show all ${n}`}</button></div>` : ""}` : "";
