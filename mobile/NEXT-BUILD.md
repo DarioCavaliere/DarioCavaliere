@@ -19,6 +19,11 @@ Expo builds for December are used up, so build after **1 January 2027**.
   - **When options are chosen:** the matching recipes replace the new ones, as now. Clearing the choices brings the 3 new ones back.
   - **Where "newest" comes from:** on the website it's the `ADDED` list in `index.html` (recipe id and date, newest first). Add that order to the app feed so the app doesn't need a new build for each new recipe: for example, give each recipe an `added` date in `site/tools/export-recipes.mjs` and in the feed written by `site/tools/build.mjs`. Then the app sorts by it, newest first. Recipes without a date go last.
   - **Also in the website zip:** the feed change needs a website build and upload too, before or together with the app release.
+- [ ] **Slogan in night on purple (contrast).**
+  - **Why:** "Food for every mood" under the Home logo takes the logo's colour. On the purple light background, lime is 2.2 : 1 and pink 1.6 : 1, too faint to read. Night #1F1A33 on purple is 6.1 : 1.
+  - **Change:** in `mobile/src/app/(tabs)/index.tsx`, `Brand`: the slogan colour becomes `dark ? INK[n] : '#1F1A33'` (now `INK[n]`). The logo keeps its random colour. Update the comment above `LOGOS` to match.
+  - **Dark mode stays as it is:** purple, lime and pink on night all pass (6.1, 13.4 and 10.0 : 1).
+  - **Same as the website and the brand guidelines** (page 5, logo with slogan), both already changed.
 - [ ] Set `version` in `app.json` to **1.0.2**.
 
 ## App Store Connect (no build needed, but goes in with 1.0.2)

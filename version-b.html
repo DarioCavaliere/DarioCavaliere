@@ -983,7 +983,8 @@ footer{color:var(--ink)}
    logo: a different colour on every load, picked at random. Light mode: navy, lime or pink. Dark mode: purple, lime or pink.
    Purple would disappear on the purple light background, navy on the dark one. Both modes share one slot,
    so switching themes only swaps navy for purple and leaves lime and pink as they are.
-   The slogan takes the colour of the "Daddolo" lettering. */
+   The slogan takes the colour of the "Daddolo" lettering in dark mode. On the purple light background it is always
+   night #1F1A33: lime and pink text on purple is too faint to read (brand guidelines, logo with slogan). */
 (() => {
   const img = document.querySelector(".brand .logo"), root = document.documentElement;
   if (!img) return;
@@ -996,7 +997,7 @@ footer{color:var(--ink)}
   do { slot = Math.floor(Math.random() * LIGHT.length); } while (slot === last);
   try { localStorage.setItem("dado-logo", String(slot)); } catch {}
   const dark = () => (root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
-  const paint = () => { const n = String((dark() ? DARK : LIGHT)[slot]); if (img.dataset.art !== n){ img.src = ART[n]; img.dataset.art = n; } if (slogan) slogan.style.color = INK[n]; };
+  const paint = () => { const n = String((dark() ? DARK : LIGHT)[slot]); if (img.dataset.art !== n){ img.src = ART[n]; img.dataset.art = n; } if (slogan) slogan.style.color = dark() ? INK[n] : "#1F1A33"; };
   paint();
   new MutationObserver(paint).observe(root, {attributes: true, attributeFilter: ["data-theme"]});
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
