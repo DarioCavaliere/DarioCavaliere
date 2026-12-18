@@ -91,6 +91,58 @@
   "healthy": 0
  },
  {
+  "id": "h-onigiri",
+  "slug": "",
+  "title": "Onigiri (Japanese rice balls)",
+  "summary": "Warm, plain Japanese short-grain rice shaped with salted, wet hands around a savoury filling and wrapped in nori. Use plain steamed rice, never vinegared sushi rice. Makes 6 to 8.",
+  "category": "Mains",
+  "course": "",
+  "kitchen": "Japanese",
+  "kitchenKey": "japanese",
+  "time": 45,
+  "serves": 4,
+  "kcal": 320,
+  "diet": "",
+  "vegetarian": false,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Egg",
+   "Soy",
+   "Fish",
+   "Sesame"
+  ],
+  "ingredients": [
+   "360 g (2 cups) Japanese short-grain rice, like Koshihikari, uncooked",
+   "650 ml (about 2 3/4 cups) water, or as your rice cooker says",
+   "1/2 tsp kosher salt (Diamond Crystal), or half that amount of table salt",
+   "A small bowl of water, for your hands",
+   "Nori, 2 to 3 sheets, cut into strips or rectangles",
+   "Furikake or toasted sesame seeds, optional",
+   "Filling, pick one: tuna mayo (well-drained canned tuna mixed with Kewpie mayonnaise and a splash of soy sauce or ponzu)",
+   "Or salted salmon: a baked or pan-seared salmon fillet, flaked",
+   "Or umeboshi: seedless Japanese pickled plum, lightly mashed",
+   "Or shio kombu (salted kelp strips) or okaka (bonito flakes stirred with soy sauce)"
+  ],
+  "steps": [
+   "Cook the rice: rinse it until the water runs clear, then cook it with the water, or as your rice cooker says.",
+   "Prep your station: keep the cooked rice covered and warm. Let it cool slightly so it's manageable, while it's still gently steaming. Set out your fillings, a bowl of water and the salt.",
+   "Salt your palms: dip your hands in the water, shake off the excess and rub a pinch of salt between your palms. Wet hands stop the rice from sticking.",
+   "Stuff the centre: scoop a handful of rice, press a small dent in the middle and add a modest spoonful of filling; too much makes it burst. Top with a bit more rice to seal. If you use tuna mayo, drain the tuna well so it doesn't split the rice.",
+   "Shape into a triangle: cup both hands and gently press and turn the rice into a triangle, firm enough to hold but light enough that the grains stay tender. For packed lunches, shape it inside cling film or a lined onigiri mould.",
+   "Wrap and serve: wrap a strip of nori around the base. For crisp seaweed, keep the nori separate and tuck it on right before eating."
+  ],
+  "keep": "Onigiri are best eaten the day they’re made. Wrap each one in cling film; the fridge hardens the rice, so eat them within a day. Keep the nori separate until you eat them so it stays crisp.",
+  "photo": true,
+  "tags": [
+   "cosy",
+   "hungry",
+   "lunch",
+   "dinner"
+  ],
+  "healthy": 0
+ },
+ {
   "id": "h-shakshuka",
   "slug": "",
   "title": "Shakshuka",
