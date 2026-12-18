@@ -1,4 +1,4 @@
-// Homepage share image (Reddit, WhatsApp, Facebook…): 1200x630, drawn with the app's own mood chips and colours.
+// Homepage share image (Reddit, WhatsApp, Facebook…): 1200x630, the mood chips on the Italian watercolour illustration (no recipe count: it keeps growing).
 // Usage: node site/tools/make-share.js <dist-folder>   (uses the pre-installed Playwright/Chromium)
 const path = require("path"), fs = require("fs");
 const { chromium } = require("playwright");
@@ -10,50 +10,35 @@ const url = f => "file://" + path.join(ROOT, f);
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await p.goto(url("index.html")); await p.waitForTimeout(1200);
-  const count = JSON.parse(fs.readFileSync(path.join(ROOT, "site/.pins.json"), "utf8")).length;
-  await p.evaluate(({ F, count, logo, photos }) => {
+  await p.evaluate(({ F, logo, art }) => {
     const moods = document.querySelector("#moods .mood-chips:not(.meal-chips):not(.kitchen-chips)").outerHTML;
-    const kitchens = document.querySelector("#moods .kitchen-chips").outerHTML;
     document.documentElement.setAttribute("data-theme", "light");
     document.body.innerHTML = `
 <style>
 @font-face{font-family:"Modak";src:url("${F}/Modak-Regular.ttf")}
 @font-face{font-family:"Unbounded";src:url("${F}/Unbounded[wght].ttf");font-weight:100 900}
 @font-face{font-family:"Poppins";src:url("${F}/Poppins-Regular.ttf");font-weight:400}
+@font-face{font-family:"Poppins";src:url("${F}/Poppins-Medium.ttf");font-weight:500}
 @font-face{font-family:"Poppins";src:url("${F}/Poppins-SemiBold.ttf");font-weight:600}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#a48cf4!important;opacity:1!important}
-.share{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:34px 40px;font-family:Poppins,sans-serif;color:#161616}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.sb{display:flex;flex-direction:column;align-items:center;color:#d8f26e;font-size:21px;font-weight:400;line-height:1.1}
-.sb img{height:92px;margin-bottom:2px}
-.right{display:flex;align-items:center;gap:18px}
-.cnt{font:600 22px Poppins;color:#161616}.cnt b{font:800 30px Unbounded;margin-right:6px;vertical-align:-3px}
-.pill{background:#d8f26e;border:3px solid #161616;border-radius:999px;padding:12px 28px;font:600 26px Poppins;box-shadow:4px 4px 0 #161616}
-.card{position:relative;background:#ffc27a;border:3px solid #161616;border-radius:44px;padding:34px 40px 38px;height:404px;box-sizing:border-box;overflow:hidden}
-h1{font:800 46px/1.08 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 22px;max-width:700px}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#faf5f0!important;opacity:1!important}
+.share{position:relative;width:1200px;height:630px;font-family:Poppins,sans-serif;color:#1f1a33}
+.bgart{position:absolute;left:0;bottom:-80px;width:1200px;height:auto;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none}
+.sb{position:absolute;left:44px;top:34px;display:flex;flex-direction:column;align-items:center;font-size:19px;font-weight:500;line-height:1.1}
+.sb img{height:70px;margin-bottom:3px}
+.pill{position:absolute;right:44px;top:44px;background:#d8f26e;border:3px solid #1f1a33;border-radius:999px;padding:10px 26px;font:600 24px Poppins}
+.mid{position:absolute;left:0;right:0;top:150px;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:800 44px/1.1 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 24px;max-width:640px}
 .hi{font-family:Modak,sans-serif;font-weight:400;font-size:1.32em;line-height:.8;color:#d6609a;letter-spacing:.01em}
-.mood-chips{display:flex;flex-wrap:wrap;gap:9px;max-width:740px;margin-bottom:12px}
-.mchip{font-size:18px!important;pointer-events:none}
-.kitchen-chips .mchip{padding:8px 16px!important}
-.plates{position:absolute;right:-40px;top:26px;width:380px;height:380px}
-.plates img{position:absolute;border-radius:50%;border:4px solid #161616;object-fit:cover;background:#fffdf8}
-.count{position:absolute;right:44px;bottom:34px;background:#fffdf8;border:3px solid #161616;border-radius:22px;padding:8px 18px;font:600 20px Poppins;transform:rotate(-3deg)}
-.count b{font:800 30px Unbounded;margin-right:6px;vertical-align:-2px}
+.mood-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:600px}
+.mchip{font-size:17px!important;pointer-events:none;background:#fffdf8!important}
 </style>
 <div class="share">
-  <div class="top"><div class="sb"><img src="${logo}" alt=""><span>Food for every mood</span></div><div class="right"><span class="cnt"><b>${count}</b>recipes · 7 kitchens</span><div class="pill">daddolo.com</div></div></div>
-  <div class="card">
-    <h1><span class="hi">Ciao!</span> What are you in the mood for today?</h1>
-    ${moods}${kitchens}
-    <div class="plates">
-      <img src="${photos[0]}" style="width:230px;height:230px;left:150px;top:0">
-      <img src="${photos[1]}" style="width:190px;height:190px;left:20px;top:150px">
-      <img src="${photos[2]}" style="width:170px;height:170px;left:210px;top:205px">
-    </div>
-  </div>
+  <img class="bgart" src="${art}">
+  <div class="sb"><img src="${logo}" alt=""><span>Food for every mood</span></div>
+  <div class="pill">daddolo.com</div>
+  <div class="mid"><h1><span class="hi">Ciao!</span> What are you in the mood for today?</h1>${moods}</div>
 </div>`;
-  }, { F: "file://" + FONTS, count, logo: url("assets/logo-daddolo-lime.png"),
-       photos: ["i-cacio", "j-shoyu", "h-tiramisu"].map(id => url(`assets/food/${id}-original.jpg`)) });
+  }, { F: "file://" + FONTS, logo: url("assets/logo-daddolo-navy.png"), art: url("site/tools/card-art/share-italian.jpg") });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
   fs.mkdirSync(path.join(dist, "img/og"), { recursive: true });
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site/site.config.json"), "utf8"));
