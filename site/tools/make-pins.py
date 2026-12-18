@@ -142,7 +142,7 @@ def main():
     for r in recipes:
         src = os.path.join(ROOT, "assets", "food", f"{r['id']}-original.jpg")
         if not os.path.exists(src): continue
-        ps.style_card(r, ps.load(r["id"]), logo).save(os.path.join(cout, f"{r['slug']}.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
+        ps.style_illus(r, ps.load(r["id"])).save(os.path.join(cout, f"{r['slug']}.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
         row = next(x for x in rows if x["Link"].endswith(r["url"]))
         card_rows.append({**row, "Media URL": f"{SITE}/img/pins-card/{r['slug']}.jpg", "Title": (r["title"] + " – easy recipe card")[:100], "Publish date": ""})
     card_csv = os.path.join(ROOT, "site", "pins", "daddolo-recipe-cards.csv")

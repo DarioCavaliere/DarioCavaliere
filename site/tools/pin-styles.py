@@ -3,6 +3,7 @@
 
  "band":    photo on top, a bold coloured band with the dish name and facts, a close-up of the same photo below.
  "overlay": full-bleed photo with a cream card at the bottom (dish name, facts, website) and the logo on top.
+ "illus":   the recipe card (photo, title, steps, ingredients, tip) on the kitchen's watercolour illustration; used for img/pins-card.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
@@ -226,7 +227,92 @@ def style_card(r, photo, logo):
     d.text((W - M - 34 - uw + 25, fy + 17), url, font=pf, fill=INK)
     return im
 
-STYLES = {"band": style_band, "overlay": style_overlay, "card": style_card}
+ART = os.path.join(ROOT, "site", "tools", "card-art")
+ART_FOR = {"Italian": "italian", "Japanese": "japanese", "Mexican": "mexican", "Indian": "indian", "Middle Eastern": "middle-eastern"}
+def style_illus(r, photo, logo=None):
+    """Recipe card on the illustration style: the kitchen's watercolour band along the bottom (site/tools/card-art)."""
+    art = Image.open(os.path.join(ART, ART_FOR.get(r.get("kitchen") or "", "everyday") + ".jpg")).convert("RGB")
+    bg = art.getpixel((art.width // 2, 12))
+    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
+    fade = Image.linear_gradient("L").resize((art.width, 150))           # the band's top edge melts into the page
+    mask = Image.new("L", art.size, 255); mask.paste(fade, (0, 0))
+    ay = H - art.height; im.paste(art, ((W - art.width) // 2, ay), mask)
+    NIGHT = NAVY; M = 64
+    # photo, top left
+    px0, py0, pw, ph = M, 60, 430, 400
+    d.rounded_rectangle([px0 - 3, py0 - 3, px0 + pw + 2, py0 + ph + 2], 32, fill=NIGHT)
+    im.paste(ImageOps.fit(photo, (pw, ph), Image.LANCZOS, centering=(.5, .5)), (px0, py0), rounded((pw, ph), 30))
+    # title block, top right
+    tx0 = px0 + pw + 44; tw = W - M - tx0
+    ef = font("Poppins-SemiBold.ttf", 20); sp = " ".join(eyebrow(r).upper())
+    if d.textlength(sp, font=ef) > tw: sp = " ".join(eyebrow(r).upper().replace("EASY ", ""))
+    d.text((tx0, py0 + 14), ellipsize(d, sp, ef, tw), font=ef, fill=NIGHT)
+    m = re.match(r"^(.*?)\s*\((.+)\)\s*$", r["title"])
+    main, sub = (m.group(1), m.group(2)) if m and len(m.group(1)) <= 22 else (r["title"], "")
+    main = main.upper() if len(main) <= 22 else main
+    sf = font("Poppins-Medium.ttf", 26); sub_lines = wrap(d, sub, sf, tw)[:2] if sub else []
+    kc = [(fmt_time(r["time"]), ORANGE), (f"Serves {r['serves']}", LIME)] + ([(f"≈ {r['kcal']} kcal / serving", PINK)] if r.get("kcal") else [])
+    chip_h, chip_gap = 48, 12
+    chips_top = py0 + ph - len(kc) * chip_h - (len(kc) - 1) * chip_gap
+    room = chips_top - 18 - (py0 + 58) - len(sub_lines) * 34 - (8 if sub_lines else 0)
+    size = 74
+    while True:
+        tf = display(size); lines = wrap(d, main, tf, tw); lh = int(size * 1.06)
+        if (len(lines) * lh <= room and all(d.textlength(l, font=tf) <= tw for l in lines)) or size <= 26: break
+        size -= 2
+    y = py0 + 58
+    for ln in lines: d.text((tx0, y), ln, font=tf, fill=NIGHT); y += lh
+    y += 8
+    for ln in sub_lines: d.text((tx0, y), ln, font=sf, fill=NIGHT); y += 34
+    cf = font("Poppins-SemiBold.ttf", 24); y = chips_top
+    for label, fill in kc:
+        w = min(tw, d.textlength(label, font=cf) + 40)
+        d.rounded_rectangle([tx0, y, tx0 + w, y + chip_h], chip_h // 2, fill=fill, outline=NIGHT, width=3)
+        d.text((tx0 + 20, y + 8), label, font=cf, fill=NIGHT); y += chip_h + chip_gap
+    # tip box, fixed above the illustration
+    tipf = font("Poppins-Regular.ttf", 23); tbf = font("Unbounded[wght].ttf", 21, b"Bold")
+    tip = wrap(d, short_tip(r), tipf, W - 2 * M - 130)[:2]
+    ty1 = 1022; ty0 = ty1 - (28 + len(tip) * 32)
+    d.rounded_rectangle([M, ty0, W - M, ty1], 22, fill=SKY, outline=NIGHT, width=3)
+    d.text((M + 24, ty0 + 17), "TIP", font=tbf, fill=NIGHT)
+    for k, ln in enumerate(tip): d.text((M + 96, ty0 + 13 + k * 32), ln, font=tipf, fill=NIGHT)
+    # two columns: how to make it, ingredients
+    cy = py0 + ph + 44; colw = (W - 2 * M - 40) // 2; lx, rx = M, M + colw + 40
+    hf = font("Unbounded[wght].ttf", 24, b"Bold")
+    for x, text, fill in [(lx, "How to make it", LIME), (rx, "Ingredients", ORANGE)]:
+        w = d.textlength(text, font=hf) + 44
+        d.rounded_rectangle([x, cy, x + w, cy + 50], 25, fill=fill, outline=NIGHT, width=3); d.text((x + 22, cy + 9), text, font=hf, fill=NIGHT)
+    bf = font("Poppins-Regular.ttf", 23); nf = font("Poppins-SemiBold.ttf", 18); mf = font("Poppins-Medium.ttf", 20)
+    col_top, col_bot = cy + 74, ty0 - 20
+    steps = r.get("steps") or []; y = col_top; shown = 0
+    for i, st in enumerate(steps):
+        lines = fit_step(d, st, bf, colw - 48); need = len(lines) * 31 + 14
+        if y + need > col_bot - (30 if i < len(steps) - 1 else 0): break
+        d.ellipse([lx, y + 1, lx + 32, y + 33], fill=NIGHT); n = str(i + 1)
+        d.text((lx + 16 - d.textlength(n, font=nf) / 2, y + 5), n, font=nf, fill=bg)
+        for k, ln in enumerate(lines): d.text((lx + 46, y + k * 31), ln, font=bf, fill=NIGHT)
+        y += need; shown += 1
+    if shown < len(steps): d.text((lx + 46, y), f"+ {len(steps) - shown} more on daddolo.com", font=mf, fill=NIGHT)
+    ings = r.get("ing") or []; y = col_top; shown = 0
+    for i, ing in enumerate(ings):
+        if y + 38 > col_bot - (30 if i < len(ings) - 1 else 0): break
+        d.rounded_rectangle([rx, y + 4, rx + 24, y + 28], 6, outline=NIGHT, width=3)
+        txt = ing
+        if d.textlength(txt, font=bf) > colw - 38: txt = re.sub(r"\s*\([^)]*\)", "", txt)   # drop "(2 cups)", "(about 2)"…
+        if d.textlength(txt, font=bf) > colw - 38: txt = re.split(r",\s", txt)[0]              # …then "finely grated" and the like
+        d.text((rx + 38, y), ellipsize(d, txt, bf, colw - 38), font=bf, fill=NIGHT); y += 38; shown += 1
+    if shown < len(ings): d.text((rx + 38, y), f"+ {len(ings) - shown} more on daddolo.com", font=mf, fill=NIGHT)
+    # logo with slogan between the two food groups, website on the wave
+    lg = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-navy.png")).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg.thumbnail((210, 70), Image.LANCZOS)
+    tg = font("Poppins-Medium.ttf", 21); slogan = "Food for every mood"; tgw = d.textlength(slogan, font=tg)
+    ly = 1160; im.paste(lg, ((W - lg.width) // 2, ly), lg)
+    d.text(((W - tgw) / 2, ly + lg.height + 4), slogan, font=tg, fill=NIGHT)
+    pf = font("Poppins-SemiBold.ttf", 26); url = "Full recipe on daddolo.com"; uw = d.textlength(url, font=pf) + 60
+    d.rounded_rectangle([(W - uw) / 2, H - 104, (W + uw) / 2, H - 46], 29, fill=LIME, outline=NIGHT, width=3)
+    d.text(((W - d.textlength(url, font=pf)) / 2, H - 94), url, font=pf, fill=NIGHT)
+    return im
+
+STYLES = {"band": style_band, "overlay": style_overlay, "card": style_card, "illus": style_illus}
 
 def load(rid):
     return Image.open(os.path.join(ROOT, "assets", "food", f"{rid}-original.jpg")).convert("RGB")
