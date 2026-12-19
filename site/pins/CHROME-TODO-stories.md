@@ -21,20 +21,23 @@ The 4:5 feed posts are already being scheduled in another session. Don't create,
 
 ## Stories (Meta Business Suite)
 
-Each row of `instagram-stories.csv` has: Order, Story image file, Recipe, Date and Time. Each story goes out at 12:00 on the same day that its recipe's feed post goes out at 18:00.
+Each row of `instagram-stories.csv` has: Order, Story image file, Recipe, Date and Time.
+
+Stories only go on days with nothing else scheduled. The feed posts fill every day from 1 January to 10 June 2027, so the stories start on 11 June 2027, one a day at 18:00, until 18 November 2027.
 
 1. [ ] Open business.facebook.com and choose the Daddolo business. Go to Planner (or Content → Planner).
 2. [ ] Check which stories are already scheduled. Skip those rows.
-3. [ ] Find how far ahead the Planner lets you schedule. Only schedule rows whose date fits. Do the rest in a later session.
-4. [ ] For each row, in order:
+3. [ ] Find how far ahead the Planner lets you schedule. If it can't reach 11 June 2027 yet, stop and tell Dario the furthest date it allows; don't move the stories to earlier dates. Otherwise only schedule rows whose date fits, and do the rest in a later session.
+4. [ ] Before each story, check the Planner for that day. If a post or story is already there, don't schedule on that day: tell Dario, and carry on with the next row.
+5. [ ] For each row, in order:
    - [ ] Create story. Under "Post to", tick only the Daddolo **Instagram** account (untick Facebook).
    - [ ] Add the image from the "Story image file" column. Check it's the right recipe and that it fills the screen without cropping the text.
    - [ ] Don't add text, stickers or music. The card already says "Full recipe: link in bio".
-   - [ ] Schedule it for the "Date" at the "Time" (12:00, the account's time zone), and check it shows up in the Planner.
-5. [ ] After every 10 stories, check the Planner for duplicates or wrong days.
-6. [ ] Report back: the last story you scheduled, and the date to continue from.
+   - [ ] Schedule it for the "Date" at the "Time" (18:00, the account's time zone), and check it shows up in the Planner.
+6. [ ] After every 10 stories, check the Planner for duplicates or wrong days.
+7. [ ] Report back: the last story you scheduled, and the date to continue from.
 
 ## Notes
 
-- The dates run one story a day from 1 January to 10 June 2027. Dario can change the pace.
+- The dates run one story a day from 11 June to 18 November 2027, after the last feed post (10 June). Dario can change the pace.
 - The bio link should be https://www.daddolo.com.
