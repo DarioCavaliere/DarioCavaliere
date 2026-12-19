@@ -1,0 +1,40 @@
+# To-do for Claude in Chrome: schedule the Daddolo recipe stories on Instagram
+
+You are working in Chrome, signed in to Daddolo's Meta Business Suite. This job is Instagram **stories** only.
+
+The 4:5 feed posts are already being scheduled in another session. Don't create, edit or move any feed post. Don't touch Pinterest or Facebook.
+
+## Rules for the whole job
+
+- Only schedule stories. Don't publish anything right away, and don't delete or edit anything that's already live or scheduled.
+- Don't change account settings, ads or billing. Don't run promotions.
+- Don't follow, message or comment on other accounts.
+- Don't add any text to the stories. Never mention the total number of recipes. The count keeps growing.
+- Only use the image files listed in `instagram-stories.csv`.
+- If a page asks for a login, a code, a payment or anything unexpected, stop and ask Dario.
+- Before each schedule button, check that the date, time and account are right.
+- At the end, report what you scheduled (recipe, date, time) and anything that failed.
+
+## Before you start (Dario does this)
+
+- [ ] Give Claude in Chrome `instagram-stories.csv` and the folder of 9:16 story cards (`instagram-stories/`).
+
+## Stories (Meta Business Suite)
+
+Each row of `instagram-stories.csv` has: Order, Story image file, Recipe, Date and Time. Each story goes out at 12:00 on the same day that its recipe's feed post goes out at 18:00.
+
+1. [ ] Open business.facebook.com and choose the Daddolo business. Go to Planner (or Content → Planner).
+2. [ ] Check which stories are already scheduled. Skip those rows.
+3. [ ] Find how far ahead the Planner lets you schedule. Only schedule rows whose date fits. Do the rest in a later session.
+4. [ ] For each row, in order:
+   - [ ] Create story. Under "Post to", tick only the Daddolo **Instagram** account (untick Facebook).
+   - [ ] Add the image from the "Story image file" column. Check it's the right recipe and that it fills the screen without cropping the text.
+   - [ ] Don't add text, stickers or music. The card already says "Full recipe: link in bio".
+   - [ ] Schedule it for the "Date" at the "Time" (12:00, the account's time zone), and check it shows up in the Planner.
+5. [ ] After every 10 stories, check the Planner for duplicates or wrong days.
+6. [ ] Report back: the last story you scheduled, and the date to continue from.
+
+## Notes
+
+- The dates run one story a day from 1 January to 10 June 2027. Dario can change the pace.
+- The bio link should be https://www.daddolo.com.
