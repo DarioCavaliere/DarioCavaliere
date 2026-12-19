@@ -317,6 +317,54 @@ def style_instagram(r, photo, logo=None):
     """The same card at Instagram's 4:5 (1080x1350): drawn at 1000x1250 with a shorter photo, then scaled up."""
     return style_illus(r, photo, h=1250, ph=330, drop=105, chip_h=44, chip_gap=10).resize((1080, 1350), Image.LANCZOS)
 
+def style_story(r, photo, logo=None):
+    """Instagram story (9:16, 1080x1920): big photo, dish name, facts and "link in bio" on the kitchen's watercolour.
+    Drawn at 1000x1778 then scaled. Top ~230 px and bottom ~200 px stay free of text (Instagram's bars cover them)."""
+    H_ = 1778; NIGHT = NAVY; M = 90
+    art = Image.open(os.path.join(ART, ART_FOR.get(r.get("kitchen") or "", "everyday") + ".jpg")).convert("RGB")
+    bg = art.getpixel((art.width // 2, 12))
+    im = Image.new("RGB", (W, H_), bg); d = ImageDraw.Draw(im)
+    fade = Image.linear_gradient("L").resize((art.width, 150)); mask = Image.new("L", art.size, 255); mask.paste(fade, (0, 0))
+    im.paste(art, ((W - art.width) // 2, H_ - art.height + 40), mask)
+    # eyebrow
+    ef = font("Poppins-SemiBold.ttf", 24); sp = " ".join(eyebrow(r).upper())
+    d.text(((W - d.textlength(sp, font=ef)) / 2, 232), sp, font=ef, fill=NIGHT)
+    # photo
+    pw, ph, py0 = W - 2 * M, 640, 285
+    d.rounded_rectangle([M - 3, py0 - 3, M + pw + 2, py0 + ph + 2], 40, fill=NIGHT)
+    im.paste(ImageOps.fit(photo, (pw, ph), Image.LANCZOS, centering=(.5, .5)), (M, py0), rounded((pw, ph), 38))
+    # title (+ subtitle from brackets)
+    m = re.match(r"^(.*?)\s*\((.+)\)\s*$", r["title"])
+    main, sub = (m.group(1), m.group(2)) if m and len(m.group(1)) <= 22 else (r["title"], "")
+    main = main.upper() if len(main) <= 22 else main
+    tw = W - 2 * M; size = 80
+    while True:
+        tf = display(size); lines = wrap(d, main, tf, tw)
+        if ((len(lines) <= 2 or (size <= 62 and len(lines) <= 3)) and all(d.textlength(l, font=tf) <= tw for l in lines)) or size <= 34: break
+        size -= 2
+    lines = lines[:3]; lh = int(size * 1.08); y = py0 + ph + 40
+    for ln in lines: d.text(((W - d.textlength(ln, font=tf)) / 2, y), ln, font=tf, fill=NIGHT); y += lh
+    if sub:
+        sf = font("Poppins-Medium.ttf", 30)
+        for ln in wrap(d, sub, sf, tw)[:1]: d.text(((W - d.textlength(ln, font=sf)) / 2, y + 4), ln, font=sf, fill=NIGHT); y += 44
+    # fact chips
+    cf = font("Poppins-SemiBold.ttf", 26); y += 22
+    kc = [(fmt_time(r["time"]), ORANGE), (f"Serves {r['serves']}", LIME)] + ([(f"≈ {r['kcal']} kcal", PINK)] if r.get("kcal") else [])
+    ws = [d.textlength(t, font=cf) + 44 for t, _ in kc]; x = (W - sum(ws) - 14 * (len(ws) - 1)) / 2
+    for (label, fill), w in zip(kc, ws):
+        d.rounded_rectangle([x, y, x + w, y + 54], 27, fill=fill, outline=NIGHT, width=3); d.text((x + 22, y + 9), label, font=cf, fill=NIGHT); x += w + 14
+    # call to action
+    y += 54 + 26
+    pf = font("Poppins-SemiBold.ttf", 28); url = "Full recipe: link in bio"; uw = d.textlength(url, font=pf) + 64
+    d.rounded_rectangle([(W - uw) / 2, y, (W + uw) / 2, y + 62], 31, fill=LIME, outline=NIGHT, width=3)
+    d.text(((W - d.textlength(url, font=pf)) / 2, y + 11), url, font=pf, fill=NIGHT)
+    # logo with slogan, on the illustration
+    lg = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-navy.png")).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg.thumbnail((230, 76), Image.LANCZOS)
+    tg = font("Poppins-Medium.ttf", 22); slogan = "Food for every mood"
+    ly = max(y + 62 + 40, H_ - 330); im.paste(lg, ((W - lg.width) // 2, ly), lg)
+    d.text(((W - d.textlength(slogan, font=tg)) / 2, ly + lg.height + 4), slogan, font=tg, fill=NIGHT)
+    return im.resize((1080, 1920), Image.LANCZOS)
+
 STYLES = {"band": style_band, "overlay": style_overlay, "card": style_card, "illus": style_illus}
 
 def load(rid):

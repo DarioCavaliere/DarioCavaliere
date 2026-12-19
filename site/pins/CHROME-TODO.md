@@ -15,15 +15,17 @@ You are working in Chrome, signed in to Daddolo's Meta Business Suite. This job 
 
 ## Before you start (Dario does this)
 
-- [ ] Give Claude in Chrome `instagram-captions.csv` and the folder of 4:5 Instagram cards (`instagram-4x5/`).
+- [ ] Give Claude in Chrome `instagram-captions.csv`, the folder of 4:5 post cards (`instagram-4x5/`) and the folder of 9:16 story cards (`instagram-stories/`).
 
-## Instagram (Meta Business Suite)
+## Posts (Meta Business Suite)
 
 Instagram has no CSV upload, so each post is scheduled one at a time in Meta Business Suite.
 
 Use only the 4:5 cards (1080×1350). If the `instagram-4x5/` folder isn't there, stop and ask Dario.
 
-Each row of `instagram-captions.csv` has: Order, Image file, Recipe, Caption, Suggested date, Suggested time and Recipe link.
+Each row of `instagram-captions.csv` has: Order, Image file, Recipe, Caption, Suggested date, Suggested time, Recipe link, Story image file and Story time.
+
+Each day has one post (18:00) and one story of the same recipe (12:00).
 
 1. [ ] Open business.facebook.com and choose the Daddolo business. Go to Planner (or Content → Planner).
 2. [ ] Check which Instagram posts are already scheduled. Skip those rows.
@@ -37,8 +39,21 @@ Each row of `instagram-captions.csv` has: Order, Image file, Recipe, Caption, Su
 5. [ ] After every 10 posts, check the Planner for duplicates or wrong days.
 6. [ ] Report back: the last row you scheduled, and the date to continue from.
 
+## Stories (Meta Business Suite)
+
+Use only the 9:16 story cards (1080×1920) in `instagram-stories/`. If the folder isn't there, stop and ask Dario.
+
+1. [ ] In the Planner, check which stories are already scheduled. Skip those rows.
+2. [ ] For each row, in order, on the same date as its post:
+   - [ ] Create story. Under "Post to", tick only the Daddolo **Instagram** account (untick Facebook).
+   - [ ] Add the image from the "Story image file" column. Check it's the right recipe and that it fills the screen without cropping the text.
+   - [ ] Don't add text, stickers or music. The card already says "Full recipe: link in bio".
+   - [ ] Schedule it for the "Suggested date" at the "Story time" (12:00, the account's time zone), and check it shows up in the Planner.
+3. [ ] After every 10 stories, check the Planner for duplicates or wrong days.
+4. [ ] Report back: the last story you scheduled, and the date to continue from.
+
 ## Notes
 
-- The Instagram suggested dates run one a day from 1 January to 10 June 2027. Dario can change the pace.
+- The suggested dates run one post and one story a day from 1 January to 10 June 2027. Dario can change the pace.
 - Captions say "link in bio", because links in Instagram captions can't be clicked. The bio link should be https://www.daddolo.com.
 - The iPhone app is https://apps.apple.com/app/daddolo/id6845081588. It's free with no ads.
