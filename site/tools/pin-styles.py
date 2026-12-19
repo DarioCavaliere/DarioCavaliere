@@ -229,17 +229,19 @@ def style_card(r, photo, logo):
 
 ART = os.path.join(ROOT, "site", "tools", "card-art")
 ART_FOR = {"Italian": "italian", "Japanese": "japanese", "Mexican": "mexican", "Indian": "indian", "Middle Eastern": "middle-eastern"}
-def style_illus(r, photo, logo=None):
-    """Recipe card on the illustration style: the kitchen's watercolour band along the bottom (site/tools/card-art)."""
+def style_illus(r, photo, logo=None, h=H, ph=400, drop=0, chip_h=48, chip_gap=12):
+    """Recipe card on the illustration style: the kitchen's watercolour band along the bottom (site/tools/card-art).
+    h, ph, drop: page height, photo height and how far the art band sits below the bottom edge (4:5 Instagram uses a shorter layout)."""
+    H_ = h
     art = Image.open(os.path.join(ART, ART_FOR.get(r.get("kitchen") or "", "everyday") + ".jpg")).convert("RGB")
     bg = art.getpixel((art.width // 2, 12))
-    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (W, H_), bg); d = ImageDraw.Draw(im)
     fade = Image.linear_gradient("L").resize((art.width, 150))           # the band's top edge melts into the page
     mask = Image.new("L", art.size, 255); mask.paste(fade, (0, 0))
-    ay = H - art.height; im.paste(art, ((W - art.width) // 2, ay), mask)
+    ay = H_ - art.height + drop; im.paste(art, ((W - art.width) // 2, ay), mask)
     NIGHT = NAVY; M = 64
     # photo, top left
-    px0, py0, pw, ph = M, 60, 430, 400
+    px0, py0, pw = M, 60, 430
     d.rounded_rectangle([px0 - 3, py0 - 3, px0 + pw + 2, py0 + ph + 2], 32, fill=NIGHT)
     im.paste(ImageOps.fit(photo, (pw, ph), Image.LANCZOS, centering=(.5, .5)), (px0, py0), rounded((pw, ph), 30))
     # title block, top right
@@ -252,7 +254,6 @@ def style_illus(r, photo, logo=None):
     main = main.upper() if len(main) <= 22 else main
     sf = font("Poppins-Medium.ttf", 26); sub_lines = wrap(d, sub, sf, tw)[:2] if sub else []
     kc = [(fmt_time(r["time"]), ORANGE), (f"Serves {r['serves']}", LIME)] + ([(f"≈ {r['kcal']} kcal / serving", PINK)] if r.get("kcal") else [])
-    chip_h, chip_gap = 48, 12
     chips_top = py0 + ph - len(kc) * chip_h - (len(kc) - 1) * chip_gap
     room = chips_top - 18 - (py0 + 58) - len(sub_lines) * 34 - (8 if sub_lines else 0)
     size = 74
@@ -272,7 +273,7 @@ def style_illus(r, photo, logo=None):
     # tip box, fixed above the illustration
     tipf = font("Poppins-Regular.ttf", 23); tbf = font("Unbounded[wght].ttf", 21, b"Bold")
     tip = wrap(d, short_tip(r), tipf, W - 2 * M - 130)[:2]
-    ty1 = 1022; ty0 = ty1 - (28 + len(tip) * 32)
+    ty1 = H_ - 478 + drop; ty0 = ty1 - (28 + len(tip) * 32)
     d.rounded_rectangle([M, ty0, W - M, ty1], 22, fill=SKY, outline=NIGHT, width=3)
     d.text((M + 24, ty0 + 17), "TIP", font=tbf, fill=NIGHT)
     for k, ln in enumerate(tip): d.text((M + 96, ty0 + 13 + k * 32), ln, font=tipf, fill=NIGHT)
@@ -305,12 +306,16 @@ def style_illus(r, photo, logo=None):
     # logo with slogan between the two food groups, website on the wave
     lg = Image.open(os.path.join(ROOT, "assets", "logo-daddolo-navy.png")).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg.thumbnail((210, 70), Image.LANCZOS)
     tg = font("Poppins-Medium.ttf", 21); slogan = "Food for every mood"; tgw = d.textlength(slogan, font=tg)
-    ly = 1160; im.paste(lg, ((W - lg.width) // 2, ly), lg)
+    ly = H_ - 340 + drop; im.paste(lg, ((W - lg.width) // 2, ly), lg)
     d.text(((W - tgw) / 2, ly + lg.height + 4), slogan, font=tg, fill=NIGHT)
     pf = font("Poppins-SemiBold.ttf", 26); url = "Full recipe on daddolo.com"; uw = d.textlength(url, font=pf) + 60
-    d.rounded_rectangle([(W - uw) / 2, H - 104, (W + uw) / 2, H - 46], 29, fill=LIME, outline=NIGHT, width=3)
-    d.text(((W - d.textlength(url, font=pf)) / 2, H - 94), url, font=pf, fill=NIGHT)
+    d.rounded_rectangle([(W - uw) / 2, H_ - 104, (W + uw) / 2, H_ - 46], 29, fill=LIME, outline=NIGHT, width=3)
+    d.text(((W - d.textlength(url, font=pf)) / 2, H_ - 94), url, font=pf, fill=NIGHT)
     return im
+
+def style_instagram(r, photo, logo=None):
+    """The same card at Instagram's 4:5 (1080x1350): drawn at 1000x1250 with a shorter photo, then scaled up."""
+    return style_illus(r, photo, h=1250, ph=330, drop=105, chip_h=44, chip_gap=10).resize((1080, 1350), Image.LANCZOS)
 
 STYLES = {"band": style_band, "overlay": style_overlay, "card": style_card, "illus": style_illus}
 
