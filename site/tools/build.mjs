@@ -94,6 +94,7 @@ function head({ title, description, url, image, imageAlt, type = "website", extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* the light/dark choice made with the moon/sun button on the home page, applied before the first paint */try{var t=localStorage.getItem("dado-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 ${moveScript()}${adHead()}${cfg.pinterestVerify ? `<meta name="p:domain_verify" content="${cfg.pinterestVerify}">\n` : ""}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(abs(url))}">
