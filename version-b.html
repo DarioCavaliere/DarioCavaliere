@@ -124,6 +124,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-w
 @media (max-width:640px){.look-art.look-box{border-radius:24px}}
 @media (max-width:640px){.hero-box{border-radius:24px}}
 .hero-box + .dhead{margin-top:4px}
+.tipbox{margin-top:14px;max-width:65ch;padding:16px 18px;border:2.5px solid #161616;border-radius:16px;display:grid;gap:6px;background:#d8f26e;color:#161616}
+.tipbox h4{margin:0;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#161616}
+.tipbox p{margin:0}
+.guide-link{margin:14px 0 0;max-width:65ch}.guide-link a{font-weight:700;color:inherit}
 .img-note{margin:18px 0 0;max-width:65ch;font-size:.8rem;font-style:italic;line-height:1.5;color:var(--muted)}
 .owner-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--muted)}
 
@@ -3522,6 +3526,8 @@ function methodHTML(r){
   const intro = `${total ? `Plan for about ${esc(total)}; it serves ${esc(r.serves)}. If the description mentions soaking, marinating or chilling, do that ahead. ` : ""}Read the method through once before you begin, and have your ingredients weighed and chopped, so the cooking itself flows without a rush.`;
   return `<p class="method-intro">${intro}</p>
     <ol class="steps">${mqAnnotate(lines, r.ingredients).map((parts, i) => `<li><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
+    ${PERSONAL_TIPS[r.id] ? `<section class="tipbox"><h4>Personal tip</h4>${PERSONAL_TIPS[r.id].split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</section>` : ""}
+    ${GUIDE_LINKS[r.id] ? `<p class="guide-link">Making the pasta yourself? Read <a href="${esc(GUIDE_LINKS[r.id].url)}">${esc(GUIDE_LINKS[r.id].title)}</a>.</p>` : ""}
     <section class="keep"><h4>Keeping leftovers</h4><p>${esc(storageTip(r))}</p></section>
     ${REAL_PHOTOS.has(r.id) ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}`;
 }

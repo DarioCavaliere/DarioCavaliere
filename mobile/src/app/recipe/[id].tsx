@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react';
 import { Image } from 'expo-image';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { annotateSteps, fmtAmount } from '@/lib/methodQty';
-import { fmtTime, related, scaleLine } from '@/lib/recipes';
+import { fmtTime, related, scaleLine, SITE } from '@/lib/recipes';
+import * as WebBrowser from 'expo-web-browser';
 import { useApp } from '@/lib/store';
 import { Box, Btn, Eyebrow, H, Icon, Photo, Pills, RecipeCard, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
 import { StackPill, usePillSpace } from '@/ui/pillbar';
@@ -91,6 +92,8 @@ export default function RecipeScreen() {
       {steps.map((parts, i) => <View key={i} style={st.step}><Text style={st.num}>{i + 1}</Text>
         <T style={{ flex: 1 }}>{parts.map((x, j) => typeof x === 'string' ? x
           : <Text key={j}>{' '}<Text style={st.mq}>{`\u00a0${fmtAmount(x.q * factor)}${x.unit ? '\u00a0' + x.unit : ''}\u00a0`}</Text></Text>)}</T></View>)}
+      {r.tip ? <View style={[st.keep, st.tip]}><CardText><Text style={st.keepH}>Personal tip</Text>{r.tip.split(/\n\s*\n/).map((p, i) => <T key={i} style={i ? { marginTop: 8 } : undefined}>{p.trim()}</T>)}</CardText></View> : null}
+      {r.guide ? <Pressable accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(SITE + r.guide!.url)} style={{ marginTop: 12 }}><T>Making the pasta yourself? Read <Text style={{ fontFamily: F.display, textDecorationLine: 'underline' }}>{r.guide.title}</Text>.</T></Pressable> : null}
       {r.keep ? <View style={st.keep}><CardText><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></CardText></View> : null}
       {r.realPhoto ? null : <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</T>}
       <T style={{ marginTop: 6, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Calories, diet labels and allergens are worked out from the ingredients and are estimates.</T>
@@ -135,5 +138,6 @@ const st = StyleSheet.create({
   step: { flexDirection: 'row', gap: 12, marginBottom: 12 },
   num: { fontFamily: F.display, fontSize: 15, color: C.ink, width: 30, height: 30, borderRadius: 15, borderWidth: LINE, borderColor: C.ink, backgroundColor: C.lime, textAlign: 'center', lineHeight: 26, overflow: 'hidden' },
   keep: { marginTop: 12, borderWidth: LINE, borderStyle: 'dashed', borderColor: C.ink, borderRadius: 22, padding: 14, backgroundColor: C.cream },
+  tip: { borderStyle: 'solid', backgroundColor: C.lime },
   keepH: { fontFamily: F.display, fontSize: 14, color: C.ink, marginBottom: 4 },
 });

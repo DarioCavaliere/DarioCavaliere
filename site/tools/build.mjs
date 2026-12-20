@@ -243,6 +243,9 @@ ${footer()}
 function appPage(){
   let app = readFileSync(path.join(ROOT, "index.html"), "utf8");
   app = app.replace(/"([\w-]+)": \{src:"assets\/food\/\1\.webp"/g, (m, id) => PV[id] ? `"${id}": {v:"${PV[id]}", src:"assets/food/${id}.webp?v=${PV[id]}"` : m);
+  const tips = Object.fromEntries(Object.entries(TIPS).filter(([k, v]) => !k.startsWith("_") && String(v).trim()));
+  app = app.replace("const PERSONAL_TIPS = {};", () => `const PERSONAL_TIPS = ${JSON.stringify(tips)};`)
+    .replace("const GUIDE_LINKS = {};", () => `const GUIDE_LINKS = ${JSON.stringify(Object.fromEntries(GUIDES.flatMap(g => g.recipes.map(id => [id, { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1) }]))))};`);
   if (NOTES.approved) app = app.replace("const STORAGE_NOTES = {};", () => `const STORAGE_NOTES = ${JSON.stringify(NOTES.notes || {})};`);
   const urls = Object.fromEntries(recipes.map(r => [r.id, r.url]));
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: BASE + "/", description: cfg.description };
@@ -439,7 +442,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 const appFeed = JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
   id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
   time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
-  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, pv: PV[r.id] || "", realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, pv: PV[r.id] || "", tip: String(TIPS[r.id] || "").trim() || undefined, guide: (g => g ? { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1) } : undefined)(GUIDES.find(g => g.recipes.includes(r.id))), realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
 write("data/app-recipes.json", appFeed);
 // the same feed built into the app, so it has recipes even before it can reach daddolo.com
 if (existsSync(path.join(ROOT, "mobile/assets"))) { mkdirSync(path.join(ROOT, "mobile/assets/data"), { recursive: true }); writeFileSync(path.join(ROOT, "mobile/assets/data/recipes.json"), appFeed); }
