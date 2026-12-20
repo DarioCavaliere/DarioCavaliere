@@ -25,14 +25,14 @@ const recipes = JSON.parse(readFileSync(path.join(SITE, "data/recipes.json"), "u
 const CUISINES = existsSync(path.join(SITE, "data/recipe-cuisines.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/recipe-cuisines.json"), "utf8")) : {};
 // per-recipe leftover notes, used in the app at / once approved (site/data/storage-notes.json)
 const NOTES = existsSync(path.join(SITE, "data/storage-notes.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/storage-notes.json"), "utf8")) : {};
-// Dario's own words about a recipe (site/data/from-dario.json, keyed by recipe id); the box only shows when there is text
-const FROM_DARIO = existsSync(path.join(SITE, "data/from-dario.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/from-dario.json"), "utf8")) : {};
+// a personal tip for a recipe (site/data/personal-tips.json, keyed by recipe id); the box only shows when there is text
+const TIPS = existsSync(path.join(SITE, "data/personal-tips.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/personal-tips.json"), "utf8")) : {};
 const FAQS = existsSync(path.join(SITE, "data/faqs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/faqs.json"), "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 
 /* ---------- helpers ---------- */
-// "From Dario" box: paragraphs separated by blank lines; nothing is shown when there is no text for the recipe
-const dario = id => { const t = String(FROM_DARIO[id] || "").trim(); return t ? `<aside class="from-dario"><h3>From Dario</h3>${t.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</aside>` : ""; };
+// "Personal tip" box: paragraphs separated by blank lines; nothing is shown when there is no text for the recipe
+const tipBox = id => { const t = String(TIPS[id] || "").trim(); return t ? `<aside class="tip-box"><h3>Personal tip</h3>${t.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</aside>` : ""; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 const iso = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return "PT" + (h ? h + "H" : "") + (r || !h ? r + "M" : ""); };
@@ -181,7 +181,7 @@ ${topbar()}
       <ul class="ing">${r.ingredients.map(i => `<li><label><input type="checkbox"><span data-line="${esc(i)}">${esc(i)}</span></label></li>`).join("")}</ul></section>
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
       <ol>${mqAnnotate(r.steps, r.ingredients).map((parts, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
-      ${dario(r.id)}
+      ${tipBox(r.id)}
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
       <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
     </section>
