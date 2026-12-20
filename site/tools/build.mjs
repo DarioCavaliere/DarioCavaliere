@@ -27,6 +27,12 @@ const CUISINES = existsSync(path.join(SITE, "data/recipe-cuisines.json")) ? JSON
 const NOTES = existsSync(path.join(SITE, "data/storage-notes.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/storage-notes.json"), "utf8")) : {};
 // a personal tip for a recipe (site/data/personal-tips.json, keyed by recipe id); the box only shows when there is text
 const TIPS = existsSync(path.join(SITE, "data/personal-tips.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/personal-tips.json"), "utf8")) : {};
+// guides written by the owner: the page body is site/data/guides/<slug>.html; "recipes" get a link to the guide
+const GUIDES = [
+  { slug: "fresh-pasta", title: "How I make fresh pasta", description: "How I make fresh egg pasta for tagliatelle at home: the dough, kneading, resting, rolling with a pasta machine, cutting and cooking.",
+    lede: "There's something quite satisfying about making pasta from scratch. It doesn't require much: just eggs, flour, a bit of patience and, ideally, a pasta machine. Once you've done it a couple of times, the whole process becomes pretty straightforward.\n\nThis is the dough I use for homemade tagliatelle. The quantities below make enough for 4 people.",
+    recipes: ["i-tagliatelle"] }
+].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
 const FAQS = existsSync(path.join(SITE, "data/faqs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/faqs.json"), "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 
@@ -115,7 +121,7 @@ ${extra}</head>`;
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="209" height="78"><span>${esc(cfg.tagline)}</span></a>
 <form class="search" role="search" action="/" method="get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" maxlength="80"><div class="sugg" id="sugg" role="listbox" hidden></div></form>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
-const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · ${GUIDES.map(g => `<a href="/guides/${g.slug}/">${esc(g.title)}</a> · `).join("")}<a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
     <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
@@ -182,6 +188,7 @@ ${topbar()}
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
       <ol>${mqAnnotate(r.steps, r.ingredients).map((parts, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
       ${tipBox(r.id)}
+      ${GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<p class="guide-link">Making the pasta yourself? Read <a href="/guides/${g.slug}/">${esc(g.title.charAt(0).toLowerCase() + g.title.slice(1))}</a>.</p>`).join("")}
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
       <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
     </section>
@@ -344,6 +351,29 @@ ${footer()}
 }
 
 /* ---------- terms of use ---------- */
+function guidePage(g){
+  const url = `/guides/${g.slug}/`, body = readFileSync(path.join(SITE, `data/guides/${g.slug}.html`), "utf8");
+  const art = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: abs(url), datePublished: today, dateModified: today,
+    author: { "@type": "Organization", name: cfg.siteName, url: BASE + "/" }, publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } } };
+  const linked = recipes.filter(r => g.recipes.includes(r.id));
+  return head({ title: `${g.title} – ${cfg.siteName}`, description: g.description, url, image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: g.title, type: "article", extra: ld(art) }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <span aria-current="page">${esc(g.title)}</span></nav>
+<main class="legal-page guide">
+  <header class="rhead"><p class="eyebrow">Guide</p><h1>${esc(g.title)}</h1>
+  ${g.lede.split("\n\n").map(p => `<p class="lede">${esc(p)}</p>`).join("")}</header>
+  ${body}
+  ${linked.length ? `<section class="panel legal"><h2>Try it with</h2><ul>${linked.map(r => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : ""}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
 function termsPage(){
   const mail = cfg.contactEmail || "", upd = "29 November 2026";
   const S = (h, body) => `<section class="panel legal"><h2>${h}</h2>${body}</section>`;
@@ -410,6 +440,7 @@ write("404.html", head({ title: `Page not found – ${cfg.siteName}`, descriptio
   .replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + `\n<body><div class="wrap">${topbar()}<main class="rhead" style="padding:60px 0"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try <a href="/recipes/">all recipes</a> or the <a href="/">home page</a>.</p></main>${footer()}</div></body></html>\n`);
 write("privacy/index.html", privacyPage());
 write("terms/index.html", termsPage());
+for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
 write("about/index.html", aboutPage());
 write("contact/index.html", contactPage());
 if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
@@ -424,6 +455,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${abs("/contact/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/privacy/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/terms/")}</loc><lastmod>${today}</lastmod></url>
+${GUIDES.map(g => `  <url><loc>${abs(`/guides/${g.slug}/`)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 ${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `);
