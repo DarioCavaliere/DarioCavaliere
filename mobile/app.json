@@ -3,7 +3,7 @@
     "name": "Daddolo",
     "slug": "daddolo",
     "owner": "daddolorecipes",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "daddolo",
@@ -53,7 +53,27 @@
           "enableRemoteNotifications": false
         }
       ],
-      "expo-background-task"
+      "expo-background-task",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "DishOfDay",
+              "displayName": "Dish of the day",
+              "description": "A new Daddolo recipe every morning. Tap it to start cooking.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widgets/DishOfDay.tsx"
+              },
+              "android": null
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

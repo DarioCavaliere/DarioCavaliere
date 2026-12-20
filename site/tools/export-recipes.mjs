@@ -11,7 +11,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(pathToFileURL(path.join(root, "index.html")).href);
 await page.waitForFunction(() => typeof allRecipes === "function");
-const data = await page.evaluate(() => allRecipes().filter(r => r.house).map(r => {
+const data = await page.evaluate(() => { const order = recentRecipes(allRecipes().length).map(r => r.id); return allRecipes().filter(r => r.house).map(r => {
   const k = kitchenOf(r.cuisine), t = traits(r);
   return {
     id: r.id, slug: r.u || "", title: r.title, summary: r.summary || "", category: r.category || "",
@@ -19,9 +19,10 @@ const data = await page.evaluate(() => allRecipes().filter(r => r.house).map(r =
     time: Number(r.time) || 0, serves: Number(r.serves) || 0, kcal: kcal(r) || 0,
     diet: r.diet || "", vegetarian: !!t.veg, spicy: !!t.spicy, allergens: t.allergens || [],
     ingredients: r.ingredients || [], steps: r.steps || [], keep: storageTip(r), photo: !!PHOTOS[r.id],
-    tags: [...MOODS, ...MEALS].filter(m => m.test(r)).map(m => m.key), healthy: healthyRank(r) || 0   // the homepage filters, for the mobile app
+    tags: [...MOODS, ...MEALS].filter(m => m.test(r)).map(m => m.key), healthy: healthyRank(r) || 0,   // the homepage filters, for the mobile app
+    newRank: order.indexOf(r.id), added: ADDED[r.id] || ""   // "New recipes": 0 = newest, the same order as the website
   };
-}));
+}); });
 writeFileSync(path.join(root, "site/data/recipes.json"), JSON.stringify(data, null, 1));
 console.log(`Exported ${data.length} recipes`);
 await browser.close();

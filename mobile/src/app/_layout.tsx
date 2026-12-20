@@ -8,10 +8,13 @@ import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
+import { useColorScheme } from 'react-native';
 import { NOTIFY_SUPPORTED } from '@/lib/notify';   // also defines the background check, so iOS can run it while the app is closed
 import { AppProvider } from '@/lib/store';
 import { ModeProvider, useMode } from '@/ui/mode';
 import { AnimatedSplash } from '@/ui/splash';
+import { WhatsNew } from '@/ui/whatsnew';
+import { DishWidgetSync } from '@/widgets/sync';
 import { C, F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -37,6 +40,9 @@ export default function RootLayout() {
 function Root() {
   const [fontsLoaded, fontError] = useFonts({ Unbounded_700Bold, Unbounded_800ExtraBold, Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, JetBrainsMono_400Regular, Modak_400Regular });
   const { dark, ready } = useMode();
+  // the native launch screen can only follow the iPhone's light/dark setting, so the animated splash does too (no colour jump);
+  // Home then fades in underneath in the app's own colours
+  const systemDark = useColorScheme() === 'dark';
   const go = (fontsLoaded || !!fontError) && ready;
   const [anim, setAnim] = useState<'wait' | 'play' | 'done'>('wait');
   // the animated splash is drawn: drop the native one and start bouncing once the minimum time is up
@@ -62,7 +68,9 @@ function Root() {
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />
       </Stack>
       {NOTIFY_SUPPORTED ? <OpenFromNotification /> : null}
-      {anim !== 'done' ? <AnimatedSplash dark={dark} start={anim === 'play'} onShown={shown} onDone={done} /> : null}
+      {anim === 'done' ? <WhatsNew /> : null}
+      <DishWidgetSync />
+      {anim !== 'done' ? <AnimatedSplash dark={systemDark} start={anim === 'play'} onShown={shown} onDone={done} /> : null}
     </AppProvider>
   );
 }

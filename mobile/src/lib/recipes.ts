@@ -6,6 +6,7 @@ export type Recipe = {
   time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
   ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
   faq?: [string, string][];   // "Good to know" questions and answers, on some recipes
+  newRank?: number; added?: string;   // "New recipes": 0 = newest, the same order as the website (missing on older feeds)
 };
 type Feed = { v: number; updated: string; recipes: Recipe[] };
 
@@ -83,10 +84,16 @@ export function filterRecipes(all: Recipe[], picks: Set<string>, maxTime: number
 export const pickTitle = (picks: Set<string>) => [...picks].map(p => p.startsWith('k:') ? KITCHENS.find(k => k.key === p.slice(2))?.label : TITLES[p]).filter(Boolean).join(' · ');
 
 /** the same dish for everyone all day, a different one each day (same rule as the website) */
-export function dishOfDay(all: Recipe[]) {
+/** newest first, the same order as the website's "New recipes"; recipes without a rank go last */
+export function newestFirst(all: Recipe[]) {
+  return [...all].sort((a, b) => (a.newRank ?? 1e6) - (b.newRank ?? 1e6));
+}
+
+/** the same dish for everyone on a given day (Home and the widget); d = that day, today by default */
+export function dishOfDay(all: Recipe[], d = new Date()) {
   const list = all.filter(r => r.photo).sort((a, b) => a.id.localeCompare(b.id));
   if (!list.length) return null;
-  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   return list[(day * 7919) % list.length];
 }
 

@@ -40,7 +40,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 160,
+  "added": ""
  },
  {
   "id": "h-tamago-sando",
@@ -88,7 +90,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 2,
+  "added": "2026-12-05"
  },
  {
   "id": "h-onigiri",
@@ -140,7 +144,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 0,
+  "added": "2026-12-18"
  },
  {
   "id": "h-shakshuka",
@@ -185,7 +191,9 @@
    "breakfast",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 159,
+  "added": ""
  },
  {
   "id": "h-lentil",
@@ -229,7 +237,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 1
+  "healthy": 1,
+  "newRank": 158,
+  "added": ""
  },
  {
   "id": "h-chickpea",
@@ -273,7 +283,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 157,
+  "added": ""
  },
  {
   "id": "h-carbonara",
@@ -317,7 +329,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 156,
+  "added": ""
  },
  {
   "id": "h-amatriciana",
@@ -361,7 +375,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 155,
+  "added": ""
  },
  {
   "id": "h-milanese",
@@ -406,7 +422,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 154,
+  "added": ""
  },
  {
   "id": "h-pesto",
@@ -453,7 +471,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 153,
+  "added": ""
  },
  {
   "id": "h-parmigiana",
@@ -498,7 +518,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 152,
+  "added": ""
  },
  {
   "id": "h-tiramisu",
@@ -542,7 +564,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 151,
+  "added": ""
  },
  {
   "id": "h-oyakodon",
@@ -590,7 +614,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 150,
+  "added": ""
  },
  {
   "id": "h-okonomiyaki",
@@ -635,7 +661,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 149,
+  "added": ""
  },
  {
   "id": "h-karaage",
@@ -679,7 +707,9 @@
    "cosy",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 148,
+  "added": ""
  },
  {
   "id": "h-miso",
@@ -721,7 +751,9 @@
    "healthy",
    "lunch"
   ],
-  "healthy": 1
+  "healthy": 1,
+  "newRank": 147,
+  "added": ""
  },
  {
   "id": "h-nikujaga",
@@ -770,7 +802,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 146,
+  "added": ""
  },
  {
   "id": "i-bruschetta",
@@ -813,7 +847,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 145,
+  "added": ""
  },
  {
   "id": "i-caprese",
@@ -856,7 +892,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 144,
+  "added": ""
  },
  {
   "id": "i-arancini",
@@ -902,7 +940,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 143,
+  "added": ""
  },
  {
   "id": "i-suppli",
@@ -946,7 +986,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 142,
+  "added": ""
  },
  {
   "id": "i-panzanella",
@@ -993,7 +1035,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 141,
+  "added": ""
  },
  {
   "id": "i-crostini",
@@ -1038,7 +1082,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 140,
+  "added": ""
  },
  {
   "id": "i-melone",
@@ -1074,7 +1120,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 139,
+  "added": ""
  },
  {
   "id": "i-fiori",
@@ -1117,7 +1165,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 138,
+  "added": ""
  },
  {
   "id": "i-frittata",
@@ -1161,7 +1211,9 @@
    "starters",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 137,
+  "added": ""
  },
  {
   "id": "i-cacio",
@@ -1202,7 +1254,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 136,
+  "added": ""
  },
  {
   "id": "i-gricia",
@@ -1243,7 +1297,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 135,
+  "added": ""
  },
  {
   "id": "i-arrabbiata",
@@ -1288,7 +1344,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 134,
+  "added": ""
  },
  {
   "id": "i-lasagne",
@@ -1330,7 +1388,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 133,
+  "added": ""
  },
  {
   "id": "i-tagliatelle",
@@ -1390,7 +1450,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 132,
+  "added": ""
  },
  {
   "id": "i-vongole",
@@ -1435,7 +1497,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 131,
+  "added": ""
  },
  {
   "id": "i-norma",
@@ -1480,7 +1544,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 130,
+  "added": ""
  },
  {
   "id": "i-sorrentina",
@@ -1524,7 +1590,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 129,
+  "added": ""
  },
  {
   "id": "i-orecchiette",
@@ -1568,7 +1636,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 128,
+  "added": ""
  },
  {
   "id": "i-fagioli",
@@ -1614,7 +1684,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 127,
+  "added": ""
  },
  {
   "id": "i-saltimbocca",
@@ -1659,7 +1731,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 126,
+  "added": ""
  },
  {
   "id": "i-cacciatora",
@@ -1703,7 +1777,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 125,
+  "added": ""
  },
  {
   "id": "i-cotoletta",
@@ -1746,7 +1822,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 124,
+  "added": ""
  },
  {
   "id": "i-polpette",
@@ -1792,7 +1870,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 123,
+  "added": ""
  },
  {
   "id": "i-scaloppine",
@@ -1836,7 +1916,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 122,
+  "added": ""
  },
  {
   "id": "i-orata",
@@ -1879,7 +1961,9 @@
    "healthy",
    "dinner"
   ],
-  "healthy": 1
+  "healthy": 1,
+  "newRank": 121,
+  "added": ""
  },
  {
   "id": "i-fiorentina",
@@ -1916,7 +2000,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 120,
+  "added": ""
  },
  {
   "id": "i-salsiccia",
@@ -1955,7 +2041,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 119,
+  "added": ""
  },
  {
   "id": "i-patate",
@@ -1991,7 +2079,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 118,
+  "added": ""
  },
  {
   "id": "i-peperonata",
@@ -2032,7 +2122,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 117,
+  "added": ""
  },
  {
   "id": "i-caponata",
@@ -2077,7 +2169,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 116,
+  "added": ""
  },
  {
   "id": "i-carciofi",
@@ -2116,7 +2210,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 115,
+  "added": ""
  },
  {
   "id": "i-fagiolini",
@@ -2154,7 +2250,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 114,
+  "added": ""
  },
  {
   "id": "i-zucchine",
@@ -2191,7 +2289,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 113,
+  "added": ""
  },
  {
   "id": "i-finocchi",
@@ -2231,7 +2331,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 112,
+  "added": ""
  },
  {
   "id": "i-uccelletto",
@@ -2269,7 +2371,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 111,
+  "added": ""
  },
  {
   "id": "i-funghetto",
@@ -2306,7 +2410,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 110,
+  "added": ""
  },
  {
   "id": "i-pannacotta",
@@ -2347,7 +2453,9 @@
    "sweet",
    "dessert"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 109,
+  "added": ""
  },
  {
   "id": "i-cannoli",
@@ -2394,7 +2502,9 @@
    "sweet",
    "dessert"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 108,
+  "added": ""
  },
  {
   "id": "i-affogato",
@@ -2432,7 +2542,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 107,
+  "added": ""
  },
  {
   "id": "i-crostata",
@@ -2476,7 +2588,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 106,
+  "added": ""
  },
  {
   "id": "i-cantucci",
@@ -2520,7 +2634,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 105,
+  "added": ""
  },
  {
   "id": "i-nonna",
@@ -2565,7 +2681,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 104,
+  "added": ""
  },
  {
   "id": "i-bonet",
@@ -2609,7 +2727,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 103,
+  "added": ""
  },
  {
   "id": "s-tortellini",
@@ -2648,7 +2768,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 102,
+  "added": ""
  },
  {
   "id": "s-zucca",
@@ -2694,7 +2816,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 101,
+  "added": ""
  },
  {
   "id": "s-polenta",
@@ -2740,7 +2864,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 100,
+  "added": ""
  },
  {
   "id": "s-rinforzo",
@@ -2784,7 +2910,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 99,
+  "added": ""
  },
  {
   "id": "s-struffoli",
@@ -2832,7 +2960,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 98,
+  "added": ""
  },
  {
   "id": "s-castagnaccio",
@@ -2875,7 +3005,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 97,
+  "added": ""
  },
  {
   "id": "s-nabe",
@@ -2922,7 +3054,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 96,
+  "added": ""
  },
  {
   "id": "r-ravioli",
@@ -2970,7 +3104,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 95,
+  "added": ""
  },
  {
   "id": "r-gnocchetti",
@@ -3015,7 +3151,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 94,
+  "added": ""
  },
  {
   "id": "r-polpette-melanzane",
@@ -3062,7 +3200,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 93,
+  "added": ""
  },
  {
   "id": "r-puccia",
@@ -3106,7 +3246,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 92,
+  "added": ""
  },
  {
   "id": "r-torta-salmone",
@@ -3152,7 +3294,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 91,
+  "added": ""
  },
  {
   "id": "r-cheesecake-pandoro",
@@ -3199,7 +3343,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 90,
+  "added": ""
  },
  {
   "id": "r-lasagne-cicoria",
@@ -3243,7 +3389,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 89,
+  "added": ""
  },
  {
   "id": "r-crostata-pesche",
@@ -3288,7 +3436,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 88,
+  "added": ""
  },
  {
   "id": "r-crudaiola",
@@ -3333,7 +3483,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 87,
+  "added": ""
  },
  {
   "id": "r-pasta-broccoli",
@@ -3378,7 +3530,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 86,
+  "added": ""
  },
  {
   "id": "r-ortolana",
@@ -3423,7 +3577,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 85,
+  "added": ""
  },
  {
   "id": "r-panzanella-fagioli",
@@ -3470,7 +3626,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 84,
+  "added": ""
  },
  {
   "id": "r-tagliolini-salmone",
@@ -3516,7 +3674,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 83,
+  "added": ""
  },
  {
   "id": "r-piselli",
@@ -3562,7 +3722,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 82,
+  "added": ""
  },
  {
   "id": "r-frittata-zucca",
@@ -3604,7 +3766,9 @@
    "breakfast",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 81,
+  "added": ""
  },
  {
   "id": "r-burger-lenticchie",
@@ -3651,7 +3815,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 80,
+  "added": ""
  },
  {
   "id": "r-sgombro",
@@ -3696,7 +3862,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 79,
+  "added": ""
  },
  {
   "id": "r-risotto-pomodorini",
@@ -3743,7 +3911,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 78,
+  "added": ""
  },
  {
   "id": "r-tagliolini-cavolfiore",
@@ -3788,7 +3958,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 77,
+  "added": ""
  },
  {
   "id": "r-carrozza",
@@ -3833,7 +4005,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 76,
+  "added": ""
  },
  {
   "id": "r-cavolo-nero",
@@ -3878,7 +4052,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 75,
+  "added": ""
  },
  {
   "id": "r-cous-cous",
@@ -3927,7 +4103,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 74,
+  "added": ""
  },
  {
   "id": "r-insalatona",
@@ -3972,7 +4150,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 73,
+  "added": ""
  },
  {
   "id": "r-tortino",
@@ -4018,7 +4198,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 72,
+  "added": ""
  },
  {
   "id": "r-peperoni",
@@ -4062,7 +4244,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 71,
+  "added": ""
  },
  {
   "id": "r-peperoni-menta",
@@ -4112,7 +4296,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 7,
+  "added": "2026-12-05"
  },
  {
   "id": "r-peperoni-ripieni",
@@ -4163,7 +4349,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 6,
+  "added": "2026-12-05"
  },
  {
   "id": "r-focaccia-rosmarino",
@@ -4214,7 +4402,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 5,
+  "added": "2026-12-05"
  },
  {
   "id": "r-burrata-avocado",
@@ -4256,7 +4446,9 @@
    "starters",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 4,
+  "added": "2026-12-05"
  },
  {
   "id": "r-carbonara-zucchine",
@@ -4304,7 +4496,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 3,
+  "added": "2026-12-05"
  },
  {
   "id": "r-mezze-cavolfiore-zafferano",
@@ -4358,7 +4552,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 1,
+  "added": "2026-12-16"
  },
  {
   "id": "r-risotto-arancia",
@@ -4403,7 +4599,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 70,
+  "added": ""
  },
  {
   "id": "r-patate-dolci",
@@ -4445,7 +4643,9 @@
   "tags": [
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 69,
+  "added": ""
  },
  {
   "id": "r-gnocchi-ricotta",
@@ -4492,7 +4692,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 68,
+  "added": ""
  },
  {
   "id": "r-polpettine-verde",
@@ -4540,7 +4742,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 67,
+  "added": ""
  },
  {
   "id": "r-orata-maionese",
@@ -4584,7 +4788,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 66,
+  "added": ""
  },
  {
   "id": "r-risotto-hokkaido",
@@ -4627,7 +4833,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 65,
+  "added": ""
  },
  {
   "id": "j-shio",
@@ -4675,7 +4883,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 64,
+  "added": ""
  },
  {
   "id": "j-shoyu",
@@ -4725,7 +4935,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 63,
+  "added": ""
  },
  {
   "id": "j-miso",
@@ -4776,7 +4988,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 62,
+  "added": ""
  },
  {
   "id": "j-tonkotsu",
@@ -4825,7 +5039,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 61,
+  "added": ""
  },
  {
   "id": "j-mayu",
@@ -4873,7 +5089,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 60,
+  "added": ""
  },
  {
   "id": "j-veg-miso",
@@ -4924,7 +5142,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 59,
+  "added": ""
  },
  {
   "id": "j-vegan-shoyu",
@@ -4976,7 +5196,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 58,
+  "added": ""
  },
  {
   "id": "j-vegan-tantan",
@@ -5028,7 +5250,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 57,
+  "added": ""
  },
  {
   "id": "j-tantanmen",
@@ -5078,7 +5302,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 56,
+  "added": ""
  },
  {
   "id": "j-tsukemen",
@@ -5126,7 +5352,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 55,
+  "added": ""
  },
  {
   "id": "j-hiyashi",
@@ -5177,7 +5405,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 54,
+  "added": ""
  },
  {
   "id": "j-mazesoba",
@@ -5228,7 +5458,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 53,
+  "added": ""
  },
  {
   "id": "m-pastor",
@@ -5276,7 +5508,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 52,
+  "added": ""
  },
  {
   "id": "m-guacamole",
@@ -5319,7 +5553,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 51,
+  "added": ""
  },
  {
   "id": "m-pozole",
@@ -5359,7 +5595,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 50,
+  "added": ""
  },
  {
   "id": "m-enchiladas",
@@ -5405,7 +5643,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 49,
+  "added": ""
  },
  {
   "id": "m-cochinita",
@@ -5449,7 +5689,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 48,
+  "added": ""
  },
  {
   "id": "m-chilaquiles",
@@ -5496,7 +5738,9 @@
    "breakfast",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 47,
+  "added": ""
  },
  {
   "id": "m-churros",
@@ -5545,7 +5789,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 46,
+  "added": ""
  },
  {
   "id": "m-birria-ramen",
@@ -5592,7 +5838,9 @@
    "cosy",
    "lunch"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 45,
+  "added": ""
  },
  {
   "id": "m-cauli-tacos",
@@ -5641,7 +5889,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 44,
+  "added": ""
  },
  {
   "id": "m-esquites",
@@ -5687,7 +5937,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 43,
+  "added": ""
  },
  {
   "id": "n-butter-chicken",
@@ -5734,7 +5986,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 42,
+  "added": ""
  },
  {
   "id": "n-dal",
@@ -5779,7 +6033,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 1
+  "healthy": 1,
+  "newRank": 41,
+  "added": ""
  },
  {
   "id": "n-chana",
@@ -5825,7 +6081,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 40,
+  "added": ""
  },
  {
   "id": "n-palak",
@@ -5872,7 +6130,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 39,
+  "added": ""
  },
  {
   "id": "n-biryani",
@@ -5920,7 +6180,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 38,
+  "added": ""
  },
  {
   "id": "n-aloo-gobi",
@@ -5963,7 +6225,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 37,
+  "added": ""
  },
  {
   "id": "n-moilee",
@@ -6010,7 +6274,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 36,
+  "added": ""
  },
  {
   "id": "n-tikka-tacos",
@@ -6059,7 +6325,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 35,
+  "added": ""
  },
  {
   "id": "n-masala-mac",
@@ -6107,7 +6375,9 @@
    "dinner",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 34,
+  "added": ""
  },
  {
   "id": "n-lassi-pannacotta",
@@ -6150,7 +6420,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 33,
+  "added": ""
  },
  {
   "id": "me-arayes",
@@ -6199,7 +6471,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 32,
+  "added": ""
  },
  {
   "id": "me-maqluba",
@@ -6249,7 +6523,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 31,
+  "added": ""
  },
  {
   "id": "me-musakhan",
@@ -6293,7 +6569,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 30,
+  "added": ""
  },
  {
   "id": "me-hummus",
@@ -6337,7 +6615,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 29,
+  "added": ""
  },
  {
   "id": "me-falafel",
@@ -6386,7 +6666,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 28,
+  "added": ""
  },
  {
   "id": "me-fattoush",
@@ -6435,7 +6717,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 27,
+  "added": ""
  },
  {
   "id": "me-baba",
@@ -6477,7 +6761,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 26,
+  "added": ""
  },
  {
   "id": "me-mujaddara",
@@ -6521,7 +6807,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 25,
+  "added": ""
  },
  {
   "id": "me-shawarma",
@@ -6568,7 +6856,9 @@
    "hungry",
    "dinner"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 24,
+  "added": ""
  },
  {
   "id": "me-knafeh",
@@ -6614,7 +6904,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 23,
+  "added": ""
  },
  {
   "id": "me-tabbouleh",
@@ -6659,7 +6951,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 22,
+  "added": ""
  },
  {
   "id": "me-freekeh",
@@ -6702,7 +6996,9 @@
    "healthy",
    "lunch"
   ],
-  "healthy": 1
+  "healthy": 1,
+  "newRank": 21,
+  "added": ""
  },
  {
   "id": "x-protein-bowl",
@@ -6751,7 +7047,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 20,
+  "added": ""
  },
  {
   "id": "x-med-salad",
@@ -6800,7 +7098,9 @@
    "lunch",
    "vegetarian"
   ],
-  "healthy": 2
+  "healthy": 2,
+  "newRank": 19,
+  "added": ""
  },
  {
   "id": "x-salmon-bowl",
@@ -6852,7 +7152,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 18,
+  "added": ""
  },
  {
   "id": "x-quinoa-bowl",
@@ -6902,7 +7204,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 17,
+  "added": ""
  },
  {
   "id": "x-chicken-wrap",
@@ -6953,7 +7257,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 16,
+  "added": ""
  },
  {
   "id": "x-greek-prep",
@@ -7005,7 +7311,9 @@
    "lunch",
    "dinner"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 15,
+  "added": ""
  },
  {
   "id": "x-pancakes",
@@ -7054,7 +7362,9 @@
    "breakfast",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 14,
+  "added": ""
  },
  {
   "id": "x-overnight-oats",
@@ -7099,7 +7409,9 @@
    "breakfast",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 13,
+  "added": ""
  },
  {
   "id": "x-banana-bread",
@@ -7155,7 +7467,9 @@
    "vegetarian",
    "vegan"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 12,
+  "added": ""
  },
  {
   "id": "x-apple-cake",
@@ -7207,7 +7521,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 3
+  "healthy": 3,
+  "newRank": 8,
+  "added": "2026-11-28"
  },
  {
   "id": "x-brownies",
@@ -7254,7 +7570,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 11,
+  "added": ""
  },
  {
   "id": "x-cheesecake",
@@ -7300,7 +7618,9 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 10,
+  "added": ""
  },
  {
   "id": "x-mousse",
@@ -7345,6 +7665,8 @@
    "dessert",
    "vegetarian"
   ],
-  "healthy": 0
+  "healthy": 0,
+  "newRank": 9,
+  "added": ""
  }
 ]

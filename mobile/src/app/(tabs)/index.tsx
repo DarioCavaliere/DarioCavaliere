@@ -1,10 +1,11 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePillSpace } from '@/ui/pillbar';
-import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, pickTitle } from '@/lib/recipes';
+import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, newestFirst, pickTitle, SITE } from '@/lib/recipes';
 import { kitMatches } from '@/lib/kitchen';
 import { becauseText, pickedForYou } from '@/lib/picked';
 import { PLUS_LIVE } from '@/lib/launch';
@@ -27,7 +28,8 @@ function dailyMix<T extends { id: string }>(list: T[]) {
 }
 
 /* the logo changes colour each time the app opens, as on the website: navy, lime or pink in light mode,
-   purple, lime or pink in dark mode. The slogan takes the colour of the lettering. */
+   purple, lime or pink in dark mode. In dark mode the slogan takes the colour of the lettering; in light mode it's always
+   night, because lime and pink are too faint on the purple background (as on the website and in the brand guidelines). */
 const LOGOS = { 4: require('@/assets/images/logo-4.png'), 5: require('@/assets/images/logo-5.png'), 6: require('@/assets/images/logo-6.png'), 7: require('@/assets/images/logo-7.png') };
 const INK: Record<number, string> = { 4: '#1F1A33', 5: '#A48CF4', 6: '#D8F26E', 7: '#F6B2EF' };
 const SLOT = Math.floor(Math.random() * 3);
@@ -35,7 +37,7 @@ function Brand({ dark }: { dark: boolean }) {
   const n = (dark ? [5, 6, 7] : [4, 6, 7])[SLOT] as keyof typeof LOGOS;
   return <View accessible accessibilityLabel="Daddolo, food for every mood" style={{ alignItems: 'center' }}>
     <Image source={LOGOS[n]} style={st.logo} contentFit="contain" />
-    <Text style={[st.slogan, { color: INK[n] }]}>Food for every mood</Text>
+    <Text style={[st.slogan, { color: dark ? INK[n] : '#1F1A33' }]}>Food for every mood</Text>
   </View>;
 }
 function TopBtn({ icon, color, label, onPress }: { icon: React.ComponentProps<typeof Icon>['name']; color: string; label: string; onPress: () => void }) {
@@ -55,6 +57,8 @@ export default function Home() {
   const [scroll, setScroll] = useState(true);
   const maxTime = plus ? dialLimit(dials, 'time') : null, maxKcal = plus ? dialLimit(dials, 'kcal') : null;
   const [shown, setShown] = useState(8);
+  const [allNew, setAllNew] = useState(false);   // "Show all" under New recipes
+  const [newShown, setNewShown] = useState(12);
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   const toggle = (k: string) => { setShown(8); setPicks(p => { const n = new Set(p); if (n.has(k)) n.delete(k); else n.add(k); return n; }); };
@@ -63,6 +67,7 @@ export default function Home() {
   const kitReady = useMemo(() => plus ? kitMatches(recipes, saved.kitchen).filter(x => !x.miss.length).length : 0, [recipes, saved.kitchen, plus]);
   const dotd = useMemo(() => dishOfDay(recipes), [recipes]);
   const picksList = useMemo(() => dailyMix(recipes), [recipes]);
+  const newest = useMemo(() => newestFirst(recipes), [recipes]);
   const forYou = useMemo(() => pickedForYou(recipes, [...saved.favs, ...saved.taste.shopped], saved.taste.since), [recipes, saved.favs, saved.taste]);
   const label = [pickTitle(picks), maxTime ? `≤ ${maxTime} min` : '', maxKcal ? `≤ ${maxKcal} kcal` : ''].filter(Boolean).join(' · ');
   const clear = () => { setPicks(new Set()); setDials(DIAL_START); };
@@ -74,6 +79,7 @@ export default function Home() {
       <View style={st.top}>
         <Brand dark={dark} />
         <View style={st.topBtns}>
+          <TopBtn icon="add" color={C.lime} label="Add your recipe" onPress={() => WebBrowser.openBrowserAsync(SITE + '/#share')} />
           <TopBtn icon={dark ? 'sunny-outline' : 'moon-outline'} color={C.pink} label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onPress={toggleMode} />
         </View>
       </View>
@@ -126,6 +132,13 @@ export default function Home() {
             : <Box><T>Nothing fits all of these yet. Try removing one.</T></Box>}
           {results.length > shown ? <Btn label={`Show more (${results.length - shown})`} onPress={() => setShown(n => n + 8)} /> : null}
         </> : <>
+          {newest.length ? <>
+            <H size={22} style={{ marginTop: 24, marginBottom: 12 }}>New recipes</H>
+            {newest.slice(0, allNew ? newShown : 3).map((r, i) => <View key={r.id} style={{ marginBottom: 14 }}><RecipeCard r={r} index={i} /></View>)}
+            {!allNew ? <Pressable onPress={() => setAllNew(true)} style={({ pressed }) => [st.showAll, pressed && { transform: [{ scale: .97 }] }]} accessibilityRole="button">
+              <Text style={st.showAllText}>Show all {newest.length}</Text>
+            </Pressable> : newest.length > newShown ? <Btn label={`Show more (${newest.length - newShown})`} onPress={() => setNewShown(n => n + 12)} /> : null}
+          </> : null}
           {dotd ? <Pressable onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: dotd.id } })}>
             <Box color={C.cream} style={{ marginTop: 16, borderRadius: 36 }}>
               <View style={st.boxHead}><Icon name="star" color="#f2c94c" /><Text style={st.boxTitle}>Dish of the day</Text></View>
@@ -173,4 +186,6 @@ const st = StyleSheet.create({
   boxHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   boxTitle: { fontFamily: F.display, fontSize: 16, color: C.ink },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+  showAll: { alignSelf: 'center', backgroundColor: C.lime, borderWidth: LINE, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 11 },
+  showAllText: { fontFamily: F.semi, fontSize: 15, color: C.ink },
 });
