@@ -33,6 +33,16 @@ Built on 20 December 2026.
   - Small and medium Home Screen widgets: photo, name, time, calories and kitchen. Tapping opens the recipe.
   - The same dish as on Home. Whenever the app opens, it schedules the next 14 days and copies those photos for the widget.
   - New native part: an app extension (`com.daddolo.app.ExpoWidgetsTarget`) and an App Group (`group.com.daddolo.app`).
+- [x] **Personal tips and the pasta guide on the recipe screen.**
+  - The lime "Personal tip" box above "Keeping leftovers", and "Making the pasta yourself? Read how I make fresh pasta" on Tagliatelle al ragù (opens the guide on daddolo.com).
+  - Both come from the recipe feed (`tip` and `guide`), so new tips need only a website upload.
+- [x] **Photo note only under generated photos.** Real photos (`realPhoto` in the feed: Onigiri and Pasta alla Norma so far) have no "visual representations" note.
+- [x] **New photos replace old ones.** Photo links carry a version (`pv` in the feed), so the app and the widget download a photo again when it changes.
+- [ ] **Coloured meal type icons on Home**, the same as the website.
+  - **What:** a cup on a saucer (Breakfast), a soup bowl (Starters), a burger (Lunch), a cloche (Dinner) and a cake slice with a cherry (Dessert), before the label in each meal chip.
+  - **Drawings:** copy the SVGs from `MEAL_IC` in `index.html` (24 x 24, flat fills, outline 1.3). Draw them with `react-native-svg`, which is already installed.
+  - **Look:** about 24 px. The outline is ink (#161616), and white when the chip is picked (black chip), like on the website. Fills stay the same in light and dark mode.
+  - **Where:** the meal chips in `src/app/(tabs)/index.tsx` (the `Chip` used for `MEALS`). Mood, diet and kitchen chips stay as they are.
 
 
 ## App Store Connect (no build needed, but goes in with 1.0.2)
