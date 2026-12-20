@@ -123,7 +123,7 @@ const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
 const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · ${GUIDES.map(g => `<a href="/guides/${g.slug}/">${esc(g.title)}</a> · `).join("")}<a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
-    <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
+    <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Unless they're real photos of the dish, food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
   </div>
 </footer>
@@ -190,7 +190,7 @@ ${topbar()}
       ${tipBox(r.id)}
       ${GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<p class="guide-link">Making the pasta yourself? Read <a href="/guides/${g.slug}/">${esc(g.title.charAt(0).toLowerCase() + g.title.slice(1))}</a>.</p>`).join("")}
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
-      <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>
+      ${r.realPhoto ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}
     </section>
   </div>
   ${FAQS[r.id] ? `<section class="panel faq" aria-labelledby="faq-h"><h2 id="faq-h">Good to know</h2>${FAQS[r.id].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>` : ""}
@@ -432,7 +432,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 const appFeed = JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
   id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
   time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
-  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
 write("data/app-recipes.json", appFeed);
 // the same feed built into the app, so it has recipes even before it can reach daddolo.com
 if (existsSync(path.join(ROOT, "mobile/assets"))) { mkdirSync(path.join(ROOT, "mobile/assets/data"), { recursive: true }); writeFileSync(path.join(ROOT, "mobile/assets/data/recipes.json"), appFeed); }

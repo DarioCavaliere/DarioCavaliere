@@ -6,6 +6,7 @@ export type Recipe = {
   time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
   ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
   faq?: [string, string][];   // "Good to know" questions and answers, on some recipes
+  realPhoto?: boolean;   // a real photo of the dish, so no "visual representation" note
   newRank?: number; added?: string;   // "New recipes": 0 = newest, the same order as the website (missing on older feeds)
 };
 type Feed = { v: number; updated: string; recipes: Recipe[] };

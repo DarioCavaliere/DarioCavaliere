@@ -22,7 +22,7 @@ const data = await page.evaluate(() => { const order = recentRecipes(allRecipes(
     course: COURSES[r.course] || "", kitchen: k ? k.name : "", kitchenKey: r.cuisine || "",
     time: Number(r.time) || 0, serves: Number(r.serves) || 0, kcal: kcal(r) || 0,
     diet: r.diet || "", vegetarian: !!t.veg, spicy: !!t.spicy, allergens: t.allergens || [],
-    ingredients: r.ingredients || [], steps: r.steps || [], keep: storageTip(r), photo: !!PHOTOS[r.id],
+    ingredients: r.ingredients || [], steps: r.steps || [], keep: storageTip(r), photo: !!PHOTOS[r.id], realPhoto: REAL_PHOTOS.has(r.id),
     tags: [...MOODS, ...MEALS].filter(m => m.test(r)).map(m => m.key), healthy: healthyRank(r) || 0,   // the homepage filters, for the mobile app
     newRank: order.indexOf(r.id), added: ADDED[r.id] || ""   // "New recipes": 0 = newest, the same order as the website
   };

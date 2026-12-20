@@ -1016,7 +1016,7 @@ footer{color:var(--ink)}
   <main id="view"></main>
   <footer><p class="legend" id="legend"></p>
   <div class="fine">
-    <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
+    <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Unless they're real photos of the dish, food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© <span class="fine-year">2026</span> Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.<span class="pub-only"> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a></span></p>
   </div>
   </footer>
@@ -2532,6 +2532,8 @@ function placeDotd(active){
   document.body.classList.toggle("dotd-moved", active);
 }
 /* Newest recipes, shown under the three boxes until a choice is made. When you add a recipe, add its id and date at the top. */
+// recipes whose photo is a real photo of the dish (no "visual representation" note under them)
+const REAL_PHOTOS = new Set(["h-onigiri", "i-norma"]);
 const ADDED = {
   "h-onigiri":"2026-12-18",
   "r-mezze-cavolfiore-zafferano":"2026-12-16",
@@ -3521,7 +3523,7 @@ function methodHTML(r){
   return `<p class="method-intro">${intro}</p>
     <ol class="steps">${mqAnnotate(lines, r.ingredients).map((parts, i) => `<li><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
     <section class="keep"><h4>Keeping leftovers</h4><p>${esc(storageTip(r))}</p></section>
-    <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`;
+    ${REAL_PHOTOS.has(r.id) ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}`;
 }
 /* How to keep a dish for the next day or two, picked by the kind of dish */
 function storageTip(r){

@@ -92,7 +92,7 @@ export default function RecipeScreen() {
         <T style={{ flex: 1 }}>{parts.map((x, j) => typeof x === 'string' ? x
           : <Text key={j}>{' '}<Text style={st.mq}>{`\u00a0${fmtAmount(x.q * factor)}${x.unit ? '\u00a0' + x.unit : ''}\u00a0`}</Text></Text>)}</T></View>)}
       {r.keep ? <View style={st.keep}><CardText><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></CardText></View> : null}
-      <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</T>
+      {r.realPhoto ? null : <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</T>}
       <T style={{ marginTop: 6, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Calories, diet labels and allergens are worked out from the ingredients and are estimates.</T>
 
       {r.faq?.length ? <Box color={C.cream} style={{ marginTop: 24 }}>
