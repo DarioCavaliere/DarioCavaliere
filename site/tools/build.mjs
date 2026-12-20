@@ -33,6 +33,12 @@ const GUIDES = [
     lede: "There's something quite satisfying about making pasta from scratch. It doesn't require much: just eggs, flour, a bit of patience and, ideally, a pasta machine. Once you've done it a couple of times, the whole process becomes pretty straightforward.\n\nThis is the dough I use for homemade tagliatelle. The quantities below make enough for 4 people.",
     recipes: ["i-tagliatelle"] }
 ].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
+// a short version for each recipe photo, from the photo files themselves: a new photo gets a new address, so browsers
+// and Cloudflare don't keep showing the old one (photos are cached for 30 days)
+const PV = Object.fromEntries(recipes.filter(r => r.photo).map(r => { const h = createHash("md5");
+  for (const f of [`${r.id}-original.jpg`, `${r.id}-wide.webp`, `${r.id}.webp`]) { const fp = path.join(ROOT, "assets/food", f); if (existsSync(fp)) h.update(readFileSync(fp)); }
+  return [r.id, h.digest("hex").slice(0, 8)]; }));
+const pv = id => PV[id] ? `?v=${PV[id]}` : "";
 const FAQS = existsSync(path.join(SITE, "data/faqs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/faqs.json"), "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 
@@ -140,13 +146,13 @@ function related(r){
 function recipePage(r){
   const title = `${r.title} recipe – ${cfg.siteName}`;
   const desc = clip(`${r.summary} Ready in ${fmtTime(r.time)}, serves ${r.serves}.`, 158);
-  const og = r.photo ? `/img/og/${r.id}.jpg` : `/img/og/${cfg.homeImage}.jpg`;
+  const og = r.photo ? `/img/og/${r.id}.jpg${pv(r.id)}` : `/img/og/${cfg.homeImage}.jpg`;
   const kSlug = kitchenSlug(r.kitchen);
   const diet = r.diet === "Vegan" ? ["https://schema.org/VeganDiet", "https://schema.org/VegetarianDiet"] : (r.diet === "Vegetarian" || r.vegetarian) ? ["https://schema.org/VegetarianDiet"] : undefined;
   const schema = {
     "@context": "https://schema.org", "@type": "Recipe",
     name: r.title, description: r.summary, url: abs(r.url),
-    image: r.photo ? [abs(`/img/1x1/${r.id}.webp`), abs(`/img/4x3/${r.id}.webp`), abs(og)] : [abs("/icon-512.png")],
+    image: r.photo ? [abs(`/img/1x1/${r.id}.webp${pv(r.id)}`), abs(`/img/4x3/${r.id}.webp${pv(r.id)}`), abs(og)] : [abs("/icon-512.png")],
     author: { "@type": "Organization", name: cfg.siteName, url: BASE + "/" },
     publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } },
     datePublished: cfg.published, dateModified: today,
@@ -172,7 +178,7 @@ function recipePage(r){
 ${topbar()}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <a href="/recipes/#${kSlug}">${esc(kitchenLabel(r.kitchen))}</a> › <span aria-current="page">${esc(r.title)}</span></nav>
 <main class="recipe">
-  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp" data-pin-media="${esc(abs(`/img/pins-card/${r.slug}.jpg`))}" data-pin-description="${esc(r.title)}: easy recipe card on ${esc(cfg.siteName)}" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Daddolo logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
+  ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp${pv(r.id)}" data-pin-media="${esc(abs(`/img/pins-card/${r.slug}.jpg${pv(r.id)}`))}" data-pin-description="${esc(r.title)}: easy recipe card on ${esc(cfg.siteName)}" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Daddolo logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
   <header class="rhead">
     <p class="eyebrow">${esc([r.course || r.category, r.kitchen].filter(Boolean).join(" · "))}</p>
     <div class="title-row"><h1>${esc(r.title)}</h1><button class="fav" type="button" id="favBtn" data-id="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.title)} to favourites"><svg viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button></div>
@@ -210,7 +216,7 @@ ${adRails()}
 }
 const HEART_SVG = `<svg viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
 const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2v-6"/></svg>`;
-const card = r => `<div class="card-wrap"><button class="cfav" type="button" data-fav="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.title)} to favourites">${HEART_SVG}</button><button class="cfav cshare" type="button" data-url="${esc(abs(r.url))}" data-title="${esc(r.title)}" aria-label="Share ${esc(r.title)}">${SHARE_SVG}</button><a class="card" href="${r.url}"><span class="c-photo"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"></span><span class="c-eb">${esc([r.category, r.kitchen].filter(Boolean).join(" · "))}</span><span class="ct">${esc(r.title)}</span>${r.summary ? `<span class="cs">${esc(r.summary)}</span>` : ""}<span class="cm"><span>${esc(fmtTime(r.time))}</span><span>serves ${r.serves}</span>${r.kcal ? `<span>≈ ${r.kcal} kcal</span>` : ""}</span></a></div>`;
+const card = r => `<div class="card-wrap"><button class="cfav" type="button" data-fav="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.title)} to favourites">${HEART_SVG}</button><button class="cfav cshare" type="button" data-url="${esc(abs(r.url))}" data-title="${esc(r.title)}" aria-label="Share ${esc(r.title)}">${SHARE_SVG}</button><a class="card" href="${r.url}"><span class="c-photo"><img src="${r.photo ? `/assets/food/${r.id}-wide.webp${pv(r.id)}` : "/img/placeholder.png"}" alt="${esc(r.title)}" width="1200" height="670" loading="lazy"></span><span class="c-eb">${esc([r.category, r.kitchen].filter(Boolean).join(" · "))}</span><span class="ct">${esc(r.title)}</span>${r.summary ? `<span class="cs">${esc(r.summary)}</span>` : ""}<span class="cm"><span>${esc(fmtTime(r.time))}</span><span>serves ${r.serves}</span>${r.kcal ? `<span>≈ ${r.kcal} kcal</span>` : ""}</span></a></div>`;
 
 /* ---------- recipes index ---------- */
 function recipesIndex(){
@@ -236,6 +242,7 @@ ${footer()}
 /* ---------- the app at / ---------- */
 function appPage(){
   let app = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  app = app.replace(/"([\w-]+)": \{src:"assets\/food\/\1\.webp"/g, (m, id) => PV[id] ? `"${id}": {v:"${PV[id]}", src:"assets/food/${id}.webp?v=${PV[id]}"` : m);
   if (NOTES.approved) app = app.replace("const STORAGE_NOTES = {};", () => `const STORAGE_NOTES = ${JSON.stringify(NOTES.notes || {})};`);
   const urls = Object.fromEntries(recipes.map(r => [r.id, r.url]));
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: BASE + "/", description: cfg.description };
@@ -432,7 +439,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 const appFeed = JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
   id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
   time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
-  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, pv: PV[r.id] || "", realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
 write("data/app-recipes.json", appFeed);
 // the same feed built into the app, so it has recipes even before it can reach daddolo.com
 if (existsSync(path.join(ROOT, "mobile/assets"))) { mkdirSync(path.join(ROOT, "mobile/assets/data"), { recursive: true }); writeFileSync(path.join(ROOT, "mobile/assets/data/recipes.json"), appFeed); }
@@ -456,7 +463,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${abs("/privacy/")}</loc><lastmod>${today}</lastmod></url>
   <url><loc>${abs("/terms/")}</loc><lastmod>${today}</lastmod></url>
 ${GUIDES.map(g => `  <url><loc>${abs(`/guides/${g.slug}/`)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
+${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp${pv(r.id)}`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: cfg.siteName, description: cfg.description, start_url: "/", display: "standalone", background_color: "#a48cf4", theme_color: "#a48cf4",

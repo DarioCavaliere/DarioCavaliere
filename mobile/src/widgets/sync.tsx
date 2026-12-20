@@ -24,8 +24,8 @@ async function fill(recipes: Recipe[]) {
     const date = new Date(start); date.setDate(start.getDate() + i);
     const r = dishOfDay(recipes, date);
     if (!r) return;
-    const f = new File(dir, `${r.id}.webp`); keep.add(f.name);
-    if (!f.exists) { try { await File.downloadFileAsync(`${DATA}/assets/food/${r.id}.webp`, f); } catch {} }
+    const f = new File(dir, `${r.id}${r.pv ? '-' + r.pv : ''}.webp`); keep.add(f.name);   // a new photo has a new version, so it's downloaded again
+    if (!f.exists) { try { await File.downloadFileAsync(`${DATA}/assets/food/${r.id}.webp${r.pv ? '?v=' + r.pv : ''}`, f); } catch {} }
     const meta = [fmtTime(r.time), r.kcal ? `≈ ${r.kcal} kcal` : '', r.kitchen].filter(Boolean).join(' · ');
     entries.push({ date, props: { id: r.id, title: r.title.replace(/\s*\(.*\)\s*$/, ''), meta, photo: f.exists ? f.uri : '' } });
   }

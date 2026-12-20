@@ -6,7 +6,7 @@ export type Recipe = {
   time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
   ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
   faq?: [string, string][];   // "Good to know" questions and answers, on some recipes
-  realPhoto?: boolean;   // a real photo of the dish, so no "visual representation" note
+  realPhoto?: boolean; pv?: string;   // pv: the photo's version (missing on older feeds)   // a real photo of the dish, so no "visual representation" note
   newRank?: number; added?: string;   // "New recipes": 0 = newest, the same order as the website (missing on older feeds)
 };
 type Feed = { v: number; updated: string; recipes: Recipe[] };
@@ -35,7 +35,7 @@ export async function fetchFeed(): Promise<Recipe[] | null> {
   } catch { return null; }
 }
 
-export const photoUrl = (r: Recipe, wide = true) => r.photo ? `${DATA}/assets/food/${r.id}${wide ? '-wide' : ''}.webp` : null;
+export const photoUrl = (r: Recipe, wide = true) => r.photo ? `${DATA}/assets/food/${r.id}${wide ? '-wide' : ''}.webp${r.pv ? '?v=' + r.pv : ''}` : null;   // pv changes when the photo does, so the app doesn't keep the old one
 /** more recipes from the same kitchen, the same kind of dish first (as on the website) */
 export function related(all: Recipe[], r: Recipe, n = 4) {
   const same = all.filter(x => x.id !== r.id && x.kitchen === r.kitchen);
