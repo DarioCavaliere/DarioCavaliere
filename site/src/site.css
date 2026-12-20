@@ -69,6 +69,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-h
 .method p{margin:0;font-size:1.03rem;line-height:1.7}
 .step-n{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.88}
 .keep{margin-top:20px;background:var(--cream);color:var(--ink);border:2.5px dashed #161616;border-radius:22px;padding:16px 18px;max-width:68ch}
+.from-dario{margin-top:20px;background:var(--lime,#d7f26b);color:#161616;border:2.5px solid #161616;border-radius:22px;padding:16px 18px;max-width:68ch}
+.from-dario h3{font-size:.95rem;margin-bottom:4px}
+.from-dario p{margin:0 0 8px;font-size:.98rem}.from-dario p:last-child{margin:0}
 .keep h3{font-size:.95rem;margin-bottom:4px}
 .keep p{margin:0;font-size:.98rem}
 .img-note{margin:18px 0 0;max-width:68ch;font-size:.8rem;font-style:italic;opacity:.8}

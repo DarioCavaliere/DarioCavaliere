@@ -2,7 +2,7 @@
 // Run after changing recipes in the app:  node site/tools/export-recipes.mjs
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium).
 import { chromium } from "playwright";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -11,6 +11,10 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(pathToFileURL(path.join(root, "index.html")).href);
 await page.waitForFunction(() => typeof allRecipes === "function");
+// per-recipe leftover notes (site/data/storage-notes.json) replace the generic ones once "approved" is true
+const NOTES_FILE = path.join(root, "site/data/storage-notes.json");
+const NOTES = existsSync(NOTES_FILE) ? JSON.parse(readFileSync(NOTES_FILE, "utf8")) : {};
+if (NOTES.approved) await page.evaluate(n => Object.assign(STORAGE_NOTES, n), NOTES.notes || {});
 const data = await page.evaluate(() => { const order = recentRecipes(allRecipes().length).map(r => r.id); return allRecipes().filter(r => r.house).map(r => {
   const k = kitchenOf(r.cuisine), t = traits(r);
   return {

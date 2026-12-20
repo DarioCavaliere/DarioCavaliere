@@ -3546,7 +3546,9 @@ function methodHTML(r){
     <p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`;
 }
 /* How to keep a dish for the next day or two, picked by the kind of dish */
+const STORAGE_NOTES = {};   // per-recipe notes from site/data/storage-notes.json, filled in by site/tools/build.mjs once approved
 function storageTip(r){
+  if (STORAGE_NOTES[r.id]) return STORAGE_NOTES[r.id];
   const title = (r.title || "").toLowerCase(), ing = (r.ingredients || []).join(" ").toLowerCase(), all = title + " " + ing;
   const kind = r.art && r.art.kind, cat = r.category;
   const has = rx => rx.test(all), inTitle = rx => rx.test(title);
