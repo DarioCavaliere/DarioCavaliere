@@ -46,12 +46,20 @@ export default function RecipeScreen() {
   const addPlan = () => plus ? router.push({ pathname: '/pick', params: { add: r.id } })
     : Alert.alert('Plan your week with Daddolo+', 'The weekly meal planner is part of Daddolo+.', [{ text: 'Not now', style: 'cancel' }, { text: 'See Daddolo+', onPress: () => router.push('/plus') }]);
 
+  const heartBtn = <RoundBtn icon={isFav ? 'heart' : 'heart-outline'} on={isFav} onPress={() => fav(r)} label={isFav ? 'Remove from favourites' : 'Save to favourites'} />;
+  const shareBtn = <RoundBtn icon="share-outline" onPress={() => shareRecipe(r)} label="Share" />;
+
   return (<View style={{ flex: 1, backgroundColor: C.bg }}>
     <FloatScroll style={{ backgroundColor: C.bg }} contentContainerStyle={{ ...WIDE, padding: 16, paddingBottom: pill }}>
+      {/* iOS 26 wraps header buttons in a shared glass bubble that is shorter than our round buttons and clips them,
+          so on iOS each button is its own header item without that bubble */}
       <Stack.Screen options={{ title: '', headerRight: () => <View style={{ flexDirection: 'row', gap: 8, marginRight: Platform.OS === 'web' ? 12 : 0 }}>
-        <RoundBtn icon={isFav ? 'heart' : 'heart-outline'} on={isFav} onPress={() => fav(r)} label={isFav ? 'Remove from favourites' : 'Save to favourites'} />
-        <RoundBtn icon="share-outline" onPress={() => shareRecipe(r)} label="Share" />
-      </View> }} />
+        {heartBtn}{shareBtn}
+      </View>,
+        unstable_headerRightItems: () => [
+          { type: 'custom', element: heartBtn, hidesSharedBackground: true },
+          { type: 'custom', element: shareBtn, hidesSharedBackground: true },
+        ] }} />
       <Photo r={r} style={{ borderRadius: 28 }} />
       <Eyebrow style={{ marginTop: 16 }}>{[r.course || r.category, r.kitchen].filter(Boolean).join(' · ')}</Eyebrow>
       <H size={28} style={{ marginTop: 4 }}>{r.title}</H>

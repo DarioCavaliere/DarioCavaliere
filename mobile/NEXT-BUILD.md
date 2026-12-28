@@ -38,6 +38,10 @@ Built on 20 December 2026.
   - Both come from the recipe feed (`tip` and `guide`), so new tips need only a website upload.
 - [x] **Photo note only under generated photos.** Real photos (`realPhoto` in the feed: Onigiri and Pasta alla Norma so far) have no "visual representations" note.
 - [x] **New photos replace old ones.** Photo links carry a version (`pv` in the feed), so the app and the widget download a photo again when it changes.
+- [x] **Recipe screen: heart and share buttons no longer cut off (iOS 26).**
+  - **Problem:** on iOS 26 the iPhone puts top-bar buttons in a shared glass bubble that is shorter than our round buttons, so their circles were clipped (seen on an iPhone 14 Pro).
+  - **Fix:** in `src/app/recipe/[id].tsx`, on iOS each button is its own header item with the bubble turned off (`unstable_headerRightItems` with `hidesSharedBackground`). Android and the web keep the old layout.
+  - **Check on the iPhone** after the build: both circles whole, with a small gap between them.
 - [ ] **Coloured meal type icons on Home**, the same as the website.
   - **What:** a cup on a saucer (Breakfast), a soup bowl (Starters), a burger (Lunch), a cloche (Dinner) and a cake slice with a cherry (Dessert), before the label in each meal chip.
   - **Drawings:** copy the SVGs from `MEAL_IC` in `index.html` (24 x 24, flat fills, outline 1.3). Draw them with `react-native-svg`, which is already installed.
