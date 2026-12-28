@@ -39,7 +39,7 @@ Built on 20 December 2026.
 - [x] **Photo note only under generated photos.** Real photos (`realPhoto` in the feed: Onigiri and Pasta alla Norma so far) have no "visual representations" note.
 - [x] **New photos replace old ones.** Photo links carry a version (`pv` in the feed), so the app and the widget download a photo again when it changes.
 - [x] **Recipe screen: heart and share buttons no longer cut off (iOS 26).**
-  - **Problem:** on iOS 26 the iPhone puts top-bar buttons in a shared glass bubble that is shorter than our round buttons, so their circles were clipped (seen on an iPhone 14 Pro).
+  - **Problem:** on iOS 26 the iPhone puts top-bar buttons in a shared glass bubble that is shorter than our round buttons, so their circles were clipped (seen on an iPhone 14 Pro with iOS 26.7.3; fine on a 17 Pro Max).
   - **Fix:** in `src/app/recipe/[id].tsx`, on iOS each button is its own header item with the bubble turned off (`unstable_headerRightItems` with `hidesSharedBackground`). Android and the web keep the old layout.
   - **Check on the iPhone** after the build: both circles whole, with a small gap between them.
 - [ ] **Coloured meal type icons on Home**, the same as the website.
