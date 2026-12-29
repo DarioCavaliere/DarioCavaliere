@@ -42,7 +42,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 160,
+  "newRank": 161,
   "added": ""
  },
  {
@@ -93,7 +93,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 2,
+  "newRank": 3,
   "added": "2026-12-05"
  },
  {
@@ -148,8 +148,68 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 0,
+  "newRank": 1,
   "added": "2026-12-18"
+ },
+ {
+  "id": "h-curry-rice",
+  "slug": "",
+  "title": "Japanese curry rice with tofu",
+  "summary": "Kare raisu: a thick, mild Japanese curry with potatoes, carrots and tofu, made with ready-made curry roux and served over rice. Grated apple, ketchup, Worcestershire sauce and honey give it a more homemade flavour. Serves 8 to 10.",
+  "category": "Mains",
+  "course": "",
+  "kitchen": "Japanese",
+  "kitchenKey": "japanese",
+  "time": 60,
+  "serves": 8,
+  "kcal": 290,
+  "diet": "Vegetarian",
+  "vegetarian": true,
+  "spicy": false,
+  "allergens": [
+   "Gluten",
+   "Dairy",
+   "Soy"
+  ],
+  "ingredients": [
+   "450 g (1 lb) firm tofu, in cubes",
+   "Salt",
+   "Neutral cooking oil, for the pot",
+   "1 tbsp butter",
+   "2 large onions, in 1 cm (half-inch) slices",
+   "2 cloves garlic, minced",
+   "2 medium carrots, in diagonal chunks",
+   "3 potatoes, in big bite-sized chunks (Yukon Gold work well)",
+   "1.2 litres (5 cups) water or vegetable stock",
+   "1 box (about 220 g) Japanese curry roux, such as Golden Curry, Vermont, Java, Torokeru or Kokumaro (made with wheat flour; check the label, as some contain meat extract)",
+   "1 red apple (Fuji or Honeycrisp), peeled and finely grated, optional",
+   "1 tbsp vegetarian Worcestershire sauce, optional",
+   "1 tbsp ketchup, optional",
+   "1 tbsp honey, optional",
+   "Cooked Japanese rice, to serve"
+  ],
+  "steps": [
+   "Prep: peel the potatoes, cut them into big bite-sized chunks and soak them in a bowl of water for 15 minutes. Peel the carrots and cut them into diagonal chunks, slice the onions about 1 cm wide and mince the garlic. Pat the tofu dry and salt it. If you use the apple, peel it and grate it finely.",
+   "Sear the tofu: heat a little oil in a large pot over medium heat. Add the tofu and sear it for about 2 minutes, until the sides are lightly browned, then take it out onto a plate.",
+   "Cook the onions: melt the butter in the same pot, add the onions and cook for about 8 minutes, until they're caramelised and translucent. Add the garlic and cook for 30 seconds.",
+   "Add the vegetables: drain the potatoes and stir them into the pot with the carrots for another minute. Put the tofu back and pour in the water or stock.",
+   "The extras: if you like, add the grated apple, ketchup, Worcestershire sauce and honey. They're optional, but they help give the curry a more homemade flavour.",
+   "Simmer: stir, cover with a lid and simmer for about 20 minutes, stirring now and then. Check the potatoes are done by piercing one with a skewer, and skim off any foam with a strainer.",
+   "Add the roux: turn off the heat, break in the curry roux and stir until every block has fully dissolved.",
+   "Thicken: turn the heat to medium-low and simmer for 15 minutes more, stirring, until the sauce is thick. Serve over a bowl or plate of rice."
+  ],
+  "keep": "Cool it, then keep it covered in the fridge for 2 to 3 days. Reheat it gently until piping hot and serve it with fresh rice.",
+  "photo": false,
+  "realPhoto": false,
+  "tags": [
+   "cosy",
+   "hungry",
+   "dinner",
+   "vegetarian"
+  ],
+  "healthy": 0,
+  "newRank": 0,
+  "added": "2026-12-29"
  },
  {
   "id": "h-shakshuka",
@@ -196,7 +256,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 159,
+  "newRank": 160,
   "added": ""
  },
  {
@@ -243,7 +303,7 @@
    "vegetarian"
   ],
   "healthy": 1,
-  "newRank": 158,
+  "newRank": 159,
   "added": ""
  },
  {
@@ -290,7 +350,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 157,
+  "newRank": 158,
   "added": ""
  },
  {
@@ -337,7 +397,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 156,
+  "newRank": 157,
   "added": ""
  },
  {
@@ -384,7 +444,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 155,
+  "newRank": 156,
   "added": ""
  },
  {
@@ -432,7 +492,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 154,
+  "newRank": 155,
   "added": ""
  },
  {
@@ -482,7 +542,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 153,
+  "newRank": 154,
   "added": ""
  },
  {
@@ -530,7 +590,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 152,
+  "newRank": 153,
   "added": ""
  },
  {
@@ -577,7 +637,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 151,
+  "newRank": 152,
   "added": ""
  },
  {
@@ -628,7 +688,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 150,
+  "newRank": 151,
   "added": ""
  },
  {
@@ -676,7 +736,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 149,
+  "newRank": 150,
   "added": ""
  },
  {
@@ -723,7 +783,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 148,
+  "newRank": 149,
   "added": ""
  },
  {
@@ -768,7 +828,7 @@
    "lunch"
   ],
   "healthy": 1,
-  "newRank": 147,
+  "newRank": 148,
   "added": ""
  },
  {
@@ -820,7 +880,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 146,
+  "newRank": 147,
   "added": ""
  },
  {
@@ -866,7 +926,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 145,
+  "newRank": 146,
   "added": ""
  },
  {
@@ -912,7 +972,7 @@
    "vegetarian"
   ],
   "healthy": 2,
-  "newRank": 144,
+  "newRank": 145,
   "added": ""
  },
  {
@@ -961,7 +1021,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 143,
+  "newRank": 144,
   "added": ""
  },
  {
@@ -1008,7 +1068,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 142,
+  "newRank": 143,
   "added": ""
  },
  {
@@ -1058,7 +1118,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 141,
+  "newRank": 142,
   "added": ""
  },
  {
@@ -1106,7 +1166,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 140,
+  "newRank": 141,
   "added": ""
  },
  {
@@ -1145,7 +1205,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 139,
+  "newRank": 140,
   "added": ""
  },
  {
@@ -1191,7 +1251,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 138,
+  "newRank": 139,
   "added": ""
  },
  {
@@ -1238,7 +1298,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 137,
+  "newRank": 138,
   "added": ""
  },
  {
@@ -1282,7 +1342,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 136,
+  "newRank": 137,
   "added": ""
  },
  {
@@ -1326,7 +1386,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 135,
+  "newRank": 136,
   "added": ""
  },
  {
@@ -1374,7 +1434,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 134,
+  "newRank": 135,
   "added": ""
  },
  {
@@ -1419,7 +1479,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 133,
+  "newRank": 134,
   "added": ""
  },
  {
@@ -1482,7 +1542,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 132,
+  "newRank": 133,
   "added": ""
  },
  {
@@ -1530,7 +1590,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 131,
+  "newRank": 132,
   "added": ""
  },
  {
@@ -1578,7 +1638,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 130,
+  "newRank": 131,
   "added": ""
  },
  {
@@ -1625,7 +1685,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 129,
+  "newRank": 130,
   "added": ""
  },
  {
@@ -1672,7 +1732,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 128,
+  "newRank": 129,
   "added": ""
  },
  {
@@ -1721,7 +1781,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 127,
+  "newRank": 128,
   "added": ""
  },
  {
@@ -1769,7 +1829,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 126,
+  "newRank": 127,
   "added": ""
  },
  {
@@ -1816,7 +1876,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 125,
+  "newRank": 126,
   "added": ""
  },
  {
@@ -1862,7 +1922,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 124,
+  "newRank": 125,
   "added": ""
  },
  {
@@ -1911,7 +1971,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 123,
+  "newRank": 124,
   "added": ""
  },
  {
@@ -1958,7 +2018,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 122,
+  "newRank": 123,
   "added": ""
  },
  {
@@ -2004,7 +2064,7 @@
    "dinner"
   ],
   "healthy": 1,
-  "newRank": 121,
+  "newRank": 122,
   "added": ""
  },
  {
@@ -2044,7 +2104,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 120,
+  "newRank": 121,
   "added": ""
  },
  {
@@ -2086,7 +2146,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 119,
+  "newRank": 120,
   "added": ""
  },
  {
@@ -2125,7 +2185,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 118,
+  "newRank": 119,
   "added": ""
  },
  {
@@ -2169,7 +2229,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 117,
+  "newRank": 118,
   "added": ""
  },
  {
@@ -2217,7 +2277,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 116,
+  "newRank": 117,
   "added": ""
  },
  {
@@ -2259,7 +2319,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 115,
+  "newRank": 116,
   "added": ""
  },
  {
@@ -2300,7 +2360,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 114,
+  "newRank": 115,
   "added": ""
  },
  {
@@ -2340,7 +2400,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 113,
+  "newRank": 114,
   "added": ""
  },
  {
@@ -2383,7 +2443,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 112,
+  "newRank": 113,
   "added": ""
  },
  {
@@ -2424,7 +2484,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 111,
+  "newRank": 112,
   "added": ""
  },
  {
@@ -2464,7 +2524,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 110,
+  "newRank": 111,
   "added": ""
  },
  {
@@ -2508,7 +2568,7 @@
    "dessert"
   ],
   "healthy": 0,
-  "newRank": 109,
+  "newRank": 110,
   "added": ""
  },
  {
@@ -2558,7 +2618,7 @@
    "dessert"
   ],
   "healthy": 0,
-  "newRank": 108,
+  "newRank": 109,
   "added": ""
  },
  {
@@ -2599,7 +2659,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 107,
+  "newRank": 108,
   "added": ""
  },
  {
@@ -2646,7 +2706,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 106,
+  "newRank": 107,
   "added": ""
  },
  {
@@ -2693,7 +2753,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 105,
+  "newRank": 106,
   "added": ""
  },
  {
@@ -2741,7 +2801,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 104,
+  "newRank": 105,
   "added": ""
  },
  {
@@ -2788,7 +2848,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 103,
+  "newRank": 104,
   "added": ""
  },
  {
@@ -2830,7 +2890,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 102,
+  "newRank": 103,
   "added": ""
  },
  {
@@ -2879,7 +2939,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 101,
+  "newRank": 102,
   "added": ""
  },
  {
@@ -2928,7 +2988,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 100,
+  "newRank": 101,
   "added": ""
  },
  {
@@ -2975,7 +3035,7 @@
    "lunch"
   ],
   "healthy": 2,
-  "newRank": 99,
+  "newRank": 100,
   "added": ""
  },
  {
@@ -3026,7 +3086,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 98,
+  "newRank": 99,
   "added": ""
  },
  {
@@ -3072,7 +3132,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 97,
+  "newRank": 98,
   "added": ""
  },
  {
@@ -3122,7 +3182,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 96,
+  "newRank": 97,
   "added": ""
  },
  {
@@ -3173,7 +3233,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 95,
+  "newRank": 96,
   "added": ""
  },
  {
@@ -3221,7 +3281,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 94,
+  "newRank": 95,
   "added": ""
  },
  {
@@ -3271,7 +3331,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 93,
+  "newRank": 94,
   "added": ""
  },
  {
@@ -3318,7 +3378,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 92,
+  "newRank": 93,
   "added": ""
  },
  {
@@ -3367,7 +3427,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 91,
+  "newRank": 92,
   "added": ""
  },
  {
@@ -3417,7 +3477,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 90,
+  "newRank": 91,
   "added": ""
  },
  {
@@ -3464,7 +3524,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 89,
+  "newRank": 90,
   "added": ""
  },
  {
@@ -3512,7 +3572,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 88,
+  "newRank": 89,
   "added": ""
  },
  {
@@ -3560,7 +3620,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 87,
+  "newRank": 88,
   "added": ""
  },
  {
@@ -3608,7 +3668,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 86,
+  "newRank": 87,
   "added": ""
  },
  {
@@ -3656,7 +3716,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 85,
+  "newRank": 86,
   "added": ""
  },
  {
@@ -3706,7 +3766,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 84,
+  "newRank": 85,
   "added": ""
  },
  {
@@ -3755,7 +3815,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 83,
+  "newRank": 84,
   "added": ""
  },
  {
@@ -3804,7 +3864,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 82,
+  "newRank": 83,
   "added": ""
  },
  {
@@ -3849,7 +3909,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 81,
+  "newRank": 82,
   "added": ""
  },
  {
@@ -3899,7 +3959,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 80,
+  "newRank": 81,
   "added": ""
  },
  {
@@ -3947,7 +4007,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 79,
+  "newRank": 80,
   "added": ""
  },
  {
@@ -3997,7 +4057,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 78,
+  "newRank": 79,
   "added": ""
  },
  {
@@ -4045,7 +4105,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 77,
+  "newRank": 78,
   "added": ""
  },
  {
@@ -4093,7 +4153,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 76,
+  "newRank": 77,
   "added": ""
  },
  {
@@ -4141,7 +4201,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 75,
+  "newRank": 76,
   "added": ""
  },
  {
@@ -4193,7 +4253,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 74,
+  "newRank": 75,
   "added": ""
  },
  {
@@ -4241,7 +4301,7 @@
    "vegetarian"
   ],
   "healthy": 2,
-  "newRank": 73,
+  "newRank": 74,
   "added": ""
  },
  {
@@ -4290,7 +4350,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 72,
+  "newRank": 73,
   "added": ""
  },
  {
@@ -4337,7 +4397,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 71,
+  "newRank": 72,
   "added": ""
  },
  {
@@ -4390,7 +4450,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 7,
+  "newRank": 8,
   "added": "2026-12-05"
  },
  {
@@ -4444,7 +4504,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 6,
+  "newRank": 7,
   "added": "2026-12-05"
  },
  {
@@ -4498,7 +4558,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 5,
+  "newRank": 6,
   "added": "2026-12-05"
  },
  {
@@ -4543,7 +4603,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 4,
+  "newRank": 5,
   "added": "2026-12-05"
  },
  {
@@ -4594,7 +4654,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 3,
+  "newRank": 4,
   "added": "2026-12-05"
  },
  {
@@ -4651,7 +4711,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 1,
+  "newRank": 2,
   "added": "2026-12-16"
  },
  {
@@ -4699,7 +4759,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 70,
+  "newRank": 71,
   "added": ""
  },
  {
@@ -4744,7 +4804,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 69,
+  "newRank": 70,
   "added": ""
  },
  {
@@ -4794,7 +4854,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 68,
+  "newRank": 69,
   "added": ""
  },
  {
@@ -4845,7 +4905,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 67,
+  "newRank": 68,
   "added": ""
  },
  {
@@ -4892,7 +4952,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 66,
+  "newRank": 67,
   "added": ""
  },
  {
@@ -4938,7 +4998,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 65,
+  "newRank": 66,
   "added": ""
  },
  {
@@ -4989,7 +5049,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 64,
+  "newRank": 65,
   "added": ""
  },
  {
@@ -5042,7 +5102,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 63,
+  "newRank": 64,
   "added": ""
  },
  {
@@ -5096,7 +5156,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 62,
+  "newRank": 63,
   "added": ""
  },
  {
@@ -5148,7 +5208,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 61,
+  "newRank": 62,
   "added": ""
  },
  {
@@ -5199,7 +5259,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 60,
+  "newRank": 61,
   "added": ""
  },
  {
@@ -5253,7 +5313,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 59,
+  "newRank": 60,
   "added": ""
  },
  {
@@ -5308,7 +5368,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 58,
+  "newRank": 59,
   "added": ""
  },
  {
@@ -5363,7 +5423,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 57,
+  "newRank": 58,
   "added": ""
  },
  {
@@ -5416,7 +5476,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 56,
+  "newRank": 57,
   "added": ""
  },
  {
@@ -5467,7 +5527,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 55,
+  "newRank": 56,
   "added": ""
  },
  {
@@ -5521,7 +5581,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 54,
+  "newRank": 55,
   "added": ""
  },
  {
@@ -5575,7 +5635,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 53,
+  "newRank": 54,
   "added": ""
  },
  {
@@ -5626,7 +5686,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 52,
+  "newRank": 53,
   "added": ""
  },
  {
@@ -5672,7 +5732,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 51,
+  "newRank": 52,
   "added": ""
  },
  {
@@ -5715,7 +5775,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 50,
+  "newRank": 51,
   "added": ""
  },
  {
@@ -5764,7 +5824,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 49,
+  "newRank": 50,
   "added": ""
  },
  {
@@ -5811,7 +5871,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 48,
+  "newRank": 49,
   "added": ""
  },
  {
@@ -5861,7 +5921,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 47,
+  "newRank": 48,
   "added": ""
  },
  {
@@ -5913,7 +5973,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 46,
+  "newRank": 47,
   "added": ""
  },
  {
@@ -5963,7 +6023,7 @@
    "lunch"
   ],
   "healthy": 0,
-  "newRank": 45,
+  "newRank": 46,
   "added": ""
  },
  {
@@ -6015,7 +6075,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 44,
+  "newRank": 45,
   "added": ""
  },
  {
@@ -6064,7 +6124,7 @@
    "vegetarian"
   ],
   "healthy": 3,
-  "newRank": 43,
+  "newRank": 44,
   "added": ""
  },
  {
@@ -6114,7 +6174,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 42,
+  "newRank": 43,
   "added": ""
  },
  {
@@ -6162,7 +6222,7 @@
    "vegetarian"
   ],
   "healthy": 1,
-  "newRank": 41,
+  "newRank": 42,
   "added": ""
  },
  {
@@ -6211,7 +6271,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 40,
+  "newRank": 41,
   "added": ""
  },
  {
@@ -6261,7 +6321,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 39,
+  "newRank": 40,
   "added": ""
  },
  {
@@ -6312,7 +6372,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 38,
+  "newRank": 39,
   "added": ""
  },
  {
@@ -6360,7 +6420,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 37,
+  "newRank": 38,
   "added": ""
  },
  {
@@ -6410,7 +6470,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 36,
+  "newRank": 37,
   "added": ""
  },
  {
@@ -6462,7 +6522,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 35,
+  "newRank": 36,
   "added": ""
  },
  {
@@ -6513,7 +6573,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 34,
+  "newRank": 35,
   "added": ""
  },
  {
@@ -6559,7 +6619,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 33,
+  "newRank": 34,
   "added": ""
  },
  {
@@ -6611,7 +6671,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 32,
+  "newRank": 33,
   "added": ""
  },
  {
@@ -6664,7 +6724,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 31,
+  "newRank": 32,
   "added": ""
  },
  {
@@ -6711,7 +6771,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 30,
+  "newRank": 31,
   "added": ""
  },
  {
@@ -6758,7 +6818,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 29,
+  "newRank": 30,
   "added": ""
  },
  {
@@ -6810,7 +6870,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 28,
+  "newRank": 29,
   "added": ""
  },
  {
@@ -6862,7 +6922,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 27,
+  "newRank": 28,
   "added": ""
  },
  {
@@ -6907,7 +6967,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 26,
+  "newRank": 27,
   "added": ""
  },
  {
@@ -6954,7 +7014,7 @@
    "vegan"
   ],
   "healthy": 0,
-  "newRank": 25,
+  "newRank": 26,
   "added": ""
  },
  {
@@ -7004,7 +7064,7 @@
    "dinner"
   ],
   "healthy": 0,
-  "newRank": 24,
+  "newRank": 25,
   "added": ""
  },
  {
@@ -7053,7 +7113,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 23,
+  "newRank": 24,
   "added": ""
  },
  {
@@ -7101,7 +7161,7 @@
    "vegan"
   ],
   "healthy": 2,
-  "newRank": 22,
+  "newRank": 23,
   "added": ""
  },
  {
@@ -7147,7 +7207,7 @@
    "lunch"
   ],
   "healthy": 1,
-  "newRank": 21,
+  "newRank": 22,
   "added": ""
  },
  {
@@ -7199,7 +7259,7 @@
    "dinner"
   ],
   "healthy": 3,
-  "newRank": 20,
+  "newRank": 21,
   "added": ""
  },
  {
@@ -7251,7 +7311,7 @@
    "vegetarian"
   ],
   "healthy": 2,
-  "newRank": 19,
+  "newRank": 20,
   "added": ""
  },
  {
@@ -7306,7 +7366,7 @@
    "dinner"
   ],
   "healthy": 3,
-  "newRank": 18,
+  "newRank": 19,
   "added": ""
  },
  {
@@ -7359,7 +7419,7 @@
    "vegan"
   ],
   "healthy": 3,
-  "newRank": 17,
+  "newRank": 18,
   "added": ""
  },
  {
@@ -7413,7 +7473,7 @@
    "dinner"
   ],
   "healthy": 3,
-  "newRank": 16,
+  "newRank": 17,
   "added": ""
  },
  {
@@ -7468,7 +7528,7 @@
    "dinner"
   ],
   "healthy": 3,
-  "newRank": 15,
+  "newRank": 16,
   "added": ""
  },
  {
@@ -7520,7 +7580,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 14,
+  "newRank": 15,
   "added": ""
  },
  {
@@ -7568,7 +7628,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 13,
+  "newRank": 14,
   "added": ""
  },
  {
@@ -7627,7 +7687,7 @@
    "vegan"
   ],
   "healthy": 3,
-  "newRank": 12,
+  "newRank": 13,
   "added": ""
  },
  {
@@ -7682,7 +7742,7 @@
    "vegetarian"
   ],
   "healthy": 3,
-  "newRank": 8,
+  "newRank": 9,
   "added": "2026-11-28"
  },
  {
@@ -7732,7 +7792,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 11,
+  "newRank": 12,
   "added": ""
  },
  {
@@ -7781,7 +7841,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 10,
+  "newRank": 11,
   "added": ""
  },
  {
@@ -7829,7 +7889,7 @@
    "vegetarian"
   ],
   "healthy": 0,
-  "newRank": 9,
+  "newRank": 10,
   "added": ""
  }
 ]
