@@ -40,7 +40,10 @@ const GUIDES = [
     recipes: ["j-shio", "j-shoyu", "j-miso", "j-tonkotsu", "j-mayu", "j-veg-miso", "j-vegan-shoyu", "j-vegan-tantan", "j-tantanmen", "j-tsukemen", "j-mazesoba", "j-hiyashi", "m-birria-ramen"], ask: "New to ramen at home?" },
   { slug: "gnocchi", published: "2026-12-30", title: "How to make homemade gnocchi", description: "How to make soft homemade potato gnocchi: the right potatoes, how much flour to use, shaping, cooking and freezing them, plus quick ricotta gnocchi.",
     lede: "Homemade gnocchi need only potatoes, flour and a little salt. The secret is in the details: the right potatoes, as little flour as possible and a light hand, so they come out soft rather than heavy.\n\nThis guide covers classic potato gnocchi step by step, and ends with ricotta gnocchi, a quicker version without potatoes.",
-    recipes: ["i-sorrentina", "r-gnocchi-ricotta"], ask: "Making the gnocchi yourself?" }
+    recipes: ["i-sorrentina", "r-gnocchi-ricotta"], ask: "Making the gnocchi yourself?" },
+  { slug: "leftovers", published: "2026-12-30", title: "Cooking with leftovers", description: "How to use up leftovers: stale bread for panzanella and meatballs, Christmas pandoro and torrone in desserts, and cooked rice for arancini and supplì.",
+    lede: "Some of the best Italian dishes were born to use up what was left: stale bread, the last of the Christmas sweets, rice cooked the day before. Far from being second best, these dishes often work better with leftovers than with fresh ingredients.\n\nHere's how to use them, with the recipes on Daddolo that make the most of each one.",
+    recipes: ["i-panzanella", "r-panzanella-fagioli", "i-polpette", "r-cheesecake-pandoro", "r-tortino", "i-arancini", "i-suppli"], ask: "Got leftovers to use up?" }
 ].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
 // a short version for each recipe photo, from the photo files themselves: a new photo gets a new address, so browsers
 // and Cloudflare don't keep showing the old one (photos are cached for 30 days)
