@@ -3538,7 +3538,7 @@ function methodHTML(r){
   return `<p class="method-intro">${intro}</p>
     <ol class="steps">${mqAnnotate(lines, r.ingredients).map((parts, i) => `<li><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
     ${PERSONAL_TIPS[r.id] ? `<section class="tipbox"><h4>Personal tip</h4>${PERSONAL_TIPS[r.id].split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</section>` : ""}
-    ${GUIDE_LINKS[r.id] ? `<p class="guide-link">Making the pasta yourself? Read <a href="${esc(GUIDE_LINKS[r.id].url)}">${esc(GUIDE_LINKS[r.id].title)}</a>.</p>` : ""}
+    ${GUIDE_LINKS[r.id] ? `<p class="guide-link">${esc(GUIDE_LINKS[r.id].ask || "Making the pasta yourself?")} Read <a href="${esc(GUIDE_LINKS[r.id].url)}">${esc(GUIDE_LINKS[r.id].title)}</a>.</p>` : ""}
     <section class="keep"><h4>Keeping leftovers</h4><p>${esc(storageTip(r))}</p></section>
     ${REAL_PHOTOS.has(r.id) ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}`;
 }

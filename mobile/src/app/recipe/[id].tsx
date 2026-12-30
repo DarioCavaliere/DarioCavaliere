@@ -101,7 +101,7 @@ export default function RecipeScreen() {
         <T style={{ flex: 1 }}>{parts.map((x, j) => typeof x === 'string' ? x
           : <Text key={j}>{' '}<Text style={st.mq}>{`\u00a0${fmtAmount(x.q * factor)}${x.unit ? '\u00a0' + x.unit : ''}\u00a0`}</Text></Text>)}</T></View>)}
       {r.tip ? <View style={[st.keep, st.tip]}><CardText><Text style={st.keepH}>Personal tip</Text>{r.tip.split(/\n\s*\n/).map((p, i) => <T key={i} style={i ? { marginTop: 8 } : undefined}>{p.trim()}</T>)}</CardText></View> : null}
-      {r.guide ? <Pressable accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(SITE + r.guide!.url)} style={{ marginTop: 12 }}><T>Making the pasta yourself? Read <Text style={{ fontFamily: F.display, textDecorationLine: 'underline' }}>{r.guide.title}</Text>.</T></Pressable> : null}
+      {r.guide ? <Pressable accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(SITE + r.guide!.url)} style={{ marginTop: 12 }}><T>{r.guide.ask || 'Making the pasta yourself?'} Read <Text style={{ fontFamily: F.display, textDecorationLine: 'underline' }}>{r.guide.title}</Text>.</T></Pressable> : null}
       {r.keep ? <View style={st.keep}><CardText><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></CardText></View> : null}
       {r.realPhoto ? null : <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</T>}
       <T style={{ marginTop: 6, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Calories, diet labels and allergens are worked out from the ingredients and are estimates.</T>

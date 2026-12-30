@@ -1,6 +1,6 @@
 {
  "_about": "Google page titles (the <title> tag and share title) for recipes whose plain name is too short or too long. The title on the page itself doesn't change. DRAFT until Dario approves: set \"approved\": true to use them.",
- "approved": false,
+ "approved": true,
  "titles": {
   "h-shakshuka": "Shakshuka (eggs in spiced tomato sauce)",
   "h-tiramisu": "Tiramisù (coffee and mascarpone dessert)",

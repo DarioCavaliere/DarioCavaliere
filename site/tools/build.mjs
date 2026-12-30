@@ -31,7 +31,16 @@ const TIPS = existsSync(path.join(SITE, "data/personal-tips.json")) ? JSON.parse
 const GUIDES = [
   { slug: "fresh-pasta", published: "2026-12-20", title: "How I make fresh pasta", description: "How I make fresh egg pasta for tagliatelle at home: the dough, kneading, resting, rolling with a pasta machine, cutting and cooking.",
     lede: "There's something quite satisfying about making pasta from scratch. It doesn't require much: just eggs, flour, a bit of patience and, ideally, a pasta machine. Once you've done it a couple of times, the whole process becomes pretty straightforward.\n\nThis is the dough I use for homemade tagliatelle. The quantities below make enough for 4 people.",
-    recipes: ["i-tagliatelle"] }
+    recipes: ["i-tagliatelle"], ask: "Making the pasta yourself?" },
+  { slug: "risotto", published: "2026-12-30", title: "How to make a good risotto", description: "How to make a creamy risotto at home: choosing the rice, hot stock, toasting the grains, adding the stock a ladle at a time, and the final mantecatura with butter and cheese.",
+    lede: "A good risotto isn't difficult, but it does follow a few rules. The rice has to be toasted, the stock has to be hot, and the butter and cheese go in at the very end, off the heat.\n\nThis guide walks through each step, and the same method works for every risotto on Daddolo, from a simple saffron risotto to pumpkin or seafood.",
+    recipes: ["h-milanese", "s-zucca", "r-risotto-hokkaido", "r-risotto-pomodorini", "r-risotto-arancia"], ask: "Want it extra creamy?" },
+  { slug: "ramen", published: "2026-12-30", title: "How to make ramen at home", description: "How to make ramen at home: the broth, the tare, the aroma oil, the noodles and the toppings, and how shio, shoyu, miso, tonkotsu, tsukemen and mazesoba differ.",
+    lede: "Ramen looks complicated, but every bowl is built from the same five parts: broth, tare, aroma oil, noodles and toppings. Once you know what each one does, you can make a very good bowl at home, often in under an hour.\n\nThis guide explains each part and how the different styles on Daddolo use them.",
+    recipes: ["j-shio", "j-shoyu", "j-miso", "j-tonkotsu", "j-mayu", "j-veg-miso", "j-vegan-shoyu", "j-vegan-tantan", "j-tantanmen", "j-tsukemen", "j-mazesoba", "j-hiyashi", "m-birria-ramen"], ask: "New to ramen at home?" },
+  { slug: "gnocchi", published: "2026-12-30", title: "How to make homemade gnocchi", description: "How to make soft homemade potato gnocchi: the right potatoes, how much flour to use, shaping, cooking and freezing them, plus quick ricotta gnocchi.",
+    lede: "Homemade gnocchi need only potatoes, flour and a little salt. The secret is in the details: the right potatoes, as little flour as possible and a light hand, so they come out soft rather than heavy.\n\nThis guide covers classic potato gnocchi step by step, and ends with ricotta gnocchi, a quicker version without potatoes.",
+    recipes: ["i-sorrentina", "r-gnocchi-ricotta"], ask: "Making the gnocchi yourself?" }
 ].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
 // a short version for each recipe photo, from the photo files themselves: a new photo gets a new address, so browsers
 // and Cloudflare don't keep showing the old one (photos are cached for 30 days)
@@ -140,7 +149,7 @@ ${extra}</head>`;
 const topbar = () => `<header class="top"><a class="brand" href="/" aria-label="${esc(cfg.siteName)} home"><img src="/img/logo.png" alt="${esc(cfg.siteName)}" width="209" height="78"><span>${esc(cfg.tagline)}</span></a>
 <form class="search" role="search" action="/" method="get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" maxlength="80"><div class="sugg" id="sugg" role="listbox" hidden></div></form>
 <nav class="nav"><a href="/recipes/">All recipes</a><a href="/#fridge">What's in your kitchen?</a><a class="pill" href="/#list">Shopping list</a></nav></header>`;
-const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · ${GUIDES.map(g => `<a href="/guides/${g.slug}/">${esc(g.title)}</a> · `).join("")}<a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+const footer = () => `<footer class="foot"><p><a href="/">${esc(cfg.siteName)}</a> · ${esc(cfg.tagline)} · <a href="/recipes/">All recipes</a> · ${GUIDES.length ? `<a href="/guides/">Guides</a> · ` : ""}<a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 <div class="fine">
     <p><b>Good to know.</b> Recipes on Daddolo are for general information and home cooking only. Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from the ingredient list and are estimates, not guarantees. If you have a food allergy, intolerance or a medical or dietary condition, always check product labels and ask a doctor or dietitian before relying on a recipe. Cooking times and temperatures vary between ovens and hobs; make sure food, especially meat, fish and eggs, is cooked safely. Unless they're real photos of the dish, food images are visual representations of the recipe; actual results may vary depending on ingredients, preparation and presentation.</p>
     <p>© ${Math.max(2026, new Date().getFullYear())} Daddolo · daddolo.com. All rights reserved. Unless stated otherwise, the recipes, text, photos and logo on this site belong to Daddolo and may not be copied or republished without permission. You're welcome to share links to any recipe.</p>
@@ -207,7 +216,7 @@ ${topbar()}
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
       <ol>${mqAnnotate(r.steps, r.ingredients).map((parts, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
       ${tipBox(r.id)}
-      ${GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<p class="guide-link">Making the pasta yourself? Read <a href="/guides/${g.slug}/">${esc(g.title.charAt(0).toLowerCase() + g.title.slice(1))}</a>.</p>`).join("")}
+      ${GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<p class="guide-link">${esc(g.ask)} Read <a href="/guides/${g.slug}/">${esc(g.title.charAt(0).toLowerCase() + g.title.slice(1))}</a>.</p>`).join("")}
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
       ${r.realPhoto ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}
     </section>
@@ -291,7 +300,7 @@ function appPage(){
   app = app.replace(/"([\w-]+)": \{src:"assets\/food\/\1\.webp"/g, (m, id) => PV[id] ? `"${id}": {v:"${PV[id]}", src:"assets/food/${id}.webp?v=${PV[id]}"` : m);
   const tips = Object.fromEntries(Object.entries(TIPS).filter(([k, v]) => !k.startsWith("_") && String(v).trim()));
   app = app.replace("const PERSONAL_TIPS = {};", () => `const PERSONAL_TIPS = ${JSON.stringify(tips)};`)
-    .replace("const GUIDE_LINKS = {};", () => `const GUIDE_LINKS = ${JSON.stringify(Object.fromEntries(GUIDES.flatMap(g => g.recipes.map(id => [id, { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1) }]))))};`);
+    .replace("const GUIDE_LINKS = {};", () => `const GUIDE_LINKS = ${JSON.stringify(Object.fromEntries(GUIDES.flatMap(g => g.recipes.map(id => [id, { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1), ask: g.ask }]))))};`);
   if (NOTES.approved) app = app.replace("const STORAGE_NOTES = {};", () => `const STORAGE_NOTES = ${JSON.stringify(NOTES.notes || {})};`);
   const urls = Object.fromEntries(recipes.map(r => [r.id, r.url]));
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: BASE + "/", description: cfg.description };
@@ -416,12 +425,29 @@ function guidePage(g){
 <body>
 <div class="wrap">
 ${topbar()}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <span aria-current="page">${esc(g.title)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/guides/">Guides</a> › <span aria-current="page">${esc(g.title)}</span></nav>
 <main class="legal-page guide">
   <header class="rhead"><p class="eyebrow">Guide</p><h1>${esc(g.title)}</h1>
   ${g.lede.split("\n\n").map(p => `<p class="lede">${esc(p)}</p>`).join("")}</header>
   ${body}
   ${linked.length ? `<section class="panel legal"><h2>Try it with</h2><ul>${linked.map(r => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : ""}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
+function guidesIndex(){
+  return head({ title: `Cooking guides – ${cfg.siteName}`, description: clip(`Step-by-step cooking guides from ${cfg.siteName}: ${GUIDES.map(g => g.title.toLowerCase()).join(", ")}.`, 158), url: "/guides/", image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: "Cooking guides" }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <span aria-current="page">Guides</span></nav>
+<main class="legal-page guide">
+  <header class="rhead"><p class="eyebrow">Guides</p><h1>Cooking guides</h1><p class="lede">The techniques behind the recipes, explained step by step.</p></header>
+  ${GUIDES.map(g => `<section class="panel legal"><h2><a href="/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p><p><a href="/guides/${g.slug}/">Read the guide</a></p></section>`).join("\n  ")}
 </main>
 ${footer()}
 </div>
@@ -489,7 +515,7 @@ write("js/recipe.js", readFileSync(path.join(SITE, "src/recipe.js")));
 const appFeed = JSON.stringify({ v: 1, updated: new Date().toISOString().slice(0, 10), recipes: recipes.map(r => ({
   id: r.id, slug: r.slug, title: r.title, summary: r.summary, category: r.category, course: r.course, kitchen: r.kitchen, kitchenKey: r.kitchenKey,
   time: r.time, serves: r.serves, kcal: r.kcal, diet: r.diet, vegetarian: r.vegetarian, spicy: r.spicy, allergens: r.allergens,
-  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, pv: PV[r.id] || "", tip: String(TIPS[r.id] || "").trim() || undefined, guide: (g => g ? { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1) } : undefined)(GUIDES.find(g => g.recipes.includes(r.id))), realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
+  ingredients: r.ingredients, steps: r.steps, keep: r.keep, photo: r.photo, pv: PV[r.id] || "", tip: String(TIPS[r.id] || "").trim() || undefined, guide: (g => g ? { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1), ask: g.ask } : undefined)(GUIDES.find(g => g.recipes.includes(r.id))), realPhoto: !!r.realPhoto, tags: r.tags || [], healthy: r.healthy || 0, newRank: r.newRank ?? 9999, added: r.added || "", faq: FAQS[r.id] })) });
 write("data/app-recipes.json", appFeed);
 // the same feed built into the app, so it has recipes even before it can reach daddolo.com
 if (existsSync(path.join(ROOT, "mobile/assets"))) { mkdirSync(path.join(ROOT, "mobile/assets/data"), { recursive: true }); writeFileSync(path.join(ROOT, "mobile/assets/data/recipes.json"), appFeed); }
@@ -498,6 +524,7 @@ write("404.html", head({ title: `Page not found – ${cfg.siteName}`, descriptio
 write("privacy/index.html", privacyPage());
 write("terms/index.html", termsPage());
 for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
+if (GUIDES.length) write("guides/index.html", guidesIndex());
 write("about/index.html", aboutPage());
 write("contact/index.html", contactPage());
 if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
@@ -512,6 +539,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${abs("/contact/")}</loc></url>
   <url><loc>${abs("/privacy/")}</loc></url>
   <url><loc>${abs("/terms/")}</loc></url>
+  <url><loc>${abs("/guides/")}</loc></url>
 ${GUIDES.map(g => `  <url><loc>${abs(`/guides/${g.slug}/`)}</loc></url>`).join("\n")}
 ${HUBS.filter(h => recipes.some(r => inHub(h, r))).map(h => `  <url><loc>${abs(`/recipes/${h.slug}/`)}</loc></url>`).join("\n")}
 ${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp${pv(r.id)}`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
