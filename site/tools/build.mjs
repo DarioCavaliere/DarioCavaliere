@@ -58,7 +58,9 @@ const AUTHOR = { "@type": "Person", name: cfg.author || "Dario C.", url: BASE + 
 // clearer Google titles for some recipes (site/data/seo-titles.json), used once approved
 const SEO = (f => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {})(path.join(SITE, "data/seo-titles.json"));
 const seoTitle = r => { const t = SEO.approved && SEO.titles?.[r.id]; if (!t) return `${r.title} recipe – ${cfg.siteName}`;
-  const full = `${t} recipe – ${cfg.siteName}`; return full.length <= 60 ? full : `${t} recipe`; };
+  const base = /\brecipe\b/i.test(t) ? t : `${t} recipe`;   // a title can carry "recipe" itself, e.g. "Easy shakshuka recipe (…)"
+  const full = `${base} – ${cfg.siteName}`; return full.length <= 62 ? full : base; };
+const seoDesc = r => { const d = SEO.approved && SEO.descriptions?.[r.id]; return d ? d.replace("{time}", fmtTime(r.time)).replace("{serves}", r.serves) : ""; };
 const PV = Object.fromEntries(recipes.filter(r => r.photo).map(r => { const h = createHash("md5");
   for (const f of [`${r.id}-original.jpg`, `${r.id}-wide.webp`, `${r.id}.webp`]) { const fp = path.join(ROOT, "assets/food", f); if (existsSync(fp)) h.update(readFileSync(fp)); }
   return [r.id, h.digest("hex").slice(0, 8)]; }));
@@ -170,7 +172,7 @@ function related(r){
 }
 function recipePage(r){
   const title = seoTitle(r);
-  const desc = clip(`${r.summary} Ready in ${fmtTime(r.time)}, serves ${r.serves}.`, 158);
+  const desc = clip(seoDesc(r) || `${r.summary} Ready in ${fmtTime(r.time)}, serves ${r.serves}.`, 158);
   const og = r.photo ? `/img/og/${r.id}.jpg${pv(r.id)}` : `/img/og/${cfg.homeImage}.jpg`;
   const kSlug = kitchenSlug(r.kitchen);
   const diet = r.diet === "Vegan" ? ["https://schema.org/VeganDiet", "https://schema.org/VegetarianDiet"] : (r.diet === "Vegetarian" || r.vegetarian) ? ["https://schema.org/VegetarianDiet"] : undefined;
