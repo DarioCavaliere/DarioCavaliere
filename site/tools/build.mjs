@@ -29,12 +29,24 @@ const NOTES = existsSync(path.join(SITE, "data/storage-notes.json")) ? JSON.pars
 const TIPS = existsSync(path.join(SITE, "data/personal-tips.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/personal-tips.json"), "utf8")) : {};
 // guides written by the owner: the page body is site/data/guides/<slug>.html; "recipes" get a link to the guide
 const GUIDES = [
-  { slug: "fresh-pasta", title: "How I make fresh pasta", description: "How I make fresh egg pasta for tagliatelle at home: the dough, kneading, resting, rolling with a pasta machine, cutting and cooking.",
+  { slug: "fresh-pasta", published: "2026-12-20", title: "How I make fresh pasta", description: "How I make fresh egg pasta for tagliatelle at home: the dough, kneading, resting, rolling with a pasta machine, cutting and cooking.",
     lede: "There's something quite satisfying about making pasta from scratch. It doesn't require much: just eggs, flour, a bit of patience and, ideally, a pasta machine. Once you've done it a couple of times, the whole process becomes pretty straightforward.\n\nThis is the dough I use for homemade tagliatelle. The quantities below make enough for 4 people.",
     recipes: ["i-tagliatelle"] }
 ].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
 // a short version for each recipe photo, from the photo files themselves: a new photo gets a new address, so browsers
 // and Cloudflare don't keep showing the old one (photos are cached for 30 days)
+// kitchen, diet and course pages at /recipes/<slug>/ (texts in site/data/hubs.json)
+const HUBS = existsSync(path.join(SITE, "data/hubs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/hubs.json"), "utf8")).hubs : [];
+const inHub = (h, r) => h.type === "kitchen" ? (r.kitchen || "") === h.key : h.type === "category" ? r.category === h.key
+  : h.key === "Vegan" ? r.diet === "Vegan" : !!(r.vegetarian || r.diet === "Vegetarian" || r.diet === "Vegan");
+const hubFor = k => HUBS.find(h => h.type === "kitchen" && h.key === (k || ""));
+const kitchenHref = k => hubFor(k) ? `/recipes/${hubFor(k).slug}/` : `/recipes/#${kitchenSlug(k)}`;
+// recipes are credited to Dario; the date is the day each recipe was added (older ones: the day the site opened)
+const AUTHOR = { "@type": "Person", name: cfg.author || "Dario Cavaliere", url: BASE + "/about/" };
+// clearer Google titles for some recipes (site/data/seo-titles.json), used once approved
+const SEO = (f => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {})(path.join(SITE, "data/seo-titles.json"));
+const seoTitle = r => { const t = SEO.approved && SEO.titles?.[r.id]; if (!t) return `${r.title} recipe – ${cfg.siteName}`;
+  const full = `${t} recipe – ${cfg.siteName}`; return full.length <= 60 ? full : `${t} recipe`; };
 const PV = Object.fromEntries(recipes.filter(r => r.photo).map(r => { const h = createHash("md5");
   for (const f of [`${r.id}-original.jpg`, `${r.id}-wide.webp`, `${r.id}.webp`]) { const fp = path.join(ROOT, "assets/food", f); if (existsSync(fp)) h.update(readFileSync(fp)); }
   return [r.id, h.digest("hex").slice(0, 8)]; }));
@@ -145,7 +157,7 @@ function related(r){
   return [...close, ...same.filter(x => x.category !== r.category)].slice(0, 4);
 }
 function recipePage(r){
-  const title = `${r.title} recipe – ${cfg.siteName}`;
+  const title = seoTitle(r);
   const desc = clip(`${r.summary} Ready in ${fmtTime(r.time)}, serves ${r.serves}.`, 158);
   const og = r.photo ? `/img/og/${r.id}.jpg${pv(r.id)}` : `/img/og/${cfg.homeImage}.jpg`;
   const kSlug = kitchenSlug(r.kitchen);
@@ -154,12 +166,12 @@ function recipePage(r){
     "@context": "https://schema.org", "@type": "Recipe",
     name: r.title, description: r.summary, url: abs(r.url),
     image: r.photo ? [abs(`/img/1x1/${r.id}.webp${pv(r.id)}`), abs(`/img/4x3/${r.id}.webp${pv(r.id)}`), abs(og)] : [abs("/icon-512.png")],
-    author: { "@type": "Organization", name: cfg.siteName, url: BASE + "/" },
+    author: AUTHOR,
     publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } },
-    datePublished: cfg.published, dateModified: today,
+    datePublished: r.added || cfg.published,
     totalTime: iso(r.time), recipeYield: [String(r.serves), `${r.serves} servings`],
     recipeCategory: r.category, recipeCuisine: r.kitchen || CUISINES[r.id] || undefined,
-    keywords: [r.kitchen, r.course, r.category, r.diet, r.spicy ? "spicy" : "", r.vegetarian ? "vegetarian" : ""].filter(Boolean).join(", "),
+    keywords: [...new Map([r.kitchen, r.course, r.category, r.diet, r.spicy ? "spicy" : "", r.vegetarian ? "vegetarian" : ""].filter(Boolean).map(k => [k.toLowerCase(), k])).values()].join(", "),
     recipeIngredient: r.ingredients,
     recipeInstructions: r.steps.map((t, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: t, url: abs(`${r.url}#step-${i + 1}`) })),
     nutrition: r.kcal ? { "@type": "NutritionInformation", calories: `${r.kcal} calories`, servingSize: "1 serving" } : undefined,
@@ -168,7 +180,7 @@ function recipePage(r){
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: cfg.siteName, item: BASE + "/" },
     { "@type": "ListItem", position: 2, name: "Recipes", item: abs("/recipes/") },
-    { "@type": "ListItem", position: 3, name: `${kitchenLabel(r.kitchen)} recipes`, item: abs(`/recipes/#${kSlug}`) },
+    { "@type": "ListItem", position: 3, name: `${kitchenLabel(r.kitchen)} recipes`, item: abs(kitchenHref(r.kitchen)) },
     { "@type": "ListItem", position: 4, name: r.title, item: abs(r.url) } ] };
   const facts = [["Time", fmtTime(r.time)], ["Serves", r.serves], r.kcal && ["Calories", `≈ ${r.kcal} kcal per serving`], r.kitchen && ["Kitchen", r.kitchen], r.course && ["Course", r.course], r.diet && ["Diet", r.diet]].filter(Boolean);
   const tags = [r.spicy && "Spicy", (r.diet === "Vegan" && "Vegan") || (r.vegetarian && "Vegetarian")].filter(Boolean);
@@ -177,7 +189,7 @@ function recipePage(r){
 <body>
 <div class="wrap">
 ${topbar()}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <a href="/recipes/#${kSlug}">${esc(kitchenLabel(r.kitchen))}</a> › <span aria-current="page">${esc(r.title)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <a href="${kitchenHref(r.kitchen)}">${esc(kitchenLabel(r.kitchen))}</a> › <span aria-current="page">${esc(r.title)}</span></nav>
 <main class="recipe">
   ${r.photo ? `<figure class="hero"><img src="/assets/food/${r.id}-wide.webp${pv(r.id)}" data-pin-media="${esc(abs(`/img/pins-card/${r.slug}.jpg${pv(r.id)}`))}" data-pin-description="${esc(r.title)}: easy recipe card on ${esc(cfg.siteName)}" alt="${esc(r.title)}" width="1200" height="670" fetchpriority="high"></figure>` : `<figure class="hero hero-ph"><img src="/img/logo.png" alt="Daddolo logo" width="300" height="195"><figcaption>Photo coming soon</figcaption></figure>`}
   <header class="rhead">
@@ -205,7 +217,7 @@ ${topbar()}
   <section class="more" aria-labelledby="more-h"><h2 id="more-h">More ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</h2>
     <div class="grid">${related(r).map(card).join("")}</div>
     ${adUnit("moreRecipes")}
-    <p><a class="btn" href="/recipes/#${kSlug}">See all ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</a></p></section>
+    <p><a class="btn" href="${kitchenHref(r.kitchen)}">See all ${esc(kitchenLabel(r.kitchen).toLowerCase())} recipes</a></p></section>
 </main>
 ${footer()}
 </div>
@@ -230,8 +242,41 @@ function recipesIndex(){
 ${topbar()}
 <main class="index">
   <header class="rhead"><p class="eyebrow">${recipes.length} recipes</p><h1>All recipes</h1><p class="lede">${esc(cfg.description)}</p>
-  <p class="jump">${groups.map(([k, l]) => `<a class="tag" href="#${kitchenSlug(k)}">${esc(kitchenLabel(k))} · ${l.length}</a>`).join("")}</p></header>
-  ${groups.map(([k, l]) => `<section class="more" id="${kitchenSlug(k)}"><h2>${esc(kitchenLabel(k))} recipes</h2><div class="grid">${l.map(card).join("")}</div></section>`).join("\n  ")}
+  <p class="jump">${groups.map(([k, l]) => `<a class="tag" href="${kitchenHref(k)}">${esc(kitchenLabel(k))} · ${l.length}</a>`).join("")}</p>
+  ${hubNav()}</header>
+  ${groups.map(([k, l]) => `<section class="more" id="${kitchenSlug(k)}"><h2><a href="${kitchenHref(k)}">${esc(kitchenLabel(k))} recipes</a></h2><div class="grid">${l.map(card).join("")}</div></section>`).join("\n  ")}
+</main>
+${footer()}
+</div>
+</body>
+</html>
+`;
+}
+
+/* ---------- kitchen, diet and course pages ---------- */
+function hubNav(skip){
+  const row = (label, type) => `<p class="hub-nav"><span>${label}</span>${HUBS.filter(h => h.type === type && h.slug !== skip && recipes.some(r => inHub(h, r))).map(h => `<a class="tag" href="/recipes/${h.slug}/">${esc(h.name)}</a>`).join("")}</p>`;
+  return row("Kitchens", "kitchen") + row("Diets", "diet") + row("Courses", "category");
+}
+function hubPage(h){
+  const list = recipes.filter(r => inHub(h, r)).sort((a, b) => a.title.localeCompare(b.title));
+  const url = `/recipes/${h.slug}/`;
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: cfg.siteName, item: BASE + "/" },
+    { "@type": "ListItem", position: 2, name: "Recipes", item: abs("/recipes/") },
+    { "@type": "ListItem", position: 3, name: h.title, item: abs(url) } ] };
+  const page = { "@context": "https://schema.org", "@type": "CollectionPage", name: h.title, description: h.description, url: abs(url),
+    mainEntity: { "@type": "ItemList", itemListElement: list.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: abs(r.url) })) } };
+  const img = list.find(r => r.photo);
+  return head({ title: `${h.title} – ${cfg.siteName}`, description: clip(h.description, 158), url, image: img ? `/img/og/${img.id}.jpg${pv(img.id)}` : `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: h.title, extra: ld(page) + ld(crumbs) }) + `
+<body>
+<div class="wrap">
+${topbar()}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <a href="/recipes/">Recipes</a> › <span aria-current="page">${esc(h.name)}</span></nav>
+<main class="index">
+  <header class="rhead"><p class="eyebrow">${h.type === "kitchen" ? "Kitchen" : h.type === "diet" ? "Diet" : "Course"}</p><h1>${esc(h.title)}</h1><p class="lede">${esc(h.intro)}</p>
+  ${hubNav(h.slug)}</header>
+  <section class="more"><div class="grid">${list.map(card).join("")}</div></section>
 </main>
 ${footer()}
 </div>
@@ -327,7 +372,7 @@ ${topbar()}
     <li><b>Shopping list.</b> Add a recipe and its ingredients are grouped by aisle, ready for the shop.</li>
     <li><b>Favourites.</b> Save the dishes you love with the heart. Sign in if you'd like them on all your devices.</li></ul>`)}
   ${S("About the numbers and labels", `<p>Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from each recipe's ingredient list. They're useful estimates, not guarantees, so always check product labels if you have an allergy or a dietary condition. Food photos show the finished dish; yours may look a little different.</p>`)}
-  ${S("Who's behind it", `<p>Daddolo is an independent project run by its owner, and it's free to use. A few ads help keep it that way. We keep as little data about you as possible, as explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
+  ${S("Who's behind it", `<p>Daddolo is an independent project by Dario Cavaliere, and it's free to use. A few ads help keep it that way. We keep as little data about you as possible, as explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
   ${S("Say hello", `<p>Found a recipe that didn't work, have an idea, or want to share your own recipe? We'd love to hear from you on the <a href="/contact/">contact page</a>, or add your recipe with the <a href="/#share">Add your recipe</a> button.</p>`)}
 </main>
 ${footer()}
@@ -364,8 +409,8 @@ ${footer()}
 /* ---------- terms of use ---------- */
 function guidePage(g){
   const url = `/guides/${g.slug}/`, body = readFileSync(path.join(SITE, `data/guides/${g.slug}.html`), "utf8");
-  const art = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: abs(url), datePublished: today, dateModified: today,
-    author: { "@type": "Organization", name: cfg.siteName, url: BASE + "/" }, publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } } };
+  const art = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: abs(url), datePublished: g.published || cfg.published,
+    author: AUTHOR, publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: abs("/icon-512.png") } } };
   const linked = recipes.filter(r => g.recipes.includes(r.id));
   return head({ title: `${g.title} – ${cfg.siteName}`, description: g.description, url, image: `/img/og/${cfg.shareImage || cfg.homeImage}.jpg`, imageAlt: g.title, type: "article", extra: ld(art) }) + `
 <body>
@@ -427,6 +472,7 @@ mkdirSync(DIST, { recursive: true });
 write("index.html", appPage());
 for (const r of recipes) write(`recipes/${r.slug}/index.html`, recipePage(r));
 write("recipes/index.html", recipesIndex());
+for (const h of HUBS) if (recipes.some(r => inHub(h, r))) write(`recipes/${h.slug}/index.html`, hubPage(h));
 mkdirSync(path.join(DIST, "assets/food"), { recursive: true });
 for (const f of readdirSync(path.join(ROOT, "assets/food"))) if (f.endsWith(".webp")) copyFileSync(path.join(ROOT, "assets/food", f), path.join(DIST, "assets/food", f));
 for (const f of ["site.css"]) write(`css/${f}`, readFileSync(path.join(SITE, "src", f)));
@@ -460,14 +506,15 @@ if (cfg.redirects) write("_redirects", Object.entries(cfg.redirects).flatMap(([f
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>${abs("/")}</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${abs("/recipes/")}</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${abs("/about/")}</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${abs("/contact/")}</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${abs("/privacy/")}</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${abs("/terms/")}</loc><lastmod>${today}</lastmod></url>
-${GUIDES.map(g => `  <url><loc>${abs(`/guides/${g.slug}/`)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc><lastmod>${today}</lastmod>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp${pv(r.id)}`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
+  <url><loc>${abs("/")}</loc></url>
+  <url><loc>${abs("/recipes/")}</loc></url>
+  <url><loc>${abs("/about/")}</loc></url>
+  <url><loc>${abs("/contact/")}</loc></url>
+  <url><loc>${abs("/privacy/")}</loc></url>
+  <url><loc>${abs("/terms/")}</loc></url>
+${GUIDES.map(g => `  <url><loc>${abs(`/guides/${g.slug}/`)}</loc></url>`).join("\n")}
+${HUBS.filter(h => recipes.some(r => inHub(h, r))).map(h => `  <url><loc>${abs(`/recipes/${h.slug}/`)}</loc></url>`).join("\n")}
+${recipes.map(r => `  <url><loc>${esc(abs(r.url))}</loc>${r.photo ? `<image:image><image:loc>${esc(abs(`/img/4x3/${r.id}.webp${pv(r.id)}`))}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: cfg.siteName, description: cfg.description, start_url: "/", display: "standalone", background_color: "#a48cf4", theme_color: "#a48cf4",
