@@ -37,7 +37,8 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/guides/leftovers/
    - https://www.daddolo.com/guides/fresh-pasta/
 
-   **Day 2**
+   **Day 2** (first check with Dario that the newest website zip, with the new shakshuka title, is uploaded)
+   - https://www.daddolo.com/recipes/shakshuka/
    - https://www.daddolo.com/recipes/mexican/
    - https://www.daddolo.com/recipes/indian/
    - https://www.daddolo.com/recipes/middle-eastern/
@@ -47,9 +48,9 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/recipes/mains/
    - https://www.daddolo.com/recipes/japanese-curry-rice-with-tofu/
    - https://www.daddolo.com/recipes/tagliatelle-al-ragu/
-   - https://www.daddolo.com/recipes/pasta-alla-norma/
 
    **Day 3**
+   - https://www.daddolo.com/recipes/pasta-alla-norma/
    - https://www.daddolo.com/recipes/everyday/
    - https://www.daddolo.com/recipes/breakfast/
    - https://www.daddolo.com/recipes/starters/
@@ -59,10 +60,10 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/recipes/pasta-e-fagioli/
    - https://www.daddolo.com/recipes/onigiri-japanese-rice-balls/
    - https://www.daddolo.com/recipes/mazesoba/
-   - https://www.daddolo.com/recipes/panzanella/
+   - https://www.daddolo.com/recipes/panzanella/ (if the daily limit allows; otherwise the next day)
 
    The other recipe pages don't need a request: Google finds them through the sitemap and the new kitchen pages.
-4. **Pages** (under Indexing): note how many pages are indexed and not indexed, and the main reasons listed for the ones not indexed.
+4. **Pages** (under Indexing): note how many pages are indexed and not indexed, and the main reasons listed for the ones not indexed. Click each reason ("Not found (404)", "Page with redirect", "Discovered, currently not indexed") and copy the full list of URLs under it.
 5. **Performance** (left menu), last 3 months: copy the top 20 **Queries** and the top 20 **Pages**, each with clicks, impressions, CTR and average position. If there's no data yet, say so.
 
 ## Part 2: AdSense review (not before 20 January 2027)
