@@ -173,6 +173,8 @@
       sugg.innerHTML = hits.slice(0, 6).map(r => `<a href="${esc(r.u)}" role="option"><img src="/img/1x1/${esc(r.i)}.webp" alt="" width="36" height="36" loading="lazy"><span>${esc(r.t)}</span></a>`).join("") + more;
       sugg.hidden = false; active = -1; input.setAttribute("aria-expanded", "true");
     };
+    // a search box with a suggestion list is a combobox for screen readers
+    input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-controls", "sugg"); input.setAttribute("aria-expanded", "false");
     input.addEventListener("input", show);
     input.addEventListener("focus", () => { if (input.value.trim().length >= 2) show(); });

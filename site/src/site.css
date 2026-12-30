@@ -107,7 +107,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-h
 @media (hover:none){.cfav:hover{transform:none}}
 .card-toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#161616;color:#fff;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:500;max-width:calc(100vw - 32px);text-align:center;transition:opacity .2s,transform .2s}
 .card-toast.on{opacity:1;transform:translate(-50%,0)}
-.c-eb{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.c-eb{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:2px}
 .ct{font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.25}
 .cs{font-size:.92rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cm{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;color:#2a2433}
