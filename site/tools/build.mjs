@@ -54,7 +54,7 @@ const inHub = (h, r) => h.type === "kitchen" ? (r.kitchen || "") === h.key : h.t
 const hubFor = k => HUBS.find(h => h.type === "kitchen" && h.key === (k || ""));
 const kitchenHref = k => hubFor(k) ? `/recipes/${hubFor(k).slug}/` : `/recipes/#${kitchenSlug(k)}`;
 // recipes are credited to Dario; the date is the day each recipe was added (older ones: the day the site opened)
-const AUTHOR = { "@type": "Person", name: cfg.author || "Dario Cavaliere", url: BASE + "/about/" };
+const AUTHOR = { "@type": "Person", name: cfg.author || "Dario C.", url: BASE + "/about/" };
 // clearer Google titles for some recipes (site/data/seo-titles.json), used once approved
 const SEO = (f => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {})(path.join(SITE, "data/seo-titles.json"));
 const seoTitle = r => { const t = SEO.approved && SEO.titles?.[r.id]; if (!t) return `${r.title} recipe – ${cfg.siteName}`;
@@ -384,7 +384,7 @@ ${topbar()}
     <li><b>Shopping list.</b> Add a recipe and its ingredients are grouped by aisle, ready for the shop.</li>
     <li><b>Favourites.</b> Save the dishes you love with the heart. Sign in if you'd like them on all your devices.</li></ul>`)}
   ${S("About the numbers and labels", `<p>Calories, diet labels (vegetarian, vegan, healthy) and allergen icons are worked out automatically from each recipe's ingredient list. They're useful estimates, not guarantees, so always check product labels if you have an allergy or a dietary condition. Food photos show the finished dish; yours may look a little different.</p>`)}
-  ${S("Who's behind it", `<p>Daddolo is an independent project by Dario Cavaliere, and it's free to use. A few ads help keep it that way. We keep as little data about you as possible, as explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
+  ${S("Who's behind it", `<p>Daddolo is an independent project by Dario C., and it's free to use. A few ads help keep it that way. We keep as little data about you as possible, as explained in our <a href="/privacy/">privacy policy</a>.</p>`)}
   ${S("Say hello", `<p>Found a recipe that didn't work, have an idea, or want to share your own recipe? We'd love to hear from you on the <a href="/contact/">contact page</a>, or add your recipe with the <a href="/#share">Add your recipe</a> button.</p>`)}
 </main>
 ${footer()}
