@@ -54,6 +54,8 @@ Use only the 9:16 story cards (1080×1920) in `instagram-stories/`. If the folde
 
 ## Notes
 
-- The suggested dates run one post and one story a day from 1 January to 10 June 2027. Dario can change the pace.
+- Already scheduled: the recipe posts for 1 to 6 January (rows 1 to 6, ending with Tacos al pastor) and two other posts on 7 and 8 January. 9 January stays free.
+- The remaining recipe posts run one a day at 18:00 from **10 January to 14 June 2027**, starting with row 7 (Butter chicken). Japanese curry rice with tofu, the newest recipe, is on 1 February.
+- Stories don't go with the posts any more: they go on the empty days after the last post, from 15 June 2027 (see `CHROME-TODO-stories.md` and `instagram-stories.csv`). Skip the Stories part above.
 - Captions say "link in bio", because links in Instagram captions can't be clicked. The bio link should be https://www.daddolo.com.
 - The iPhone app is https://apps.apple.com/app/daddolo/id6845081588. It's free with no ads.
