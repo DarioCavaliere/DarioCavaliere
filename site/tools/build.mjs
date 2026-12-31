@@ -458,9 +458,13 @@ function guidesIndex(){
 <div class="wrap">
 ${topbar()}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(cfg.siteName)}</a> › <span aria-current="page">Guides</span></nav>
-<main class="legal-page guide">
-  <header class="rhead"><p class="eyebrow">Guides</p><h1>Cooking guides</h1><p class="lede">The techniques behind the recipes, explained step by step.</p></header>
-  ${GUIDES.map(g => `<section class="panel legal"><h2><a href="/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p><p><a href="/guides/${g.slug}/">Read the guide</a></p></section>`).join("\n  ")}
+<main class="guides-index">
+  <section class="g-page" aria-labelledby="g-page-h">
+    <header class="g-head"><span class="g-ey">Learn the basics</span><h1 id="g-page-h">Cooking guides</h1><p>The techniques behind the recipes, explained step by step, from fresh pasta to ramen.</p></header>
+    <ul class="g-cards">
+    ${GUIDES.map(g => `<li class="g-card"><span class="g-ic" style="background:${g.icon}">${GB_BOOK}</span><p class="g-ask">${esc(g.ask)}</p><h2><a href="/guides/${g.slug}/">${esc(g.title)}</a></h2><p class="g-desc">${esc(g.description)}</p><span class="gb-btn gb-${g.btn}" aria-hidden="true">Read the guide ${GB_ARROW}</span></li>`).join("\n    ")}
+    </ul>
+  </section>
 </main>
 ${footer()}
 </div>
