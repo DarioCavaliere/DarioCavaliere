@@ -37,7 +37,7 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/guides/leftovers/
    - https://www.daddolo.com/guides/fresh-pasta/
 
-   **Day 2** (first check with Dario that the newest website zip, with the new shakshuka title, is uploaded)
+   **Day 2** (first check that the newest website zip is live: https://www.daddolo.com/recipes/fish/ should open a "Fish and seafood recipes" page. If it doesn't, stop and tell Dario)
    - https://www.daddolo.com/recipes/shakshuka/
    - https://www.daddolo.com/recipes/mexican/
    - https://www.daddolo.com/recipes/indian/
@@ -64,8 +64,9 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/recipes/panzanella/ (if the daily limit allows; otherwise the next day)
 
    The other recipe pages don't need a request: Google finds them through the sitemap and the new kitchen pages.
-4. **Pages** (under Indexing): note how many pages are indexed and not indexed, and the main reasons listed for the ones not indexed. Click each reason ("Not found (404)", "Page with redirect", "Discovered, currently not indexed") and copy the full list of URLs under it.
-5. **Performance** (left menu), last 3 months: copy the top 20 **Queries** and the top 20 **Pages**, each with clicks, impressions, CTR and average position. If there's no data yet, say so.
+4. **Recipe data warning** (left menu, under Enhancements or Shopping/Experience: **Recipes**). Google emailed about "Invalid string length in field 'recipeIngredient'". The fix is in the newest zip. Open the issue, click **Validate fix**, and note what it says. Do this once, on Day 2, after the check above.
+5. **Pages** (under Indexing): note how many pages are indexed and not indexed, and the main reasons listed for the ones not indexed. Click each reason ("Not found (404)", "Page with redirect", "Discovered, currently not indexed") and copy the full list of URLs under it.
+6. **Performance** (left menu), last 3 months: copy the top 20 **Queries** and the top 20 **Pages**, each with clicks, impressions, CTR and average position. If there's no data yet, say so.
 
 ## Part 2: AdSense review (not before 20 January 2027)
 
