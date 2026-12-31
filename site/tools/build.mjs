@@ -45,6 +45,12 @@ const GUIDES = [
     lede: "Some of the best Italian dishes were born to use up what was left: stale bread, the last of the Christmas sweets, rice cooked the day before. Far from being second best, these dishes often work better with leftovers than with fresh ingredients.\n\nHere's how to use them, with the recipes on Daddolo that make the most of each one.",
     recipes: ["i-panzanella", "r-panzanella-fagioli", "i-polpette", "r-cheesecake-pandoro", "r-tortino", "i-arancini", "i-suppli"], ask: "Got leftovers to use up?" }
 ].filter(g => existsSync(path.join(SITE, `data/guides/${g.slug}.html`)));
+// each guide's colours: the icon in the home page list, and the button of the guide box on its recipe pages
+GUIDES.forEach((g, i) => { g.icon = ["#ffc27a", "#d8f26e", "#f6b2ef", "#a6d6f5", "#f2765c"][i % 5]; g.btn = ["white", "lime", "coral"][i % 3]; });
+const GB_BOOK = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8M8 11h6"/></svg>`;
+const GB_ARROW = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+// the box under the ingredients on a recipe page that belongs to a guide
+const guideBox = r => GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<aside class="guide-box" aria-label="Daddolo guide"><p class="gb-ey">${GB_BOOK}Daddolo guide</p><p class="gb-q">${esc(g.ask)}</p><p class="gb-t">${esc(g.title)}</p><a class="gb-btn gb-${g.btn}" href="/guides/${g.slug}/" aria-label="Read the guide: ${esc(g.title)}">Read the guide ${GB_ARROW}</a></aside>`).join("");
 // a short version for each recipe photo, from the photo files themselves: a new photo gets a new address, so browsers
 // and Cloudflare don't keep showing the old one (photos are cached for 30 days)
 // kitchen, diet and course pages at /recipes/<slug>/ (texts in site/data/hubs.json)
@@ -216,12 +222,13 @@ ${topbar()}
     <p class="msg" id="msg" role="status"></p>
   </header>
   <div class="cols">
+    <div class="ing-col">
     <section class="panel ingredients" aria-labelledby="ing-h"><h2 id="ing-h">Ingredients</h2><div class="scale" data-base="${r.serves}">Cooking for <button type="button" id="minus" aria-label="Fewer servings">−</button><output id="servesOut" aria-live="polite">${r.serves}</output><button type="button" id="plus" aria-label="More servings">+</button></div>
       <ul class="ing">${r.ingredients.map(i => `<li><label><input type="checkbox"><span data-line="${esc(i)}">${esc(i)}</span></label></li>`).join("")}</ul></section>
+    ${guideBox(r)}</div>
     <section class="method" aria-labelledby="m-h"><h2 id="m-h">Method</h2>
       <ol>${mqAnnotate(r.steps, r.ingredients).map((parts, i) => `<li id="step-${i + 1}"><span class="step-n">Step ${i + 1}</span><p>${parts.map(x => typeof x === "string" ? esc(x) : mqChip(x)).join("")}</p></li>`).join("")}</ol>
       ${tipBox(r.id)}
-      ${GUIDES.filter(g => g.recipes.includes(r.id)).map(g => `<p class="guide-link">${esc(g.ask)} Read <a href="/guides/${g.slug}/">${esc(g.title.charAt(0).toLowerCase() + g.title.slice(1))}</a>.</p>`).join("")}
       <aside class="keep"><h3>Keeping leftovers</h3><p>${esc(r.keep)}</p></aside>
       ${r.realPhoto ? "" : `<p class="img-note">Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</p>`}
     </section>
@@ -305,7 +312,8 @@ function appPage(){
   app = app.replace(/"([\w-]+)": \{src:"assets\/food\/\1\.webp"/g, (m, id) => PV[id] ? `"${id}": {v:"${PV[id]}", src:"assets/food/${id}.webp?v=${PV[id]}"` : m);
   const tips = Object.fromEntries(Object.entries(TIPS).filter(([k, v]) => !k.startsWith("_") && String(v).trim()));
   app = app.replace("const PERSONAL_TIPS = {};", () => `const PERSONAL_TIPS = ${JSON.stringify(tips)};`)
-    .replace("const GUIDE_LINKS = {};", () => `const GUIDE_LINKS = ${JSON.stringify(Object.fromEntries(GUIDES.flatMap(g => g.recipes.map(id => [id, { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1), ask: g.ask }]))))};`);
+    .replace("const GUIDE_LINKS = {};", () => `const GUIDE_LINKS = ${JSON.stringify(Object.fromEntries(GUIDES.flatMap(g => g.recipes.map(id => [id, { url: `/guides/${g.slug}/`, title: g.title.charAt(0).toLowerCase() + g.title.slice(1), ask: g.ask, full: g.title, btn: g.btn }]))))};`)
+    .replace("const GUIDE_LIST = [];", () => `const GUIDE_LIST = ${JSON.stringify(GUIDES.map(g => ({ url: `/guides/${g.slug}/`, title: g.title, ask: g.ask, icon: g.icon })))};`);
   if (NOTES.approved) app = app.replace("const STORAGE_NOTES = {};", () => `const STORAGE_NOTES = ${JSON.stringify(NOTES.notes || {})};`);
   const urls = Object.fromEntries(recipes.map(r => [r.id, r.url]));
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: BASE + "/", description: cfg.description };

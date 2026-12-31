@@ -130,7 +130,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hero-ph figcaption{color:var(--ink);font-weight:600;font-size:.9rem}
 .fine{margin-top:18px;padding-top:14px;border-top:2px solid rgba(22,22,22,.15);display:grid;gap:8px;max-width:820px;font-size:.78rem;line-height:1.55}
 .fine p{margin:0}
-.guide-link{margin:14px 0 0;font-size:.98rem;max-width:68ch}.guide-link a{font-weight:700}
+/* the guide box under the ingredients, on recipes that belong to a guide (same corners and outline as the panels) */
+.ing-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.guide-box{background:var(--sky);color:#161616;border:var(--line);border-radius:36px;padding:22px 24px 24px}
+.gb-ey{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#3b3346}
+.gb-ey svg{color:#161616;flex:none}
+.gb-q{margin:0 0 4px;font:800 1.2rem/1.25 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.gb-t{margin:0 0 16px}
+.gb-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 20px;border:var(--line);border-radius:999px;font-weight:600;color:#161616;text-decoration:none}
+.gb-btn:hover{filter:brightness(1.04)}
+.gb-white{background:var(--cream)}.gb-lime{background:var(--lime)}.gb-coral{background:var(--coral)}
 .guide .rhead .lede+.lede{margin-top:10px}
 .legal-page{display:grid;gap:16px;max-width:820px}
 .legal h2{font-size:1.1rem;margin-bottom:6px}
