@@ -104,7 +104,7 @@ export default function Home() {
           {MEALS.map(m => <Chip key={m.key} label={m.label} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Diet & kitchen" icon="🌿">
-          {DIETS.map(m => <Chip key={m.key} label={m.label} color={m.key === 'vegan' ? C.vegan : C.veg} light={m.key === 'vegan'} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+          {DIETS.map(m => <Chip key={m.key} label={m.label} color={m.key === 'vegan' ? C.vegan : m.key === 'fish' ? C.fish : C.veg} light={m.key !== 'vegetarian'} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
           <View style={{ flexBasis: '100%', height: 0 }} />
           {KITCHENS.map(k => <Chip key={k.key} label={k.label} color={KITCHEN_COLORS[k.key]} on={picks.has('k:' + k.key)} onPress={() => toggle('k:' + k.key)} />)}
         </Panel>

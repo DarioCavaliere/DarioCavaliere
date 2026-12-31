@@ -1587,7 +1587,8 @@
   "tags": [
    "hungry",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 132,
@@ -2061,7 +2062,8 @@
   "tags": [
    "cosy",
    "healthy",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 1,
   "newRank": 122,
@@ -3179,7 +3181,8 @@
   "realPhoto": false,
   "tags": [
    "cosy",
-   "lunch"
+   "lunch",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 97,
@@ -3424,7 +3427,8 @@
    "cosy",
    "hungry",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 92,
@@ -3812,7 +3816,8 @@
    "hungry",
    "quick",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 84,
@@ -4004,7 +4009,8 @@
    "hungry",
    "quick",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 80,
@@ -4054,7 +4060,8 @@
   "tags": [
    "cosy",
    "hungry",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 79,
@@ -4600,7 +4607,8 @@
   "tags": [
    "quick",
    "starters",
-   "lunch"
+   "lunch",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 5,
@@ -4756,7 +4764,8 @@
   "tags": [
    "hungry",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 71,
@@ -4851,7 +4860,8 @@
   "tags": [
    "cosy",
    "hungry",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 69,
@@ -4949,7 +4959,8 @@
    "hungry",
    "quick",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 67,
@@ -6467,7 +6478,8 @@
   "tags": [
    "cosy",
    "hungry",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 0,
   "newRank": 37,
@@ -7363,7 +7375,8 @@
   "tags": [
    "healthy",
    "lunch",
-   "dinner"
+   "dinner",
+   "fish"
   ],
   "healthy": 3,
   "newRank": 19,

@@ -2,7 +2,7 @@
 export const C = {
   bg: '#a48cf4', ink: '#161616', muted: '#3b3346', cream: '#fffdf8', white: '#ffffff',
   orange: '#ffc27a', lime: '#d8f26e', pink: '#f6b2ef', sky: '#a6d6f5', coral: '#f2765c', lilac: '#c9b8f7', peach: '#ffc27a',
-  panel: 'rgba(255,253,248,0.62)', pill: 'rgba(255,255,255,0.6)', veg: '#d8f26e', vegan: '#3b7f33',
+  panel: 'rgba(255,253,248,0.62)', pill: 'rgba(255,255,255,0.6)', veg: '#d8f26e', vegan: '#3b7f33', fish: '#2f6f9f',
   // these change with light/dark mode (applyTheme): the page behind the boxes, text sitting straight on it, and the tab bar
   onBg: '#161616', onBgMuted: '#3b3346', bar: '#fffdf8', barInk: '#161616', barMuted: '#5b4f73',
 };

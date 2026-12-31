@@ -1,37 +1,158 @@
 {
  "_about": "Kitchen, diet and course pages at /recipes/<slug>/. 'intro' is the text at the top of each page; edit it freely. Don't put recipe counts in these texts.",
  "hubs": [
-  {"slug": "italian", "type": "kitchen", "key": "Italian", "name": "Italian", "title": "Italian recipes", "description": "Easy Italian recipes to cook at home: pasta like carbonara, cacio e pepe and tagliatelle al ragù, risotto, lasagne, parmigiana, salads and desserts like tiramisù.",
-   "intro": "Italian home cooking, from quick weeknight pasta like carbonara, cacio e pepe and aglio e olio to slower Sunday dishes like lasagne, tagliatelle al ragù and parmigiana di melanzane. You'll also find risotto, salads, sides and desserts like tiramisù and panna cotta."},
-  {"slug": "japanese", "type": "kitchen", "key": "Japanese", "name": "Japanese", "title": "Japanese recipes", "description": "Easy Japanese recipes to cook at home: ramen, onigiri, oyakodon, okonomiyaki, chicken karaage, Japanese curry rice, miso soup and tamago sando.",
-   "intro": "Japanese dishes to make at home: bowls of ramen, from shoyu and miso to tonkotsu and tsukemen, plus onigiri, oyakodon, okonomiyaki, chicken karaage, Japanese curry rice, miso soup and the tamago sando egg sandwich."},
-  {"slug": "mexican", "type": "kitchen", "key": "Mexican", "name": "Mexican", "title": "Mexican recipes", "description": "Easy Mexican recipes to cook at home: tacos al pastor, guacamole, pozole rojo, enchiladas verdes, cochinita pibil, chilaquiles and churros.",
-   "intro": "Mexican favourites to cook at home: tacos al pastor, guacamole with totopos, pozole rojo, enchiladas verdes, cochinita pibil and chilaquiles, with churros con chocolate for dessert."},
-  {"slug": "indian", "type": "kitchen", "key": "Indian", "name": "Indian", "title": "Indian recipes", "description": "Easy Indian recipes to cook at home: butter chicken, dal tadka, chana masala, palak paneer, chicken biryani, aloo gobi and Kerala fish curry.",
-   "intro": "Indian dishes to cook at home: butter chicken, dal tadka, chana masala, palak paneer, Hyderabadi chicken biryani, aloo gobi and Kerala fish curry, plus a few ideas that mix Indian flavours with other kitchens."},
-  {"slug": "middle-eastern", "type": "kitchen", "key": "Middle Eastern", "name": "Middle Eastern", "title": "Middle Eastern recipes", "description": "Easy Middle Eastern recipes to cook at home: hummus, falafel, fattoush, tabbouleh, baba ghanoush, chicken shawarma, maqluba and knafeh.",
-   "intro": "Middle Eastern dishes to cook at home: hummus, falafel, baba ghanoush, fattoush and tabbouleh to share, chicken shawarma, maqluba and musakhan for dinner, and knafeh for dessert."},
-  {"slug": "everyday", "type": "kitchen", "key": "", "name": "Everyday", "title": "Everyday recipes", "description": "Easy everyday recipes: high-protein bowls, healthy salads, meal prep, pancakes, overnight oats, shakshuka, brownies and no-bake cheesecake.",
-   "intro": "Simple dishes for every day that don't belong to one kitchen: high-protein bowls and wraps, healthy salads and meal prep, breakfasts like pancakes and overnight oats, and easy desserts like brownies and no-bake cheesecake."},
-  {"slug": "vegetarian", "type": "diet", "key": "vegetarian", "name": "Vegetarian", "title": "Vegetarian recipes", "description": "Easy vegetarian recipes from Daddolo: pasta, risotto, soups, salads, curries and desserts without meat or fish.",
-   "intro": "Recipes without meat or fish, from pasta and risotto to soups, salads, curries and desserts. Diet labels are worked out from each recipe's ingredients, so always check the labels of products like cheese, stock or sauces."},
-  {"slug": "vegan", "type": "diet", "key": "Vegan", "name": "Vegan", "title": "Vegan recipes", "description": "Easy vegan recipes from Daddolo: hummus, falafel, chana masala, aloo gobi, vegan ramen, cauliflower tacos and more.",
-   "intro": "Recipes made without any animal products: hummus, falafel, baba ghanoush, chana masala, aloo gobi, vegan ramen, cauliflower tacos and more. Diet labels are worked out from each recipe's ingredients, so always check the labels of the products you use."},
-  {"slug": "breakfast", "type": "category", "key": "Breakfast", "name": "Breakfast", "title": "Breakfast recipes", "description": "Easy breakfast recipes: fluffy pancakes, overnight oats, shakshuka, frittata, chilaquiles and tamago sando.",
-   "intro": "Ideas for the first meal of the day, sweet or savoury: fluffy pancakes, overnight oats, shakshuka, frittata, chilaquiles and the Japanese tamago sando."},
-  {"slug": "starters", "type": "category", "key": "Starters", "name": "Starters", "title": "Starter recipes", "description": "Easy starter and appetiser recipes: bruschetta, arancini, supplì, focaccia, hummus, falafel, guacamole and baba ghanoush.",
-   "intro": "Starters and things to share: bruschetta, arancini, supplì, focaccia, crostini, hummus, falafel, guacamole and baba ghanoush."},
-  {"slug": "mains", "type": "category", "key": "Mains", "name": "Mains", "title": "Main course recipes", "description": "Easy main course recipes for lunch and dinner: pasta, risotto, rice bowls, curries, tacos, chicken, meat and fish dishes.",
-   "intro": "Main dishes for lunch and dinner: pasta, risotto, rice bowls, curries, tacos, chicken, meat and fish, from quick weeknight meals to slower weekend cooking."},
-  {"slug": "soups", "type": "category", "key": "Soups", "name": "Soups", "title": "Soup and ramen recipes", "description": "Easy soup and ramen recipes: shoyu, miso and tonkotsu ramen, pasta e fagioli, tortellini in brodo, red lentil soup, dal tadka and pozole rojo.",
-   "intro": "Warm bowls for any day: ramen, from shoyu and miso to tonkotsu, plus pasta e fagioli, tortellini in brodo, red lentil soup, miso soup, dal tadka and pozole rojo."},
-  {"slug": "salads", "type": "category", "key": "Salads", "name": "Salads", "title": "Salad recipes", "description": "Easy salad recipes: insalata caprese, panzanella, fattoush, tabbouleh, fennel and orange salad and a chickpea and herb salad.",
-   "intro": "Fresh salads for a light meal or a side: insalata caprese, panzanella, fennel and orange salad, fattoush, tabbouleh, a chickpea and herb salad and more."},
-  {"slug": "sides", "type": "category", "key": "Sides", "name": "Sides", "title": "Side dish recipes", "description": "Easy side dish recipes: roast potatoes, caponata, peperonata, carciofi alla romana, zucchine trifolate and aloo gobi.",
-   "intro": "Vegetable sides to go with your main: roast potatoes, caponata, peperonata, carciofi alla romana, zucchine trifolate, green beans in tomato and aloo gobi."},
-  {"slug": "baking", "type": "category", "key": "Baking", "name": "Baking", "title": "Baking recipes", "description": "Easy baking recipes: crostata, cantucci, torta della nonna, castagnaccio, banana bread and apple cake.",
-   "intro": "Things to bake at home: jam crostata, cantucci, torta della nonna, castagnaccio, and high-protein banana bread and apple cake."},
-  {"slug": "desserts", "type": "category", "key": "Desserts", "name": "Desserts", "title": "Dessert recipes", "description": "Easy dessert recipes: tiramisù, panna cotta, cannoli, chocolate mousse, brownies, no-bake cheesecake, churros and knafeh.",
-   "intro": "Something sweet to finish: tiramisù, panna cotta, cannoli siciliani, affogato, chocolate mousse, brownies, no-bake cheesecake, churros and knafeh."}
+  {
+   "slug": "italian",
+   "type": "kitchen",
+   "key": "Italian",
+   "name": "Italian",
+   "title": "Italian recipes",
+   "description": "Easy Italian recipes to cook at home: pasta like carbonara, cacio e pepe and tagliatelle al ragù, risotto, lasagne, parmigiana, salads and desserts like tiramisù.",
+   "intro": "Italian home cooking, from quick weeknight pasta like carbonara, cacio e pepe and aglio e olio to slower Sunday dishes like lasagne, tagliatelle al ragù and parmigiana di melanzane. You'll also find risotto, salads, sides and desserts like tiramisù and panna cotta."
+  },
+  {
+   "slug": "japanese",
+   "type": "kitchen",
+   "key": "Japanese",
+   "name": "Japanese",
+   "title": "Japanese recipes",
+   "description": "Easy Japanese recipes to cook at home: ramen, onigiri, oyakodon, okonomiyaki, chicken karaage, Japanese curry rice, miso soup and tamago sando.",
+   "intro": "Japanese dishes to make at home: bowls of ramen, from shoyu and miso to tonkotsu and tsukemen, plus onigiri, oyakodon, okonomiyaki, chicken karaage, Japanese curry rice, miso soup and the tamago sando egg sandwich."
+  },
+  {
+   "slug": "mexican",
+   "type": "kitchen",
+   "key": "Mexican",
+   "name": "Mexican",
+   "title": "Mexican recipes",
+   "description": "Easy Mexican recipes to cook at home: tacos al pastor, guacamole, pozole rojo, enchiladas verdes, cochinita pibil, chilaquiles and churros.",
+   "intro": "Mexican favourites to cook at home: tacos al pastor, guacamole with totopos, pozole rojo, enchiladas verdes, cochinita pibil and chilaquiles, with churros con chocolate for dessert."
+  },
+  {
+   "slug": "indian",
+   "type": "kitchen",
+   "key": "Indian",
+   "name": "Indian",
+   "title": "Indian recipes",
+   "description": "Easy Indian recipes to cook at home: butter chicken, dal tadka, chana masala, palak paneer, chicken biryani, aloo gobi and Kerala fish curry.",
+   "intro": "Indian dishes to cook at home: butter chicken, dal tadka, chana masala, palak paneer, Hyderabadi chicken biryani, aloo gobi and Kerala fish curry, plus a few ideas that mix Indian flavours with other kitchens."
+  },
+  {
+   "slug": "middle-eastern",
+   "type": "kitchen",
+   "key": "Middle Eastern",
+   "name": "Middle Eastern",
+   "title": "Middle Eastern recipes",
+   "description": "Easy Middle Eastern recipes to cook at home: hummus, falafel, fattoush, tabbouleh, baba ghanoush, chicken shawarma, maqluba and knafeh.",
+   "intro": "Middle Eastern dishes to cook at home: hummus, falafel, baba ghanoush, fattoush and tabbouleh to share, chicken shawarma, maqluba and musakhan for dinner, and knafeh for dessert."
+  },
+  {
+   "slug": "everyday",
+   "type": "kitchen",
+   "key": "",
+   "name": "Everyday",
+   "title": "Everyday recipes",
+   "description": "Easy everyday recipes: high-protein bowls, healthy salads, meal prep, pancakes, overnight oats, shakshuka, brownies and no-bake cheesecake.",
+   "intro": "Simple dishes for every day that don't belong to one kitchen: high-protein bowls and wraps, healthy salads and meal prep, breakfasts like pancakes and overnight oats, and easy desserts like brownies and no-bake cheesecake."
+  },
+  {
+   "slug": "vegetarian",
+   "type": "diet",
+   "key": "vegetarian",
+   "name": "Vegetarian",
+   "title": "Vegetarian recipes",
+   "description": "Easy vegetarian recipes from Daddolo: pasta, risotto, soups, salads, curries and desserts without meat or fish.",
+   "intro": "Recipes without meat or fish, from pasta and risotto to soups, salads, curries and desserts. Diet labels are worked out from each recipe's ingredients, so always check the labels of products like cheese, stock or sauces."
+  },
+  {
+   "slug": "vegan",
+   "type": "diet",
+   "key": "Vegan",
+   "name": "Vegan",
+   "title": "Vegan recipes",
+   "description": "Easy vegan recipes from Daddolo: hummus, falafel, chana masala, aloo gobi, vegan ramen, cauliflower tacos and more.",
+   "intro": "Recipes made without any animal products: hummus, falafel, baba ghanoush, chana masala, aloo gobi, vegan ramen, cauliflower tacos and more. Diet labels are worked out from each recipe's ingredients, so always check the labels of the products you use."
+  },
+  {
+   "slug": "fish",
+   "type": "diet",
+   "key": "fish",
+   "name": "Fish",
+   "title": "Fish and seafood recipes",
+   "description": "Easy fish and seafood recipes from Daddolo: spaghetti alle vongole, baked sea bream with potatoes, salmon rice bowl, Kerala fish curry, pasta with mackerel and more.",
+   "intro": "Dishes where fish or seafood is the star: spaghetti alle vongole, sea bream baked with potatoes, a garlic salmon rice bowl, Kerala fish curry, pasta with mackerel, and risotto and gnocchi finished with anchovies or bottarga."
+  },
+  {
+   "slug": "breakfast",
+   "type": "category",
+   "key": "Breakfast",
+   "name": "Breakfast",
+   "title": "Breakfast recipes",
+   "description": "Easy breakfast recipes: fluffy pancakes, overnight oats, shakshuka, frittata, chilaquiles and tamago sando.",
+   "intro": "Ideas for the first meal of the day, sweet or savoury: fluffy pancakes, overnight oats, shakshuka, frittata, chilaquiles and the Japanese tamago sando."
+  },
+  {
+   "slug": "starters",
+   "type": "category",
+   "key": "Starters",
+   "name": "Starters",
+   "title": "Starter recipes",
+   "description": "Easy starter and appetiser recipes: bruschetta, arancini, supplì, focaccia, hummus, falafel, guacamole and baba ghanoush.",
+   "intro": "Starters and things to share: bruschetta, arancini, supplì, focaccia, crostini, hummus, falafel, guacamole and baba ghanoush."
+  },
+  {
+   "slug": "mains",
+   "type": "category",
+   "key": "Mains",
+   "name": "Mains",
+   "title": "Main course recipes",
+   "description": "Easy main course recipes for lunch and dinner: pasta, risotto, rice bowls, curries, tacos, chicken, meat and fish dishes.",
+   "intro": "Main dishes for lunch and dinner: pasta, risotto, rice bowls, curries, tacos, chicken, meat and fish, from quick weeknight meals to slower weekend cooking."
+  },
+  {
+   "slug": "soups",
+   "type": "category",
+   "key": "Soups",
+   "name": "Soups",
+   "title": "Soup and ramen recipes",
+   "description": "Easy soup and ramen recipes: shoyu, miso and tonkotsu ramen, pasta e fagioli, tortellini in brodo, red lentil soup, dal tadka and pozole rojo.",
+   "intro": "Warm bowls for any day: ramen, from shoyu and miso to tonkotsu, plus pasta e fagioli, tortellini in brodo, red lentil soup, miso soup, dal tadka and pozole rojo."
+  },
+  {
+   "slug": "salads",
+   "type": "category",
+   "key": "Salads",
+   "name": "Salads",
+   "title": "Salad recipes",
+   "description": "Easy salad recipes: insalata caprese, panzanella, fattoush, tabbouleh, fennel and orange salad and a chickpea and herb salad.",
+   "intro": "Fresh salads for a light meal or a side: insalata caprese, panzanella, fennel and orange salad, fattoush, tabbouleh, a chickpea and herb salad and more."
+  },
+  {
+   "slug": "sides",
+   "type": "category",
+   "key": "Sides",
+   "name": "Sides",
+   "title": "Side dish recipes",
+   "description": "Easy side dish recipes: roast potatoes, caponata, peperonata, carciofi alla romana, zucchine trifolate and aloo gobi.",
+   "intro": "Vegetable sides to go with your main: roast potatoes, caponata, peperonata, carciofi alla romana, zucchine trifolate, green beans in tomato and aloo gobi."
+  },
+  {
+   "slug": "baking",
+   "type": "category",
+   "key": "Baking",
+   "name": "Baking",
+   "title": "Baking recipes",
+   "description": "Easy baking recipes: crostata, cantucci, torta della nonna, castagnaccio, banana bread and apple cake.",
+   "intro": "Things to bake at home: jam crostata, cantucci, torta della nonna, castagnaccio, and high-protein banana bread and apple cake."
+  },
+  {
+   "slug": "desserts",
+   "type": "category",
+   "key": "Desserts",
+   "name": "Desserts",
+   "title": "Dessert recipes",
+   "description": "Easy dessert recipes: tiramisù, panna cotta, cannoli, chocolate mousse, brownies, no-bake cheesecake, churros and knafeh.",
+   "intro": "Something sweet to finish: tiramisù, panna cotta, cannoli siciliani, affogato, chocolate mousse, brownies, no-bake cheesecake, churros and knafeh."
+  }
  ]
 }

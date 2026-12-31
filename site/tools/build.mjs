@@ -50,7 +50,7 @@ const GUIDES = [
 // kitchen, diet and course pages at /recipes/<slug>/ (texts in site/data/hubs.json)
 const HUBS = existsSync(path.join(SITE, "data/hubs.json")) ? JSON.parse(readFileSync(path.join(SITE, "data/hubs.json"), "utf8")).hubs : [];
 const inHub = (h, r) => h.type === "kitchen" ? (r.kitchen || "") === h.key : h.type === "category" ? r.category === h.key
-  : h.key === "Vegan" ? r.diet === "Vegan" : !!(r.vegetarian || r.diet === "Vegetarian" || r.diet === "Vegan");
+  : h.key === "fish" ? (r.tags || []).includes("fish") : h.key === "Vegan" ? r.diet === "Vegan" : !!(r.vegetarian || r.diet === "Vegetarian" || r.diet === "Vegan");
 const hubFor = k => HUBS.find(h => h.type === "kitchen" && h.key === (k || ""));
 const kitchenHref = k => hubFor(k) ? `/recipes/${hubFor(k).slug}/` : `/recipes/#${kitchenSlug(k)}`;
 // recipes are credited to Dario; the date is the day each recipe was added (older ones: the day the site opened)

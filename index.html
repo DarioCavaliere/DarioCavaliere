@@ -608,11 +608,14 @@ main .look-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18
 .mchip.meal-chip{padding:9px 20px}
 .mchip.meal-chip.diet-veg,.chip.diet-veg,.chip.diet-veg:hover{background:#d8f26e;color:#161616}
 .chip.diet-vegan,.chip.diet-vegan:hover{background:#3b7f33;color:#fff}
-.chip.diet-veg[aria-pressed="true"],.chip.diet-vegan[aria-pressed="true"]{background:#161616;color:#fff}
+.chip.diet-fish,.chip.diet-fish:hover{background:#2f6f9f;color:#fff}
+.chip.diet-veg[aria-pressed="true"],.chip.diet-vegan[aria-pressed="true"],.chip.diet-fish[aria-pressed="true"]{background:#161616;color:#fff}
 .mchip.meal-chip.diet-vegan{background:#3b7f33;color:#fff}
+.mchip.meal-chip.diet-fish{background:#2f6f9f;color:#fff}
 .mchip.meal-chip.diet-veg:hover{background:#d8f26e}
 .mchip.meal-chip.diet-vegan:hover{background:#3b7f33}
-.mchip.meal-chip.diet-veg[aria-pressed="true"],.mchip.meal-chip.diet-vegan[aria-pressed="true"]{background:#161616;color:#fff}
+.mchip.meal-chip.diet-fish:hover{background:#2f6f9f}
+.mchip.meal-chip.diet-veg[aria-pressed="true"],.mchip.meal-chip.diet-vegan[aria-pressed="true"],.mchip.meal-chip.diet-fish[aria-pressed="true"]{background:#161616;color:#fff}
 .mchip.kchip:hover{box-shadow:3px 3px 0 #161616}
 .mchip.kchip[aria-pressed="true"]{background-color:#161616!important;color:#fff;box-shadow:none}
 .fav{background:#fff;border:var(--b-line);box-shadow:none;color:#161616}
@@ -915,8 +918,8 @@ footer{color:var(--ink)}
 .p-head em{font-size:.86rem;color:#5a4a3a;white-space:nowrap}
 .p-box .mood-chips{gap:10px;margin:0}
 .p-box .mchip,.p-box .mchip:hover{border:1.5px solid rgba(22,22,22,.14);box-shadow:none;transform:none}
-.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan){background:#fffdf8}
-.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan):hover{background:#fff}
+.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan):not(.diet-fish){background:#fffdf8}
+.p-box .mchip:not(.kchip):not(.diet-veg):not(.diet-vegan):not(.diet-fish):hover{background:#fff}
 .p-box .mchip[aria-pressed="true"]{background:#161616!important;color:#fff!important}
 .p-box .mchip.kchip{border:1.5px solid rgba(22,22,22,.18)}
 .p-box .meal-chip{gap:8px;padding-left:14px}
@@ -2240,6 +2243,10 @@ const MOODS = [
   {key:"sweet",   label:"Sweet tooth", shape:"round",    color:"#e3a3e8", pos:[0,44,30,4],  hint:"desserts and bakes",           title:"Desserts and bakes",             test:r => r.category === "Desserts" || r.category === "Baking"},
   {key:"healthy",   label:"Healthy",       shape:"blob",     color:"#a9b8f0", pos:[22,62,34,-8], hint:"light and nourishing",     title:"Light and healthy",        test:r => healthyRank(r) > 0, rank:r => healthyRank(r)}
 ];
+/* fish and seafood dishes: the fish is in the dish's name (anchovies or dashi used only for flavour don't count), plus a few named here */
+const RX_FISH = /\b(fish|salmon|salmone|tuna|tonno|anchov\w*|alici|acciugh\w*|clams?|vongole|mussels?|cozze|prawns?|shrimps?|gamber\w*|sgombro|mackerel|orata|sea bream|cod|merluzzo|baccal\w*|bottarga|squid|calamar\w*|octopus|polpo|sardines?|sarde|seafood|frutti di mare)\b/i;
+const FISH_EXTRA = new Set(["s-nabe"]);   // Yosenabe: fish and prawns are main ingredients, but not in the name
+const isFish = r => FISH_EXTRA.has(r.id) || RX_FISH.test(r.title || "");
 /* meal of the day: a row of plain chips under the moods, filtering the same way */
 const MEALS = [
   {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread/i.test(r.title || "")},
@@ -2248,7 +2255,8 @@ const MEALS = [
   {key:"dinner",    label:"Dinner",    title:"For dinner",    test:r => r.category === "Mains" || /focaccia/i.test(r.title || "")},
   {key:"dessert",   label:"Dessert",   title:"For dessert",   test:r => r.category === "Desserts" || r.category === "Baking"},
   {key:"vegetarian", label:"Vegetarian", title:"Vegetarian dishes", cls:"diet-veg",   test:r => traits(r).veg},
-  {key:"vegan",      label:"Vegan",      title:"Vegan dishes",      cls:"diet-vegan", test:r => r.diet === "Vegan" || (traits(r).veg && !traits(r).allergens.some(a => a === "Dairy" || a === "Egg") && !/honey|gelatin/i.test((r.ingredients || []).join(" ")))}
+  {key:"vegan",      label:"Vegan",      title:"Vegan dishes",      cls:"diet-vegan", test:r => r.diet === "Vegan" || (traits(r).veg && !traits(r).allergens.some(a => a === "Dairy" || a === "Egg") && !/honey|gelatin/i.test((r.ingredients || []).join(" ")))},
+  {key:"fish",       label:"Fish",       title:"Fish and seafood",  cls:"diet-fish",  test:isFish}
 ];
 /* dish of the day: one house recipe with a photo, the same for everyone all day, a different one each day */
 function dishOfDay(){
@@ -2351,7 +2359,7 @@ function dishOfDayHTML(){
     </a>`;
 }
 /* combine the chosen chips into one filter, with a title that names them */
-const DIETS = new Set(["vegetarian", "vegan"]);
+const DIETS = new Set(["vegetarian", "vegan", "fish"]);
 function moodSelection(){
   if (!state.moods.size) return null;
   const groups = {mood: [], meal: [], diet: [], kitchen: []}, names = {mood: [], meal: [], diet: [], kitchen: []};

@@ -62,22 +62,23 @@ export const MEALS = [
   { key: 'breakfast', label: 'Breakfast' }, { key: 'starters', label: 'Starters' }, { key: 'lunch', label: 'Lunch' },
   { key: 'dinner', label: 'Dinner' }, { key: 'dessert', label: 'Dessert' },
 ];
-export const DIETS = [{ key: 'vegetarian', label: 'Vegetarian' }, { key: 'vegan', label: 'Vegan' }];
+export const DIETS = [{ key: 'vegetarian', label: 'Vegetarian' }, { key: 'vegan', label: 'Vegan' }, { key: 'fish', label: 'Fish' }];
 export const KITCHENS = [
   { key: 'italian', label: 'Italian' }, { key: 'middleeast', label: 'Middle Eastern' }, { key: 'japanese', label: 'Japanese' },
   { key: 'mexican', label: 'Mexican' }, { key: 'indian', label: 'Indian' },
 ];
 const TITLES: Record<string, string> = {
   cosy: 'A warm hug', hungry: 'Starving', quick: 'In a rush', sweet: 'Sweet tooth', healthy: 'Healthy',
-  breakfast: 'Breakfast', starters: 'Starters', lunch: 'Lunch', dinner: 'Dinner', dessert: 'Dessert', vegetarian: 'Vegetarian', vegan: 'Vegan',
+  breakfast: 'Breakfast', starters: 'Starters', lunch: 'Lunch', dinner: 'Dinner', dessert: 'Dessert', vegetarian: 'Vegetarian', vegan: 'Vegan', fish: 'Fish and seafood',
 };
 const courseW = (r: Recipe) => r.category === 'Mains' ? 0 : (r.category === 'Desserts' || r.category === 'Baking') ? 2 : 1;
 
-/** every chosen chip must match (like the website); kitchens: any of the chosen ones */
+/** every chosen chip must match (like the website); kitchens and diets: any of the chosen ones */
 export function filterRecipes(all: Recipe[], picks: Set<string>, maxTime: number | null, maxKcal: number | null) {
   const kitchens = [...picks].filter(p => p.startsWith('k:')).map(p => p.slice(2));
-  const tags = [...picks].filter(p => !p.startsWith('k:'));
-  const list = all.filter(r => tags.every(t => r.tags.includes(t)) && (!kitchens.length || kitchens.includes(r.kitchenKey))
+  const diets = [...picks].filter(p => DIETS.some(d => d.key === p));
+  const tags = [...picks].filter(p => !p.startsWith('k:') && !diets.includes(p));
+  const list = all.filter(r => tags.every(t => r.tags.includes(t)) && (!diets.length || diets.some(t => r.tags.includes(t))) && (!kitchens.length || kitchens.includes(r.kitchenKey))
     && (maxTime == null || (r.time > 0 && r.time <= maxTime)) && (maxKcal == null || (r.kcal > 0 && r.kcal <= maxKcal)));
   if (picks.has('healthy')) list.sort((a, b) => b.healthy - a.healthy);
   else list.sort((a, b) => courseW(a) - courseW(b));
