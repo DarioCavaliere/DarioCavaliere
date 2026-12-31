@@ -50,6 +50,7 @@ The aim now is for Google to pick up the new pages, then ask AdSense to review t
    - https://www.daddolo.com/recipes/tagliatelle-al-ragu/
 
    **Day 3**
+   - https://www.daddolo.com/contact/
    - https://www.daddolo.com/recipes/fish/
    - https://www.daddolo.com/recipes/pasta-alla-norma/
    - https://www.daddolo.com/recipes/everyday/

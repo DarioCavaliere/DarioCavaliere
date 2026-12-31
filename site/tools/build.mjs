@@ -535,7 +535,7 @@ write("contact/index.html", contactPage());
 if (AD_CLIENT) write("ads.txt", `google.com, ${AD_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 // removed recipes send visitors (and Google) to a similar dish instead of a "not found" page
 if (cfg.redirects) write("_redirects", Object.entries(cfg.redirects).flatMap(([from, to]) => [`${from} ${to} 301`, `${from.replace(/\/$/, "")} ${to} 301`]).join("\n") + "\n");
-write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
+write("robots.txt", `User-agent: *\nAllow: /\n# code paths in the page scripts that Google mistakes for links\nDisallow: /_blob/\nDisallow: /prefs\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${abs("/")}</loc></url>
