@@ -2243,10 +2243,10 @@ const MOODS = [
   {key:"sweet",   label:"Sweet tooth", shape:"round",    color:"#e3a3e8", pos:[0,44,30,4],  hint:"desserts and bakes",           title:"Desserts and bakes",             test:r => r.category === "Desserts" || r.category === "Baking"},
   {key:"healthy",   label:"Healthy",       shape:"blob",     color:"#a9b8f0", pos:[22,62,34,-8], hint:"light and nourishing",     title:"Light and healthy",        test:r => healthyRank(r) > 0, rank:r => healthyRank(r)}
 ];
-/* fish and seafood dishes: the fish is in the dish's name (anchovies or dashi used only for flavour don't count), plus a few named here */
+/* fish and seafood dishes: any recipe that contains fish or seafood, even only for flavour (anchovies, dashi, katsuobushi), or names one in its title */
 const RX_FISH = /\b(fish|salmon|salmone|tuna|tonno|anchov\w*|alici|acciugh\w*|clams?|vongole|mussels?|cozze|prawns?|shrimps?|gamber\w*|sgombro|mackerel|orata|sea bream|cod|merluzzo|baccal\w*|bottarga|squid|calamar\w*|octopus|polpo|sardines?|sarde|seafood|frutti di mare)\b/i;
 const FISH_EXTRA = new Set(["s-nabe"]);   // Yosenabe: fish and prawns are main ingredients, but not in the name
-const isFish = r => FISH_EXTRA.has(r.id) || RX_FISH.test(r.title || "");
+const isFish = r => FISH_EXTRA.has(r.id) || RX_FISH.test(r.title || "") || traits(r).allergens.some(x => x === "Fish" || x === "Molluscs" || x === "Crustaceans");
 /* meal of the day: a row of plain chips under the moods, filtering the same way */
 const MEALS = [
   {key:"breakfast", label:"Breakfast", title:"For breakfast", test:r => r.category === "Breakfast" || /shakshuka|chilaquiles|pancake|frittata|banana bread/i.test(r.title || "")},
