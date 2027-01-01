@@ -2,6 +2,8 @@
 
 Paste everything below into Claude in Chrome. I'm signed in to App Store Connect in Chrome.
 
+Run it after build 24 has been uploaded and Apple has finished processing it (Apple usually emails when a build is ready).
+
 ---
 
 Please do these steps in App Store Connect for my app **Daddolo** (Apple ID 6845081588):
@@ -9,7 +11,7 @@ https://appstoreconnect.apple.com/apps/6845081588
 
 **Rules**
 - Don't press "Add for Review", "Submit to App Review" or anything else that sends the app to Apple. I'll do that myself later.
-- Don't choose a build, and don't change the price, availability, privacy or age rating. Only touch screenshots as described in step 5.
+- Only choose a build as described in step 6, and only touch screenshots as described in step 5. Don't change the price, availability, privacy or age rating.
 - Don't change anything not listed here.
 - Stop and tell me if:
   - a page asks for a password or a two-factor code,
@@ -78,12 +80,23 @@ If the Subtitle field can't be edited, it may only be editable on the 1.0.3 vers
    6. `daddolo-appstore-6-guides.png`: Learn the basics
 5. When I say they're uploaded, check that there are six, in the order above, and that smaller iPhone sizes say they use the 6.9" screenshots. Then press **Save**.
 
-## 6. Final check
+## 6. Build (on the 1.0.3 page)
+
+1. Scroll to the **Build** section.
+2. If a build is already selected there, remove it (the minus or remove button next to it). Don't remove anything else.
+3. Press **Add Build** (or the + next to Build) and choose **1.0.3 (24)**. Don't choose build 22 or 23.
+4. If Apple asks about export compliance or encryption, stop and tell me what it asks.
+5. Press **Save**.
+
+If build 24 isn't in the list, or it says "Processing", stop and tell me.
+
+## 7. Final check
 
 Open the 1.0.3 page and App Information again, and confirm:
 - The version is **1.0.3**, with status **Prepare for Submission**.
 - **What's New**, **Keywords** and **Subtitle** match the texts above exactly.
 - The iPhone screenshots are the six new ones, in order.
+- The selected build is **1.0.3 (24)**.
 - Nothing has been submitted for review.
 
 Then send me the screenshots.
