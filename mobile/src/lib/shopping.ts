@@ -78,8 +78,9 @@ export function slParse(line: string): Parsed {
   if (unit === "g" && value >= 1000) return fmtQty(Math.round(value / 100) / 10) + " kg";
   if (unit === "ml" && value >= 1000) return fmtQty(Math.round(value / 100) / 10) + " l";
   if (unit === "g" || unit === "ml") return Math.round(value) + " " + unit;
+  // things you count (onions, eggs, lemons): whole ones on a shopping list, rounded up (3.2 onions → 4, ⅔ pepper → 1)
+  if (!unit) return String(Math.max(1, Math.ceil(value - 1e-6)));
   const v = fmtQty(value);
-  if (!unit) return v;
   if (unit === "tbsp" || unit === "tsp") return v + " " + unit;
   const plural = value > 1 ? (/(ch|sh)$/.test(unit) ? unit + "es" : unit + "s") : unit;
   return v + " " + plural;

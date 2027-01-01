@@ -9,7 +9,7 @@ https://appstoreconnect.apple.com/apps/6845081588
 
 **Rules**
 - Don't press "Add for Review", "Submit to App Review" or anything else that sends the app to Apple. I'll do that myself later.
-- Don't choose a build, and don't change the price, availability, screenshots, privacy or age rating.
+- Don't choose a build, and don't change the price, availability, privacy or age rating. Only touch screenshots as described in step 5.
 - Don't change anything not listed here.
 - Stop and tell me if:
   - a page asks for a password or a two-factor code,
@@ -64,11 +64,26 @@ Dinner ideas for every mood
 
 If the Subtitle field can't be edited, it may only be editable on the 1.0.3 version page. Look there, and if it still isn't editable, tell me.
 
-## 5. Final check
+## 5. iPhone screenshots (on the 1.0.3 page)
+
+1. Scroll to **Previews and Screenshots** and open the **iPhone** tab. Look for the largest size, usually "iPhone 6.9\" Display"; if it isn't there, use the size that has screenshots.
+2. Tell me how many screenshots are there now, and take a screenshot of that section before changing anything.
+3. Delete all of the existing **iPhone** screenshots in that size. Don't touch iPad screenshots or any app preview videos.
+4. Then **stop and ask me to upload the new ones**. I'll drag these six files in myself, in this order (they're 1320 × 2868 pixels):
+   1. `daddolo-appstore-1-home.png`: What are you in the mood for?
+   2. `daddolo-appstore-2-recipe.png`: Cook it step by step
+   3. `daddolo-appstore-3-list.png`: Shop by aisle
+   4. `daddolo-appstore-4-planner.png`: Plan your week
+   5. `daddolo-appstore-5-kitchen.png`: Tell us what you've got
+   6. `daddolo-appstore-6-guides.png`: Learn the basics
+5. When I say they're uploaded, check that there are six, in the order above, and that smaller iPhone sizes say they use the 6.9" screenshots. Then press **Save**.
+
+## 6. Final check
 
 Open the 1.0.3 page and App Information again, and confirm:
 - The version is **1.0.3**, with status **Prepare for Submission**.
 - **What's New**, **Keywords** and **Subtitle** match the texts above exactly.
+- The iPhone screenshots are the six new ones, in order.
 - Nothing has been submitted for review.
 
 Then send me the screenshots.
