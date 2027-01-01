@@ -10,3 +10,11 @@ Six iPhone screenshots, 1320 × 2868 (6.9" display), in the story-card style: cr
 6. Guides: Indian
 
 `make-screenshots.js` makes them. Next to it, it needs the raw app screens (`raw/*.png`), the fonts, `logo-ink.png` (mobile/assets/images/logo-8.png) and the illustrations from `site/tools/card-art/`.
+
+## iPad
+
+`ipad/`: six iPad screenshots, 2064 × 2752 (13" display), same headlines and illustrations, made by `make-ipad-screenshots.js` from the iPad captures (`capture-ipad.js`). The "dishes match" count on Home is hidden, because marketing never states a recipe count.
+
+## Search Results asset
+
+`search/`: the image for App Store search results, in 3840 × 2560, 5244 × 2950 and 1920 × 1280. Made by `make-search-asset.js` on `art/search-background-wide.jpg` (generated in the story-card watercolour style).
