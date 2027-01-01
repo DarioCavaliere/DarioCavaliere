@@ -20,14 +20,13 @@ https://appstoreconnect.apple.com/apps/6845081588
   - or anything is unclear.
 - After each step, say what you changed. At the end, show me a screenshot of each page you edited.
 
-## 1. Change the version number from 1.0.2 to 1.0.3
+## 1. Create version 1.0.3
 
-1. On the app page, in the left column under **iOS App**, open the version marked **1.0.2 Prepare for Submission**.
-2. Change the version number at the top of the page from `1.0.2` to `1.0.3`.
-3. Press **Save** (top right).
-4. Check that the left column now shows **1.0.3 Prepare for Submission**.
+1. On the app page, press the **+** next to **iOS App** in the left column.
+2. Enter `1.0.3` and create it.
+3. Check that the left column now shows **1.0.3 Prepare for Submission**.
 
-If the version can't be changed, or it shows a status other than "Prepare for Submission", stop and tell me.
+The listing's language is English (U.K.): put the texts below there.
 
 ## 2. What's New in This Version (on the 1.0.3 page)
 
@@ -93,7 +92,7 @@ If build 24 isn't in the list, or it says "Processing", stop and tell me.
 ## 7. Final check
 
 Open the 1.0.3 page and App Information again, and confirm:
-- The version is **1.0.3**, with status **Prepare for Submission**.
+- Version **1.0.3** exists, with status **Prepare for Submission**.
 - **What's New**, **Keywords** and **Subtitle** match the texts above exactly.
 - The iPhone screenshots are the six new ones, in order.
 - The selected build is **1.0.3 (24)**.
