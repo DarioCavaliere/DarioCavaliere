@@ -34,11 +34,14 @@ export function Panel({ title, icon, children }: { title: string; icon?: ReactNo
     <View style={s.wrap}>{children}</View>
   </View>;
 }
-export function Chip({ label, on, onPress, color, face, shape, light }: { label: string; on?: boolean; onPress: () => void; color?: string; face?: string; shape?: FaceShape; light?: boolean }) {
+/** icon: a picture before the label, drawn in the label's colour (see chipicons.tsx) */
+export function Chip({ label, on, onPress, color, face, shape, light, icon }: { label: string; on?: boolean; onPress: () => void; color?: string; face?: string; shape?: FaceShape; light?: boolean; icon?: (ink: string) => ReactNode }) {
+  const ink = on || light ? '#fff' : C.ink;
   return <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!on }}
-    style={({ pressed }) => [s.chip, face && shape ? { paddingVertical: 4, paddingLeft: 5, paddingRight: 16 } : null, { backgroundColor: on ? C.ink : color || C.cream, borderColor: color && !light ? 'rgba(22,22,22,.18)' : 'rgba(22,22,22,.14)' }, pressed && { opacity: .8 }]}>
+    style={({ pressed }) => [s.chip, face && shape ? { paddingVertical: 4, paddingLeft: 5, paddingRight: 16 } : icon ? { paddingLeft: 10, gap: 6 } : null, { backgroundColor: on ? C.ink : color || C.cream, borderColor: color && !light ? 'rgba(22,22,22,.18)' : 'rgba(22,22,22,.14)' }, pressed && { opacity: .8 }]}>
     {face && shape ? <Face shape={shape} color={face} size={34} /> : face ? <View style={[s.face, { backgroundColor: face }]} /> : null}
-    <Text style={[s.chipText, { color: on || light ? '#fff' : C.ink }]}>{label}</Text>
+    {icon ? icon(ink) : null}
+    <Text style={[s.chipText, { color: ink }]}>{label}</Text>
   </Pressable>;
 }
 export function Btn({ label, onPress, primary, style, small }: { label: string; onPress: () => void; primary?: boolean; style?: StyleProp<ViewStyle>; small?: boolean }) {

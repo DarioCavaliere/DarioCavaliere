@@ -1,3 +1,15 @@
+# App 1.0.3: changes for the next build
+
+1.0.2 (build 22) was uploaded to App Store Connect on 1 January 2027. Before building 1.0.3, set "version" in `app.json` to 1.0.3
+and update `VERSION` and `ITEMS` in `src/ui/whatsnew.tsx` (or leave `ITEMS` empty).
+
+- [x] **Icons on the Home chips, as on the website** (`src/ui/chipicons.tsx`).
+  - Meal type: the website's drawings (cup for Breakfast, bowl for Starters, burger for Lunch, covered dish for Dinner, cake for Dessert).
+  - Diet: a leaf on Vegetarian, Vegan and Fish. Kitchens stay without icons, like the website.
+  - The outline follows the chip's text colour, so it turns white when a chip is picked. Preview: `marketing/mockups/app-chip-icons.jpg`.
+
+---
+
 # App 1.0.2: changes for the next build
 
 Built on 20 December 2026.

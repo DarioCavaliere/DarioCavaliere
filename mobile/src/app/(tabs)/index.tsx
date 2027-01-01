@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePillSpace } from '@/ui/pillbar';
 import { DIETS, dishOfDay, filterRecipes, fmtTime, guideList, KITCHENS, MEALS, MOODS, newestFirst, pickTitle, SITE } from '@/lib/recipes';
 import { GuidesHome } from '@/ui/guides';
+import { LeafIcon, MealIcon } from '@/ui/chipicons';
 import { kitMatches } from '@/lib/kitchen';
 import { becauseText, pickedForYou } from '@/lib/picked';
 import { PLUS_LIVE } from '@/lib/launch';
@@ -103,10 +104,10 @@ export default function Home() {
           {MOODS.map(m => <Chip key={m.key} label={m.label} face={m.face} shape={m.shape} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Meal type" icon={<Meal />}>
-          {MEALS.map(m => <Chip key={m.key} label={m.label} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+          {MEALS.map(m => <Chip key={m.key} label={m.label} icon={ink => <MealIcon k={m.key} color={ink} />} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
         </Panel>
         <Panel title="Diet & kitchen" icon="🌿">
-          {DIETS.map(m => <Chip key={m.key} label={m.label} color={m.key === 'vegan' ? C.vegan : m.key === 'fish' ? C.fish : C.veg} light={m.key !== 'vegetarian'} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
+          {DIETS.map(m => <Chip key={m.key} label={m.label} color={m.key === 'vegan' ? C.vegan : m.key === 'fish' ? C.fish : C.veg} light={m.key !== 'vegetarian'} icon={ink => <LeafIcon color={ink} />} on={picks.has(m.key)} onPress={() => toggle(m.key)} />)}
           <View style={{ flexBasis: '100%', height: 0 }} />
           {KITCHENS.map(k => <Chip key={k.key} label={k.label} color={KITCHEN_COLORS[k.key]} on={picks.has('k:' + k.key)} onPress={() => toggle('k:' + k.key)} />)}
         </Panel>
