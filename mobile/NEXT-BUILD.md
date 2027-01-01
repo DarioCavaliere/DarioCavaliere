@@ -1,12 +1,13 @@
 # App 1.0.3: changes for the next build
 
-1.0.2 (build 22) was uploaded to App Store Connect on 1 January 2027. Before building 1.0.3, set "version" in `app.json` to 1.0.3
-and update `VERSION` and `ITEMS` in `src/ui/whatsnew.tsx` (or leave `ITEMS` empty).
+1.0.2 (build 22) was uploaded to App Store Connect on 1 January 2027. `app.json` is already set to 1.0.3.
+The "What's new" sheet stays on its 1.0.2 list: people who already saw it won't see it again, and people updating from 1.0.1 still get it.
 
 - [x] **Icons on the Home chips, as on the website** (`src/ui/chipicons.tsx`).
   - Meal type: the website's drawings (cup for Breakfast, bowl for Starters, burger for Lunch, covered dish for Dinner, cake for Dessert).
   - Diet: a leaf on Vegetarian, Vegan and Fish. Kitchens stay without icons, like the website.
   - The outline follows the chip's text colour, so it turns white when a chip is picked. Preview: `marketing/mockups/app-chip-icons.jpg`.
+- [x] **Brand lilac (#C9B8F7) everywhere:** the ingredient colours in "What's in your kitchen?" and the "Tins & jars" shopping group used a slightly different lilac (#C4B2FF). The website had it too; both are fixed.
 
 ---
 

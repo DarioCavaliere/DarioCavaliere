@@ -16,7 +16,7 @@ const KIT_SYN: Record<string, string[]> = {
   pepper: ['bell pepper', 'red pepper', 'yellow pepper', 'green pepper', 'mixed pepper', 'peppers', 'peperon'],
   herb: ['basil', 'parsley', 'mint', 'coriander', 'dill', 'rosemary', 'thyme', 'sage', 'oregano', 'chive'],
 };
-export const KIT_COLORS = ['#d8f26e', '#f2765c', '#a6d6f5', '#ffc27a', '#c4b2ff', '#f6b2ef'];
+export const KIT_COLORS = ['#d8f26e', '#f2765c', '#a6d6f5', '#ffc27a', '#c9b8f7', '#f6b2ef'];
 
 export function kitKey(name: string) {
   const w = name.toLowerCase().replace(/[^a-zà-ÿ' ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ');

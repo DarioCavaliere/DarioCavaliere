@@ -532,7 +532,7 @@ footer{border-top:0}
   --plate:#fffdf8; --plate-rim:#161616; --art-bg:#fffdf8;
   --sh-dark:transparent; --sh-light:transparent; --neu:none; --neu-sm:none; --neu-in:none;
   --b-line:2.5px solid var(--b-ink);
-  --p-peach:#ffc27a; --p-lilac:#c4b2ff; --p-lime:#d8f26e; --p-sky:#a6d6f5; --p-pink:#f6b2ef; --p-yellow:#ffe066; --p-coral:#f2765c;
+  --p-peach:#ffc27a; --p-lilac:#c9b8f7; --p-lime:#d8f26e; --p-sky:#a6d6f5; --p-pink:#f6b2ef; --p-yellow:#ffe066; --p-coral:#f2765c;
   --display:"Unbounded","Poppins",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -2203,7 +2203,7 @@ function cardHTML(r){
 }
 /* each kitchen keeps its own colour; new kitchens cycle through the palette */
 const KITCHEN_COLORS = {italian:"--p-lilac", middleeast:"--p-peach", japanese:"--p-pink", mexican:"--p-coral", indian:"--p-sky"};
-const PALETTE_CYCLE = ["--p-lilac", "--p-peach", "--p-pink", "--p-coral", "--p-sky", "--p-yellow", "--p-lime"];
+const PALETTE_CYCLE = ["--p-lilac", "--p-peach", "--p-pink", "--p-coral", "--p-sky", "--p-lime"];
 const kitchenColor = key => KITCHEN_COLORS[key] || PALETTE_CYCLE[Math.max(0, KITCHENS.findIndex(k => k.key === key)) % PALETTE_CYCLE.length];
 function kitchenTiles(){
   return KITCHENS.map(k => {
@@ -2752,7 +2752,7 @@ const SL_SECTIONS = [
   {key:"meat",   name:"Meat & fish",             color:"#f2765c"},
   {key:"dairy",  name:"Dairy & eggs",            color:"#a6d6f5"},
   {key:"grains", name:"Bread, pasta & grains",   color:"#ffc27a"},
-  {key:"tins",   name:"Tins & jars",             color:"#c4b2ff"},
+  {key:"tins",   name:"Tins & jars",             color:"#c9b8f7"},
   {key:"pantry", name:"Oils, spices & sauces",   color:"#f6b2ef"},
   {key:"other",  name:"Everything else",         color:"#fffdf8"}
 ];

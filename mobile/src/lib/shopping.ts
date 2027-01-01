@@ -32,7 +32,7 @@ export const SL_SECTIONS = [
   {key:"meat",   name:"Meat & fish",             color:"#f2765c"},
   {key:"dairy",  name:"Dairy & eggs",            color:"#a6d6f5"},
   {key:"grains", name:"Bread, pasta & grains",   color:"#ffc27a"},
-  {key:"tins",   name:"Tins & jars",             color:"#c4b2ff"},
+  {key:"tins",   name:"Tins & jars",             color:"#c9b8f7"},
   {key:"pantry", name:"Oils, spices & sauces",   color:"#f6b2ef"},
   {key:"other",  name:"Everything else",         color:"#fffdf8"}
 ];
