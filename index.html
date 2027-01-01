@@ -954,6 +954,8 @@ footer{color:var(--ink)}
 .p-box{background:rgba(255,253,248,.62);border:var(--b-line);border-radius:28px;padding:12px 16px 16px;margin-top:12px;text-align:left}
 .p-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;width:100%;color:#161616}
 .p-head svg{width:20px;height:20px;flex:none}
+.p-head svg[viewBox="0 0 48 48"]{width:26px;height:26px;margin:-3px}
+.p-emoji{font-size:19px;line-height:20px;width:20px;text-align:center;flex:none}
 .p-head b{font-family:var(--display);font-weight:800;font-size:1.02rem;white-space:nowrap}
 .p-head i{flex:1;height:1px;background:rgba(22,22,22,.14);min-width:12px}
 .p-head em{font-size:.86rem;color:#5a4a3a;white-space:nowrap}
@@ -2372,6 +2374,9 @@ const PANEL_IC = {
   fork: PI('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/>', "#e07a2b"),
   leaf: PI('<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/>', "#3f8f3a"),
   clock: PI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  // "Meal type" and "Diet & kitchen": the same as in the app (a solid purple fork and spoon, and the herb emoji)
+  meal: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 8v8M15 8v8M19.5 8v8" fill="none" stroke="#a48cf4" stroke-width="3.2" stroke-linecap="round"/><path d="M8.9 15h12.2v1.5a6.1 6.1 0 0 1-12.2 0z" fill="#a48cf4"/><path d="M13.2 21.5 12.3 39a2.7 2.7 0 0 0 5.4 0l-.9-17.5z" fill="#a48cf4"/><ellipse cx="33" cy="14.5" rx="6.6" ry="8.6" fill="#a48cf4"/><path d="M31.3 21 30.4 39a2.6 2.6 0 0 0 5.2 0L34.7 21z" fill="#a48cf4"/></svg>',
+  herb: '<span class="p-emoji" aria-hidden="true">🌿</span>',
   star: PI('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="#f2c94c"/>'),
   bulb: PI('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.7-1 1.5-1 2.5H9c0-1-.2-1.8-1-2.5z"/>', "#b07a1a"),
   vleaf: PI('<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/>', "currentColor")
@@ -2494,9 +2499,9 @@ function renderHome(){
         <h1><span class="hello" role="button" tabindex="0"${GREET === "Ciao!" ? ' lang="it"' : ""} aria-label="${GREET} Tap to change its colour">${GREET}</span> <span class="h1-q">What are you in the mood for today?</span></h1>
         <div class="p-box">${panelHead(PANEL_IC.spark, "Mood", "How do you feel?")}
         <div class="mood-chips" role="group" aria-label="Food mood">${MOODS.map(m => `<button class="mchip" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${faceSVG(m.shape, m.color)}<span>${m.label}</span></button>`).join("")}</div></div>
-        <div class="p-box">${panelHead(PANEL_IC.fork, "Meal type", "What kind of dish?")}
+        <div class="p-box">${panelHead(PANEL_IC.meal, "Meal type", "What kind of dish?")}
         <div class="mood-chips meal-chips" role="group" aria-label="Meal">${MEALS.filter(m => !DIETS.has(m.key)).map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${MEAL_IC[m.key] || ""}${m.label}</button>`).join("")}</div></div>
-        <div class="p-box">${panelHead(PANEL_IC.leaf, "Diet &amp; kitchen", "Any preference?")}
+        <div class="p-box">${panelHead(PANEL_IC.herb, "Diet &amp; kitchen", "Any preference?")}
         <div class="mood-chips meal-chips diet-chips" role="group" aria-label="Diet">${MEALS.filter(m => DIETS.has(m.key)).map(m => `<button class="mchip meal-chip${m.cls ? " " + m.cls : ""}" type="button" data-mood="${m.key}" aria-pressed="${state.moods.has(m.key)}">${PANEL_IC.vleaf}${m.label}</button>`).join("")}</div>
         <div class="mood-chips kitchen-chips" role="group" aria-label="Kitchen">${KITCHENS.map(k => `<button class="mchip kchip" type="button" data-mood="k:${k.key}" aria-pressed="${state.moods.has("k:" + k.key)}" style="background-color:var(${kitchenColor(k.key)})">${esc(k.name)}</button>`).join("")}</div></div>
         <p class="mood-count${moodSel ? "" : " mood-hint"}" id="moodCount" aria-live="polite">${moodSel ? "" : TIP_HTML}</p>
