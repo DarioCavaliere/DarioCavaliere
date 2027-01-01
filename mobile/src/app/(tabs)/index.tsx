@@ -5,7 +5,8 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePillSpace } from '@/ui/pillbar';
-import { DIETS, dishOfDay, filterRecipes, fmtTime, KITCHENS, MEALS, MOODS, newestFirst, pickTitle, SITE } from '@/lib/recipes';
+import { DIETS, dishOfDay, filterRecipes, fmtTime, guideList, KITCHENS, MEALS, MOODS, newestFirst, pickTitle, SITE } from '@/lib/recipes';
+import { GuidesHome } from '@/ui/guides';
 import { kitMatches } from '@/lib/kitchen';
 import { becauseText, pickedForYou } from '@/lib/picked';
 import { PLUS_LIVE } from '@/lib/launch';
@@ -27,14 +28,14 @@ function dailyMix<T extends { id: string }>(list: T[]) {
   return [...list].sort((a, b) => h(a.id) - h(b.id));
 }
 
-/* the logo changes colour each time the app opens, as on the website: navy, lime or pink in light mode,
-   purple, lime or pink in dark mode. In dark mode the slogan takes the colour of the lettering; in light mode it's always
-   night, because lime and pink are too faint on the purple background (as on the website and in the brand guidelines). */
-const LOGOS = { 4: require('@/assets/images/logo-4.png'), 5: require('@/assets/images/logo-5.png'), 6: require('@/assets/images/logo-6.png'), 7: require('@/assets/images/logo-7.png') };
-const INK: Record<number, string> = { 4: '#1F1A33', 5: '#A48CF4', 6: '#D8F26E', 7: '#F6B2EF' };
-const SLOT = Math.floor(Math.random() * 3);
+/* the logo changes colour each time the app opens, as on the website: lime or ink in light mode,
+   purple, pink or lime in dark mode. In dark mode the slogan takes the colour of the lettering; on the purple of light mode
+   it's always night (as on the website and in the brand guidelines, logo with slogan). */
+const LOGOS = { 4: require('@/assets/images/logo-4.png'), 5: require('@/assets/images/logo-5.png'), 6: require('@/assets/images/logo-6.png'), 7: require('@/assets/images/logo-7.png'), 8: require('@/assets/images/logo-8.png') };
+const INK: Record<number, string> = { 4: '#1F1A33', 5: '#A48CF4', 6: '#D8F26E', 7: '#F6B2EF', 8: '#161616' };
+const SLOT = Math.floor(Math.random() * 6);   // light mode uses it modulo 2, dark mode modulo 3
 function Brand({ dark }: { dark: boolean }) {
-  const n = (dark ? [5, 6, 7] : [4, 6, 7])[SLOT] as keyof typeof LOGOS;
+  const L = dark ? [5, 7, 6] : [6, 8], n = L[SLOT % L.length] as keyof typeof LOGOS;
   return <View accessible accessibilityLabel="Daddolo, food for every mood" style={{ alignItems: 'center' }}>
     <Image source={LOGOS[n]} style={st.logo} contentFit="contain" />
     <Text style={[st.slogan, { color: dark ? INK[n] : '#1F1A33' }]}>Food for every mood</Text>
@@ -68,6 +69,7 @@ export default function Home() {
   const dotd = useMemo(() => dishOfDay(recipes), [recipes]);
   const picksList = useMemo(() => dailyMix(recipes), [recipes]);
   const newest = useMemo(() => newestFirst(recipes), [recipes]);
+  const guides = useMemo(() => guideList(recipes), [recipes]);
   const forYou = useMemo(() => pickedForYou(recipes, [...saved.favs, ...saved.taste.shopped], saved.taste.since), [recipes, saved.favs, saved.taste]);
   const label = [pickTitle(picks), maxTime ? `≤ ${maxTime} min` : '', maxKcal ? `≤ ${maxKcal} kcal` : ''].filter(Boolean).join(' · ');
   const clear = () => { setPicks(new Set()); setDials(DIAL_START); };
@@ -124,6 +126,8 @@ export default function Home() {
           <Btn primary label="Find my recipes" onPress={() => router.push('/kitchen')} style={{ marginTop: 14 }} />
         </Box>
       </Locked>
+
+      <GuidesHome guides={guides} />
 
       <RecipesGate>
         {active ? <>

@@ -63,6 +63,7 @@ function Root() {
         <Stack.Screen name="pick" options={{ presentation: 'modal', title: 'Choose a recipe' }} />
         <Stack.Screen name="kitchen" options={{ title: 'Your kitchen' }} />
         <Stack.Screen name="search" options={{ title: 'Search' }} />
+        <Stack.Screen name="guides" options={{ title: 'Guides' }} />
         <Stack.Screen name="market" options={{ presentation: 'fullScreenModal', headerShown: false }} />
         <Stack.Screen name="email-signin" options={{ title: 'Sign in' }} />
         <Stack.Screen name="family" options={{ presentation: 'modal', title: 'Family shopping list' }} />

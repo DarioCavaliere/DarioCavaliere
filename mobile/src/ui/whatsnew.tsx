@@ -23,6 +23,7 @@ const hadEarlierVersion = AsyncStorage.getItem(UPDATED_FROM_EARLIER).then(v => v
 type Item = { icon: React.ComponentProps<typeof Ionicons>['name']; color: string; title: string; text: string; widget?: boolean };
 const ITEMS: Item[] = [
   { icon: 'sparkles', color: C.orange, title: 'Newest recipes first', text: 'The latest dishes now sit at the top of Home. Tap “Show all” for the full list.' },
+  { icon: 'book-outline', color: C.sky, title: 'Cooking guides', text: 'Fresh pasta, risotto, ramen, gnocchi and leftovers, explained step by step. Find them on Home and on the recipes they belong to.' },
   { icon: 'add', color: C.lime, title: 'Share your recipe', text: 'Tap the lime + at the top of Home to send us a dish you love.' },
   { icon: 'grid', color: C.pink, title: 'Dish of the day widget', text: 'A new recipe on your Home Screen every morning.', widget: true },
 ];

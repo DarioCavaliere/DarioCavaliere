@@ -4,9 +4,9 @@ import { useMemo, useState } from 'react';
 import { Image } from 'expo-image';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { annotateSteps, fmtAmount } from '@/lib/methodQty';
-import { fmtTime, related, scaleLine, SITE } from '@/lib/recipes';
-import * as WebBrowser from 'expo-web-browser';
+import { fmtTime, related, scaleLine } from '@/lib/recipes';
 import { useApp } from '@/lib/store';
+import { GuideBox } from '@/ui/guides';
 import { Box, Btn, Eyebrow, H, Icon, Photo, Pills, RecipeCard, RoundBtn, shareRecipe, T, useFavourite, CardText } from '@/ui/kit';
 import { StackPill, usePillSpace } from '@/ui/pillbar';
 import { C, F, LINE, WIDE } from '@/ui/theme';
@@ -94,6 +94,7 @@ export default function RecipeScreen() {
         {ticked.size && !same ? <T style={st.haveNote}>Ticked ingredients stay off the list: you have them already.</T> : null}
         <Btn style={{ marginTop: 10 }} label={plus ? 'Add to my week' : 'Add to my week  ·  Plus'} onPress={addPlan} />
       </Box>
+      <GuideBox r={r} />
 
       <H size={20} style={{ marginTop: 24, marginBottom: 8 }}>Method</H>
       {/* the amount goes next to an ingredient the first time a step uses it, and follows the servings above */}
@@ -101,7 +102,6 @@ export default function RecipeScreen() {
         <T style={{ flex: 1 }}>{parts.map((x, j) => typeof x === 'string' ? x
           : <Text key={j}>{' '}<Text style={st.mq}>{`\u00a0${fmtAmount(x.q * factor)}${x.unit ? '\u00a0' + x.unit : ''}\u00a0`}</Text></Text>)}</T></View>)}
       {r.tip ? <View style={[st.keep, st.tip]}><CardText><Text style={st.keepH}>Personal tip</Text>{r.tip.split(/\n\s*\n/).map((p, i) => <T key={i} style={i ? { marginTop: 8 } : undefined}>{p.trim()}</T>)}</CardText></View> : null}
-      {r.guide ? <Pressable accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(SITE + r.guide!.url)} style={{ marginTop: 12 }}><T>{r.guide.ask || 'Making the pasta yourself?'} Read <Text style={{ fontFamily: F.display, textDecorationLine: 'underline' }}>{r.guide.title}</Text>.</T></Pressable> : null}
       {r.keep ? <View style={st.keep}><CardText><Text style={st.keepH}>Keeping leftovers</Text><T>{r.keep}</T></CardText></View> : null}
       {r.realPhoto ? null : <T style={{ marginTop: 16, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Food images are visual representations of the recipe. Actual results may vary depending on ingredients, preparation and presentation.</T>}
       <T style={{ marginTop: 6, fontSize: 12, fontStyle: 'italic', opacity: .8 }}>Calories, diet labels and allergens are worked out from the ingredients and are estimates.</T>

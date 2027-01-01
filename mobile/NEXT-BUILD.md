@@ -27,12 +27,18 @@ Built on 20 December 2026.
 - [x] Set `version` in `app.json` to **1.0.2**.
 - [x] **"What's new" sheet** (`src/ui/whatsnew.tsx`).
   - Slides up over Home once, the first time someone opens 1.0.2 after updating. A fresh install doesn't show it.
-  - Three points: newest recipes first, the + button, the widget (with "How to add it" steps). Button: "Let's cook!".
+  - Four points: newest recipes first, cooking guides, the + button, the widget (with "How to add it" steps). Button: "Let's cook!".
   - Next release: change `VERSION` and `ITEMS` in that file (empty `ITEMS` = no sheet).
 - [x] **"Dish of the day" widget** (`src/widgets/`, `expo-widgets`).
   - Small and medium Home Screen widgets: photo, name, time, calories and kitchen. Tapping opens the recipe.
   - The same dish as on Home. Whenever the app opens, it schedules the next 14 days and copies those photos for the widget.
   - New native part: an app extension (`com.daddolo.app.ExpoWidgetsTarget`) and an App Group (`group.com.daddolo.app`).
+- [x] **Cooking guides** (`src/ui/guides.tsx`, `src/app/guides.tsx`), like the website.
+  - Home: a light blue "Cooking guides" box after "What's in your kitchen?", with every guide (coloured icon, question, title) and an "All guides" button.
+  - Guides screen: a cream card per guide with its description and a "Read the guide" pill.
+  - Recipe screen: the light blue "Daddolo guide" box under the ingredients (it replaces the old line at the end of the method), with the button in the guide's colour (white, lime or coral).
+  - Guides open on daddolo.com in a sheet inside the app. The list comes from the feed (`guides`), so a new guide needs only a website upload.
+- [x] **Logo colours as on the website:** lime or ink in light mode; purple, pink or lime in dark mode (`logo-8.png` is the ink logo).
 - [x] **Personal tips and the pasta guide on the recipe screen.**
   - The lime "Personal tip" box above "Keeping leftovers", and "Making the pasta yourself? Read how I make fresh pasta" on Tagliatelle al ragù (opens the guide on daddolo.com).
   - Both come from the recipe feed (`tip` and `guide`), so new tips need only a website upload.
@@ -55,11 +61,11 @@ Built on 20 December 2026.
 
 - [ ] **Subtitle:** `Dinner ideas for every mood` (27/30 characters).
 - [ ] **Keywords:** don't repeat words that are already in the name or subtitle (daddolo, dinner, ideas, food, every, mood). Use the space for others, such as recipes, recipe, meal planner, shopping list, grocery, italian, healthy, quick, easy, cook, pasta, vegan.
-- [ ] **What's New:** for example "See the newest recipes on Home, add your own recipe from the + button, put the Dish of the day on your Home Screen with the new widget, and a smoother start screen in dark mode."
+- [ ] **What's New:** for example "See the newest recipes on Home, learn the basics with the new cooking guides, add your own recipe from the + button, put the Dish of the day on your Home Screen with the new widget, and a smoother start screen in dark mode."
 
 ## Website
 
-- [ ] Upload the new `daddolo-website.zip` **before** 1.0.2 goes live: its recipe feed has the "newest first" order the app's New recipes section uses.
+- [ ] Upload the new `daddolo-website.zip` **before** 1.0.2 goes live: its recipe feed has the "newest first" order the app's New recipes section uses, and the guides list and guide colours.
 
 ## Known issue until 1.0.2 is live
 

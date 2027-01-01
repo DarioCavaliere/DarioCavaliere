@@ -6,11 +6,23 @@ export type Recipe = {
   time: number; serves: number; kcal: number; diet: string; vegetarian: boolean; spicy: boolean; allergens: string[];
   ingredients: string[]; steps: string[]; keep: string; photo: boolean; tags: string[]; healthy: number;
   faq?: [string, string][];   // "Good to know" questions and answers, on some recipes
-  tip?: string; guide?: { url: string; title: string; ask?: string };   // a personal tip and a guide page on the site, if the recipe has them
+  tip?: string; guide?: { url: string; title: string; ask?: string; full?: string; icon?: string; btn?: string };   // title starts lower case (for "Read how to…"); full: as written   // a personal tip and a guide page on the site, if the recipe has them
   realPhoto?: boolean; pv?: string;   // pv: the photo's version (missing on older feeds)   // a real photo of the dish, so no "visual representation" note
   newRank?: number; added?: string;   // "New recipes": 0 = newest, the same order as the website (missing on older feeds)
 };
-type Feed = { v: number; updated: string; recipes: Recipe[] };
+/** a cooking guide on daddolo.com. icon: the colour of its round icon; btn: the colour of its "Read the guide" button (white, lime or coral) */
+export type Guide = { url: string; title: string; ask: string; description?: string; icon: string; btn: string };
+type Feed = { v: number; updated: string; recipes: Recipe[]; guides?: Guide[] };
+let feedGuides: Guide[] = [];   // the guides list from the last feed read (missing on older feeds)
+const keepGuides = (f: Feed) => { if (f.guides?.length) feedGuides = f.guides; };
+/** every guide, in the website's order; from an older feed, the guides its recipes link to */
+export function guideList(all: Recipe[]): Guide[] {
+  if (feedGuides.length) return feedGuides;
+  const seen = new Map<string, Guide>();
+  for (const r of all) { const g = r.guide; if (g && !seen.has(g.url)) seen.set(g.url, { url: g.url, title: g.full || g.title.charAt(0).toUpperCase() + g.title.slice(1), ask: g.ask || '', icon: g.icon || '#a6d6f5', btn: g.btn || 'white' }); }
+  return [...seen.values()];
+}
+export const guideUrl = (g: { url: string }) => SITE + g.url;
 
 export const SITE = 'https://www.daddolo.com';
 const DATA = process.env.EXPO_PUBLIC_DATA_URL || SITE;   // a local copy of the site while developing
@@ -18,11 +30,11 @@ const FEED_URL = DATA + '/data/app-recipes.json';
 const CACHE_KEY = 'daddolo-feed';
 
 export async function loadCachedFeed(): Promise<Recipe[] | null> {
-  try { const s = await AsyncStorage.getItem(CACHE_KEY); if (!s) return null; const f = JSON.parse(s) as Feed; return f.recipes?.length ? f.recipes : null; } catch { return null; }
+  try { const s = await AsyncStorage.getItem(CACHE_KEY); if (!s) return null; const f = JSON.parse(s) as Feed; keepGuides(f); return f.recipes?.length ? f.recipes : null; } catch { return null; }
 }
 /** the copy of the website's recipes built into the app (site/tools/build.mjs writes it), used until daddolo.com can be reached */
 export function bundledFeed(): Recipe[] {
-  try { return ((require('../../assets/data/recipes.json') as Feed).recipes) || []; } catch { return []; }
+  try { const f = require('../../assets/data/recipes.json') as Feed; keepGuides(f); return f.recipes || []; } catch { return []; }
 }
 export async function fetchFeed(): Promise<Recipe[] | null> {
   try {
@@ -31,6 +43,7 @@ export async function fetchFeed(): Promise<Recipe[] | null> {
     if (!res.ok) return null;
     const f = (await res.json()) as Feed;
     if (!f.recipes?.length) return null;
+    keepGuides(f);
     await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(f));
     return f.recipes;
   } catch { return null; }
