@@ -76,8 +76,12 @@ S.push({art:'mexican',body:`${lockup(190,0,46,true)}${counter(5)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.lime)}</div>
  <h1 style="top:268px">Share your recipe</h1>
  <p class="sub" style="top:CALC">Tap the lime + at the top of Home to send us a dish you love.</p>
- ${phone({w:560,x:448,cls:'fit right',y:'PHONE',src:'share'})}
- <div class="zoom" id="zoom"><div class="zoomimg"></div><div class="ring"></div></div>`});
+ <div class="fan fit" style="top:var(--ph)">
+ ${phone({w:500,x:0,y:0,src:'home_real',full:true,z:2})}
+ <div class="ring" style="left:357.6px;top:101.5px;width:62.7px;height:62.7px;z-index:4"></div>
+ <div class="tap" style="left:343.6px;top:190.2px">Tap +</div>
+ <svg class="step" style="left:505px;top:470px" width="70" height="70" viewBox="0 0 70 70"><path d="M12 35h40M38 20l15 15-15 15" fill="none" stroke="#161616" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ ${phone({w:500,x:580,y:0,src:'share',z:2})}</div>`});
 // 6 also in Daddolo
 S.push({art:'indian',body:`${lockup(190,0,46,true)}${counter(6)}
  <div class="eyebrow-row" style="top:206px">${pill('Also in Daddolo',C.cream)}</div>
@@ -92,7 +96,7 @@ S.push({art:'middle-eastern',body:`${lockup(190,0,46,true)}${counter(7)}
  <div class="eyebrow-row" style="top:206px">${pill('On the web',C.sky)}</div>
  <h1 style="top:268px">Also at daddolo.com</h1>
  <p class="sub" style="top:CALC">The same recipes, right in your browser.</p>
- <div class="laptop fit" style="top:var(--lap)"><div class="lid"><div class="lscreen"><img src="raw/web_desktop.png"><div class="cam"></div></div></div><div class="deck"><div class="notch"></div></div><div class="lip"></div><div class="gshadow"></div></div>
+ <div class="isowrap" style="top:512px"><div class="iso-stage"><div class="iso-shadow"></div><div class="iso-deck"><div class="iso-kb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="iso-tp"></div><div class="iso-edge"></div><div class="iso-edgeR"></div><div class="iso-lid"><div class="iso-scr"><img src="raw/web_desktop.png"></div></div></div></div></div>
 `});
 // 8 call to action
 S.push({art:null,cta:true,body:`${counter(8)}
@@ -124,9 +128,12 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-k
 .wt{font-family:R;font-weight:900;line-height:1.15;letter-spacing:-.2px}
 .ilab{font-family:P5;color:#fff;text-shadow:0 1px 4px rgba(31,26,51,.55)}
 .wfloat{position:absolute;left:50%;transform:translateX(-50%);z-index:6;border-radius:42px;box-shadow:0 30px 60px rgba(31,26,51,.22),0 6px 16px rgba(31,26,51,.1)}
+.tap{position:absolute;z-index:5;transform:translateX(-50%);font-family:P6;font-size:30px;line-height:1;padding:14px 26px 13px;border-radius:999px;background:${C.ink};color:#fff;white-space:nowrap}
+.tap::before{content:'';position:absolute;left:50%;top:-10px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:${C.ink}}
+.step{position:absolute;z-index:4}
 .zoom{position:absolute;left:72px;width:460px;height:193px;border-radius:34px;border:3px solid ${C.ink};overflow:hidden;z-index:6;box-shadow:0 20px 44px rgba(31,26,51,.24);background:${C.purple}}
 .zoomimg{position:absolute;inset:0;background:url(raw/home_real.png) no-repeat}
-.ring{position:absolute;border:5px solid ${C.ink};border-radius:50%;box-shadow:0 0 0 7px ${C.lime}}
+.ring{position:absolute;border:7px solid ${C.ink};border-radius:50%;box-shadow:0 0 0 10px ${C.lime};box-sizing:border-box}
 .laptop{position:absolute;left:80px;width:920px;z-index:3}
 .lid{background:linear-gradient(#cfd0d6,#b9bac1);padding:3px;border-radius:30px 30px 6px 6px}
 .lscreen{position:relative;background:#0c0c0e;border-radius:27px 27px 3px 3px;padding:22px 22px 30px}
@@ -136,6 +143,19 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-k
 .notch{position:absolute;top:0;left:50%;width:150px;margin-left:-75px;height:8px;background:linear-gradient(#b7b8be,#cfd0d5);border-radius:0 0 12px 12px}
 .lip{margin:0 -58px;height:12px;background:linear-gradient(#a9aab1,#818289);clip-path:polygon(0 0,100% 0,97.5% 100%,2.5% 100%);border-radius:0 0 40px 40px}
 .gshadow{margin:-2px -20px 0;height:26px;background:radial-gradient(closest-side,rgba(31,26,51,.28),transparent);filter:blur(2px)}
+
+.iso-stage{position:absolute;left:568px;top:560px;transform-style:preserve-3d;transform:scale(.72) rotateX(56deg) rotateZ(-36deg)}
+.iso-deck{position:absolute;left:-470px;top:-300px;width:940px;height:620px;border-radius:26px;background:linear-gradient(135deg,#eeeff2,#d6d7dc);transform-style:preserve-3d;box-shadow:inset 0 0 0 2px #c3c4ca}
+.iso-kb{position:absolute;left:90px;right:90px;top:50px;height:250px;border-radius:10px;background:#cfd0d5;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:.6fr repeat(5,1fr);gap:7px;padding:7px}
+.iso-kb i{background:linear-gradient(#2c2c31,#1c1c20);border-radius:5px}
+.iso-tp{position:absolute;left:300px;width:340px;top:330px;height:230px;border-radius:16px;background:#e2e3e7;box-shadow:inset 0 0 0 2px #c6c7cc}
+.iso-edge{position:absolute;left:0;right:0;bottom:-16px;height:16px;background:linear-gradient(#b5b6bc,#8f9096);transform-origin:top;transform:rotateX(-90deg);border-radius:0 0 12px 12px}
+.iso-edgeR{position:absolute;top:0;bottom:0;right:-16px;width:16px;background:#a3a4aa;transform-origin:left;transform:rotateY(90deg)}
+.iso-lid{position:absolute;left:0;top:-600px;width:940px;height:600px;transform-origin:bottom center;transform:rotateX(-72deg);transform-style:preserve-3d;border-radius:26px 26px 8px 8px;background:#c9cad0;padding:4px;box-sizing:border-box}
+.iso-scr{width:100%;height:100%;background:#0c0c0e;border-radius:23px 23px 5px 5px;padding:20px 20px 26px;box-sizing:border-box}
+.iso-scr img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.iso-shadow{position:absolute;left:-520px;top:-340px;width:1040px;height:720px;border-radius:60px;background:rgba(31,26,51,.18);filter:blur(30px);transform:translateZ(-20px)}
+.isowrap{position:absolute;left:0;width:1080px;height:860px;z-index:3}
 .fan{position:absolute;left:0;width:1080px;height:1000px;z-index:3}
 .bio{font-family:P6;font-size:22px;color:#3b3346;letter-spacing:.12em;text-transform:uppercase}
 .cta{position:absolute;left:0;right:0;display:flex;gap:26px;justify-content:center;align-items:center;z-index:5}
@@ -161,7 +181,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-k
    }
    if(cnt){cnt.style.top=(56+190*0.4/2-bb(cnt).height/2)+'px';}
    for(const el of document.querySelectorAll('.fit')){const r0=bb(el);let hh=r0.height;
-     if(el.classList.contains('fan')){hh=0;for(const c of el.children){hh=Math.max(hh,bb(c).bottom-r0.top);}}
+     if(el.classList.contains('fan')){hh=0;for(const c of el.querySelectorAll('.phone')){hh=Math.max(hh,bb(c).bottom-r0.top);}}
      if(el.classList.contains('laptop')){hh=bb(el.querySelector('.lip')).bottom-r0.top;}
      const sc=Math.min(1,(B-r0.top)/hh);el.style.transformOrigin=el.classList.contains('right')?'top right':'top center';el.style.transform=(el.style.transform||'')+' scale('+sc+')';
      el.style.top=(B-hh*sc)+'px';}

@@ -6,9 +6,9 @@ Eight slides, 1080 × 1350 (4:5): cream page, the ink logo centred with the tagl
 2. Dish of the day widget (Home Screen drawn from `mobile/src/widgets/DishOfDay.tsx`, with the real Pasta alla Norma photo)
 3. Cooking guides
 4. Newest recipes first
-5. Share your recipe (the form the lime + opens, with a close-up of the + on Home)
+5. Share your recipe: two steps, the real app Home with the lime + ringed ("Tap +"), an arrow, then the form it opens
 6. Also in Daddolo: planner, shopping list, kitchen
-7. Also at daddolo.com: the website on a laptop (lime logo, "Ciao!", recipe count hidden)
+7. Also at daddolo.com: the website on an isometric laptop (CSS 3D) (lime logo, "Ciao!", recipe count hidden)
 8. Update or download it free: logo, headline, App Store badge, "Link in bio"
 
 Texts come from the in-app "What's new" sheet (`mobile/src/ui/whatsnew.tsx`) and the App Store screenshots. No recipe count anywhere.
