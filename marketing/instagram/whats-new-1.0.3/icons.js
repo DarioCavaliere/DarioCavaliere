@@ -1,7 +1,7 @@
 // Simplified iPhone-style system app icons (drawn, not Apple artwork), 64×64 viewBox.
 const g=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const ICONS={
- Phone:`<defs>${g('gp','#6ee870','#1fbf3a')}</defs><rect width="64" height="64" fill="url(#gp)"/><path d="M22 16c2-1 4 0 5 2l3 6c1 2 0 3-1 4l-2 2c2 5 6 9 11 11l2-2c1-1 3-2 4-1l6 3c2 1 3 3 2 5l-2 4c-1 2-3 3-5 3-14-1-27-14-28-28 0-2 1-4 3-5z" fill="#fff"/>`,
+ Phone:`<defs>${g('gp','#6ee870','#1fbf3a')}</defs><rect width="64" height="64" fill="url(#gp)"/><path transform="translate(14 14) scale(1.5)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/>`,
  Messages:`<defs>${g('gm','#6ee870','#1fbf3a')}</defs><rect width="64" height="64" fill="url(#gm)"/><ellipse cx="32" cy="30" rx="19" ry="15" fill="#fff"/><path d="M17 42c2-1 5-4 6-6l5 3c-3 3-7 4-11 3z" fill="#fff"/>`,
  Safari:`<rect width="64" height="64" fill="#fff"/><circle cx="32" cy="32" r="22" fill="#1e8ff5"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 3"/><path d="M42 22L34 34 30 30z" fill="#ff3b30"/><path d="M22 42l8-12 4 4z" fill="#fff"/>`,
  Mail:`<defs>${g('gma','#4fb7ff','#1a73f0')}</defs><rect width="64" height="64" fill="url(#gma)"/><rect x="13" y="20" width="38" height="25" rx="3" fill="#fff"/><path d="M14 22l18 13 18-13" fill="none" stroke="#1a73f0" stroke-width="2.2" stroke-linejoin="round"/>`,
