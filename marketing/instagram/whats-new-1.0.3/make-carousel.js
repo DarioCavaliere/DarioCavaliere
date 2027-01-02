@@ -23,27 +23,37 @@ const pill=(text,bg)=>`<div class="pill" style="background:${bg}">${text}</div>`
 
 // ---- Home Screen with the "Dish of the day" widget (follows mobile/src/widgets/DishOfDay.tsx, light medium + dark small)
 const medWidget=u=>{const label=`<span class="wlab" style="font-size:${9*u}px;padding:${3*u}px ${7*u}px;border-radius:${20*u}px">DISH OF THE DAY</span>`;return `<div class="widget" style="width:${338*u}px;height:${158*u}px;border-radius:${22*u}px;padding:${16*u}px;background:#fffdf8;display:flex;gap:${12*u}px;box-sizing:border-box"><div style="width:${124*u}px;height:${124*u}px;border-radius:${18*u}px;overflow:hidden;flex:none"><img src="norma.jpg" style="width:100%;height:100%;object-fit:cover"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:${6*u}px;min-width:0">${label}<div class="wt" style="font-size:${17*u}px;color:#161616">Pasta alla Norma</div><div style="font-family:P5;font-size:${12*u}px;color:#3b3346;white-space:nowrap">40 min · ≈ 420 kcal · Italian</div></div></div>`;};
-const homeScreen=sw=>{const u=sw/393; // px per point
+const {appIcon}=require('./icons.js');
+// iPhone Home Screen with the Dish of the day widgets (medium + small), system apps, Search pill and dock
+const homeScreen=sw=>{const u=sw/393;
  const dish='Pasta alla Norma', meta='40 min · ≈ 420 kcal · Italian';
  const label=`<span class="wlab" style="font-size:${9*u}px;padding:${3*u}px ${7*u}px;border-radius:${20*u}px">DISH OF THE DAY</span>`;
+ const I=62*u, colW=64*u, gapX=(338*u-4*colW)/3;
+ const ic=(n,img)=>`<div style="width:${colW}px;display:flex;flex-direction:column;align-items:center">${img||appIcon(n,I)}<div class="ilab" style="font-size:${11*u}px;margin-top:${5*u}px">${n}</div></div>`;
+ const dd=`<img src="appicon.png" style="width:${I}px;height:${I}px;border-radius:${I*0.225}px;display:block;box-shadow:0 2px 6px rgba(31,26,51,.14)">`;
+ const row=names=>`<div style="display:flex;gap:${gapX}px;margin-top:${20*u}px">${names.map(n=>ic(n)).join('')}</div>`;
  return `<div style="position:absolute;inset:0;background:linear-gradient(170deg,#f6b2ef 0%,#f9bcc9 45%,#ffc98f 100%)"></div>
  <div style="position:relative;padding:${14*u}px ${27.5*u}px 0">
   <div class="widget" style="width:${338*u}px;height:${158*u}px;border-radius:${22*u}px;padding:${16*u}px;background:#fffdf8;display:flex;gap:${12*u}px">
    <div style="width:${124*u}px;height:${124*u}px;border-radius:${18*u}px;overflow:hidden;flex:none"><img src="norma.jpg" style="width:100%;height:100%;object-fit:cover"></div>
    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:${6*u}px;min-width:0">${label}
     <div class="wt" style="font-size:${17*u}px;color:#161616">${dish}</div>
-    <div style="font-family:P5;font-size:${12*u}px;color:#3b3346;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:${178*u}px">${meta}</div></div>
+    <div style="font-family:P5;font-size:${12*u}px;color:#3b3346;white-space:nowrap">${meta}</div></div>
   </div>
-  <div style="display:flex;gap:${22*u}px;margin-top:${22*u}px">
-   <div class="widget" style="width:${158*u}px;height:${158*u}px;border-radius:${22*u}px;padding:${16*u}px;background:#1f1a33;display:flex;flex-direction:column;gap:${6*u}px;align-items:flex-start">
+  <div style="display:flex;gap:${gapX}px;margin-top:${22*u}px">
+   <div class="widget" style="width:${2*colW+gapX}px;height:${158*u}px;border-radius:${22*u}px;padding:${16*u}px;background:#1f1a33;display:flex;flex-direction:column;gap:${6*u}px;align-items:flex-start">
     <div style="width:100%;height:${72*u}px;border-radius:${14*u}px;overflow:hidden;flex:none"><img src="norma.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>${label}
     <div class="wt" style="font-size:${13*u}px;color:#f6f1ff">${dish}</div>
    </div>
-
+   <div style="display:grid;grid-template-columns:repeat(2,${colW}px);column-gap:${gapX}px;row-gap:${14*u}px;align-content:start">
+    ${ic('Daddolo',dd)}${ic('Photos')}${ic('Camera')}${ic('Maps')}
+   </div>
   </div>
+  ${row(['Calendar','Clock','Weather','Notes'])}
+  ${row(['Reminders','Music','Files','Settings'])}
  </div>
  <div style="position:absolute;left:0;right:0;bottom:${104*u}px;display:flex;justify-content:center"><div style="display:flex;align-items:center;gap:${5*u}px;font-family:P6;font-size:${12.5*u}px;color:rgba(255,255,255,.95);background:rgba(255,255,255,.28);padding:${6*u}px ${12*u}px;border-radius:${20*u}px"><svg width="${11*u}" height="${11*u}" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M15 15l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Search</div></div>
- <div style="position:absolute;left:${12*u}px;right:${12*u}px;bottom:${12*u}px;height:${84*u}px;border-radius:${30*u}px;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><img src="appicon.png" style="width:${60*u}px;height:${60*u}px;border-radius:${14*u}px;display:block;box-shadow:0 3px 10px rgba(31,26,51,.18)"></div>`;};
+ <div style="position:absolute;left:${12*u}px;right:${12*u}px;bottom:${12*u}px;height:${88*u}px;border-radius:${32*u}px;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:space-evenly">${['Phone','Safari','Messages','Mail'].map(n=>appIcon(n,I)).join('')}</div>`;};
 
 // ---- slides
 // Layouts: split-r / split-l (text column + big phone), stack (text on top, visual below), end (call to action).
