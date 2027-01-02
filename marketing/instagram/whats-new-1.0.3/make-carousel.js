@@ -141,7 +141,7 @@ body{width:${W}px;height:${H}px;background:${C.page};overflow:hidden;position:re
    // scale an element so it spans [top,B] and sit it on B; returns its final box
    const fitTo=(el,top,cx)=>{const r0=bb(el);let hh=r0.height;
      if(el.classList.contains('fan')){hh=0;for(const c of el.querySelectorAll('.phone'))hh=Math.max(hh,bb(c).bottom-r0.top);}
-     const sc=Math.min(1.2,(B-top)/hh);el.style.transformOrigin='top left';el.style.transform=(el.style.transform||'')+' scale('+sc+')';
+     let sc=Math.min(1.2,(B-top)/hh);if(el.classList.contains('flatlap'))sc=Math.min(sc,(W-2*M-40)/r0.width);el.style.transformOrigin='top left';el.style.transform=(el.style.transform||'')+' scale('+sc+')';
      const w=r0.width*sc;el.style.left=(cx-w/2)+'px';el.style.top=(B-hh*sc)+'px';return bb(el);};
    if(lay.startsWith('split')){
      const dev=q('.dev');const top=200;const colW=W-2*M;
