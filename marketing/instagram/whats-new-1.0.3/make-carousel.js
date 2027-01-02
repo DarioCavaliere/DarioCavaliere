@@ -39,11 +39,11 @@ const homeScreen=sw=>{const u=sw/393; // px per point
     <div style="width:100%;height:${72*u}px;border-radius:${14*u}px;overflow:hidden;flex:none"><img src="norma.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>${label}
     <div class="wt" style="font-size:${13*u}px;color:#f6f1ff">${dish}</div>
    </div>
-   <div style="display:grid;grid-template-columns:repeat(2,${64*u}px);gap:${16*u}px ${26*u}px;align-content:start">
-    <div style="text-align:center"><img src="appicon.png" style="width:${62*u}px;height:${62*u}px;border-radius:${14*u}px;display:block;box-shadow:0 3px 10px rgba(31,26,51,.18)"><div class="ilab" style="font-size:${11.5*u}px;margin-top:${5*u}px">Daddolo</div></div>
-   </div>
+
   </div>
- </div>`;};
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:${104*u}px;display:flex;justify-content:center"><div style="display:flex;align-items:center;gap:${5*u}px;font-family:P6;font-size:${12.5*u}px;color:rgba(255,255,255,.95);background:rgba(255,255,255,.28);padding:${6*u}px ${12*u}px;border-radius:${20*u}px"><svg width="${11*u}" height="${11*u}" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M15 15l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Search</div></div>
+ <div style="position:absolute;left:${12*u}px;right:${12*u}px;bottom:${12*u}px;height:${84*u}px;border-radius:${30*u}px;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><img src="appicon.png" style="width:${60*u}px;height:${60*u}px;border-radius:${14*u}px;display:block;box-shadow:0 3px 10px rgba(31,26,51,.18)"></div>`;};
 
 // ---- slides
 // Layouts: split-r / split-l (text column + big phone), stack (text on top, visual below), end (call to action).
@@ -57,8 +57,7 @@ S.push({art:'everyday',lay:'split-r',body:`${chrome()}${swipe}
  ${phone({w:560,x:0,cls:'fit dev',y:0,src:'home_real',full:true})}${foot}`});
 S.push({art:'middle-eastern',lay:'split-l',body:`${chrome()}${swipe}
  ${head('New',C.pink,'Dish of the day <b>widget</b>','A new recipe on your Home Screen every morning.')}
- ${phone({w:560,x:0,cls:'fit dev',y:0,inner:homeScreen,bg:'#f6b2ef',sbColor:'#161616'})}
- <div class="wfloat" id="wfloat">${medWidget(1.42)}</div>${foot}`});
+ ${phone({w:560,x:0,cls:'fit dev',y:0,inner:homeScreen,bg:'#f6b2ef',sbColor:'#161616'})}${foot}`});
 S.push({art:'italian',lay:'split-r',body:`${chrome()}${swipe}
  ${head('New',C.sky,'Cooking <b>guides</b>','Fresh pasta, risotto, ramen, gnocchi and leftovers, explained step by step.')}
  ${phone({w:560,x:0,cls:'fit dev',y:0,src:'guides'})}${foot}`});
