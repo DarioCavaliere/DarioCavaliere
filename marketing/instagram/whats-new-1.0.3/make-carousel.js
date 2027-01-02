@@ -7,13 +7,12 @@ const C={purple:'#A48CF4',ink:'#161616',cream:'#FFFDF8',page:'#faf5f1',lime:'#D8
 
 const statusBar=(k,color)=>`<div class="sb" style="height:${130*k}px;padding:${22*k}px ${78*k}px 0 ${96*k}px;font-size:${44*k}px;color:${color}"><span>9:41</span><svg width="${150*k}" height="${40*k}" viewBox="0 0 150 40" fill="${color}"><rect x="0" y="24" width="8" height="12" rx="2"/><rect x="12" y="18" width="8" height="18" rx="2"/><rect x="24" y="11" width="8" height="25" rx="2"/><rect x="36" y="4" width="8" height="32" rx="2"/><path d="M62 14a22 22 0 0 1 30 0l-4 4a16 16 0 0 0-22 0zM69 21a12 12 0 0 1 16 0l-8 9z"/><rect x="100" y="7" width="42" height="26" rx="8" fill="none" stroke="${color}" stroke-width="3" opacity=".5"/><rect x="104" y="11" width="30" height="18" rx="5"/><rect x="144" y="15" width="4" height="10" rx="2" opacity=".5"/></svg></div>`;
 // phone of width w at (x, y); inner is an <img> of a raw 1179-wide app screen, or custom HTML
-function phone({w,x,y,src,inner,bg=C.purple,sbColor=C.ink,z=2,shadow=true}){
+function phone({w,x,y,src,inner,full,bg=C.purple,sbColor=C.ink,z=2,shadow=true}){
   const k=w/1003;
   return `<div class="phone" style="left:${x}px;top:${y}px;width:${w}px;padding:${30*k}px;border-radius:${150*k}px;z-index:${z};${shadow?'':'box-shadow:none'}">
   <div class="screen" style="border-radius:${122*k}px;background:${bg};height:${2049*k}px">
    <div class="island" style="top:${30*k}px;width:${300*k}px;height:${88*k}px;border-radius:${44*k}px"></div>
-   ${statusBar(k,sbColor)}
-   ${inner?inner(943*k):`<img class="shot" style="width:${943*k}px" src="raw/${src}.png">`}
+   ${full?`<img src="raw/${src}.png" style="display:block;width:${943*k}px;height:${2049*k}px;object-fit:cover">`:statusBar(k,sbColor)+(inner?inner(943*k):`<img class="shot" style="width:${943*k}px" src="raw/${src}.png">`)}
   </div></div>`;
 }
 const lockup=(w,x,y,center)=>`<div class="lock" style="top:${y}px;${center?`left:50%;transform:translateX(-50%)`:`left:${x}px`};width:${w}px"><img src="logo-ink.png" style="width:${w}px;height:${w*0.4}px"><span class="slogan" data-w="${w*0.85}" style="margin-top:${w*6.5/150}px">Food for every mood</span></div>`;
@@ -50,7 +49,7 @@ S.push({art:'everyday',body:`${lockup(250,0,52,true)}
  <div class="eyebrow-row" style="top:228px">${pill('New in version 1.0.3',C.lime)}</div>
  <h1 style="top:292px;font-size:78px">What’s new in Daddolo</h1>
  <p class="sub" style="top:CALC">Cooking guides, a Home Screen widget and more. Swipe to see it all&nbsp;→</p>
- ${phone({w:560,x:260,y:'PHONE',src:'home'})}`});
+ ${phone({w:560,x:260,y:'PHONE',src:'home_real',full:true})}`});
 // 2 widget
 S.push({art:'middle-eastern',body:`${lockup(170,64,52)}${counter(2)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.pink)}</div>
@@ -113,7 +112,7 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
 .wt{font-family:R;font-weight:900;line-height:1.15;letter-spacing:-.2px}
 .ilab{font-family:P5;color:#fff;text-shadow:0 1px 4px rgba(31,26,51,.55)}
 .zoom{position:absolute;left:40px;width:450px;height:188px;border-radius:34px;border:3px solid ${C.ink};overflow:hidden;z-index:6;box-shadow:0 20px 44px rgba(31,26,51,.24);background:${C.purple}}
-.zoomimg{position:absolute;inset:0;background:url(raw/home.png) no-repeat}
+.zoomimg{position:absolute;inset:0;background:url(raw/home_real.png) no-repeat}
 .ring{position:absolute;border:5px solid ${C.ink};border-radius:50%;box-shadow:0 0 0 7px ${C.lime}}
 .cta{position:absolute;left:0;right:0;display:flex;gap:26px;justify-content:center;align-items:center;z-index:5}
 </style></head><body>${s.body}<img class="art" src="${s.art}.jpg"></body></html>`;
@@ -128,9 +127,9 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
    const p=document.querySelector('.sub').getBoundingClientRect();const top=Math.max(p.bottom+54,560);R.setProperty('--ph',top+'px');R.setProperty('--ph2',(top+70)+'px');R.setProperty('--cta',(p.bottom+46)+'px');
    const z=document.getElementById('zoom');if(z){ // close-up of the Home top bar, the lime + ringed
      const ph=document.querySelector('.phone').getBoundingClientRect();z.style.top=(ph.top+170)+'px';
-     const zi=z.querySelector('.zoomimg');const sc=Z.sc;zi.style.backgroundSize=(1179*sc)+'px auto';zi.style.backgroundPosition=(-Z.x0*sc)+'px '+(-Z.y0*sc)+'px';
+     const zi=z.querySelector('.zoomimg');const sc=Z.sc;zi.style.backgroundSize=(Z.iw*sc)+'px auto';zi.style.backgroundPosition=(-Z.x0*sc)+'px '+(-Z.y0*sc)+'px';
      const r=z.querySelector('.ring');const cx=(Z.px-Z.x0)*sc,cy=(Z.py-Z.y0)*sc,rad=Z.r*sc;Object.assign(r.style,{left:(cx-rad)+'px',top:(cy-rad)+'px',width:2*rad+'px',height:2*rad+'px'});}
-  },{sc:450/830,x0:335,y0:-62,px:908,py:141,r:76});
+  },{iw:1320,sc:450/870,x0:420,y0:125,px:1050,py:331,r:80});
   await pg.waitForTimeout(300);
   await pg.screenshot({path:path.join(OUT,`daddolo-whats-new-${i+1}.png`)});}
  await b.close();})();
