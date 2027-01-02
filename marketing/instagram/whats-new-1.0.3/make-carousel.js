@@ -15,7 +15,7 @@ function phone({w,x,y,src,inner,full,bg=C.purple,sbColor=C.ink,z=2,shadow=true})
    ${full?`<img src="raw/${src}.png" style="position:absolute;left:0;top:0;display:block;width:${943*k}px;height:${2049*k}px;object-fit:cover"><div style="position:absolute;left:0;top:0;right:0;height:${136*k}px;background:${bg}"></div>${statusBar(k,sbColor)}`:statusBar(k,sbColor)+(inner?inner(943*k):`<img class="shot" style="width:${943*k}px" src="raw/${src}.png">`)}
   </div></div>`;
 }
-const lockup=(w,x,y,center)=>`<div class="lock" style="top:${y}px;${center?`left:50%;transform:translateX(-50%)`:`left:${x}px`};width:${w}px"><img src="logo-lime.png" style="width:${w}px;height:${w*0.4}px"><span class="slogan" data-w="${w*0.85}" style="margin-top:${w*6.5/150}px">Food for every mood</span></div>`;
+const lockup=(w,x,y,center)=>`<div class="lock" style="top:${y}px;${center?`left:50%;transform:translateX(-50%)`:`left:${x}px`};width:${w}px"><img src="logo-ink.png" style="width:${w}px;height:${w*0.4}px"><span class="slogan" data-w="${w*0.85}" style="margin-top:${w*6.5/150}px">Food for every mood</span></div>`;
 const counter=i=>`<div class="count">${String(i).padStart(2,'0')}<span> / ${String(N).padStart(2,'0')}</span></div>`;
 const card=(art,top)=>`<div class="card" style="top:${top}"><img class="art" src="${art}.jpg"></div>`;
 const pill=(text,bg)=>`<div class="pill" style="background:${bg}">${text}</div>`;
@@ -50,47 +50,47 @@ S.push({art:'everyday',body:`${lockup(230,0,46,true)}
  <div class="eyebrow-row" style="top:232px">${pill('New in version 1.0.3',C.lime)}</div>
  <h1 style="top:292px;font-size:78px">What’s new in Daddolo</h1>
  <p class="sub" style="top:CALC">Cooking guides, a Home Screen widget and more. Swipe to see it all&nbsp;→</p>
- ${phone({w:560,x:260,y:'PHONE',src:'home_real',full:true})}`});
+ ${phone({w:680,x:200,y:'PHONE',src:'home_real',full:true})}`});
 // 2 widget
 S.push({art:'middle-eastern',body:`${lockup(190,0,46,true)}${counter(2)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.pink)}</div>
  <h1 style="top:268px">Dish of the day widget</h1>
  <p class="sub" style="top:CALC">A new recipe on your Home Screen every morning.</p>
- ${phone({w:560,x:260,y:'PHONE',inner:homeScreen,bg:'#f6b2ef',sbColor:'#161616'})}`});
+ ${phone({w:680,x:200,y:'PHONE',inner:homeScreen,bg:'#f6b2ef',sbColor:'#161616'})}`});
 // 3 guides
 S.push({art:'italian',body:`${lockup(190,0,46,true)}${counter(3)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.sky)}</div>
  <h1 style="top:268px">Cooking guides</h1>
  <p class="sub" style="top:CALC">Fresh pasta, risotto, ramen, gnocchi and leftovers, explained step by step.</p>
- ${phone({w:560,x:260,y:'PHONE',src:'guides'})}`});
+ ${phone({w:680,x:200,y:'PHONE',src:'guides'})}`});
 // 4 newest recipes
 S.push({art:'japanese',body:`${lockup(190,0,46,true)}${counter(4)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.orange)}</div>
  <h1 style="top:268px">Newest recipes first</h1>
  <p class="sub" style="top:CALC">The latest dishes now sit at the top of Home. Tap “Show all” for the full list.</p>
- ${phone({w:560,x:260,y:'PHONE',src:'newrec'})}`});
+ ${phone({w:680,x:200,y:'PHONE',src:'newrec'})}`});
 // 5 share your recipe: the form the lime + opens, and a close-up of the + on Home
 S.push({art:'mexican',body:`${lockup(190,0,46,true)}${counter(5)}
  <div class="eyebrow-row" style="top:206px">${pill('New',C.lime)}</div>
  <h1 style="top:268px">Share your recipe</h1>
  <p class="sub" style="top:CALC">Tap the lime + at the top of Home to send us a dish you love.</p>
- ${phone({w:540,x:470,y:'PHONE',src:'share_c'})}
+ ${phone({w:640,x:432,y:'PHONE',src:'share_c'})}
  <div class="zoom" id="zoom"><div class="zoomimg"></div><div class="ring"></div></div>`});
 // 6 also in Daddolo
 S.push({art:'indian',body:`${lockup(190,0,46,true)}${counter(6)}
  <div class="eyebrow-row" style="top:206px">${pill('Also in Daddolo',C.cream)}</div>
  <h1 style="top:268px">Plan the week, shop by aisle</h1>
  <p class="sub" style="top:CALC">Give every day a dish, get one list for all of it, or cook with what’s already in your kitchen.</p>
- ${phone({w:430,x:-46,y:'PHONE+70',src:'kitchen',z:2})}
- ${phone({w:430,x:696,y:'PHONE+70',src:'list',z:2})}
- ${phone({w:480,x:300,y:'PHONE',src:'planner',z:3})}`});
+ ${phone({w:480,x:-90,y:'PHONE+70',src:'kitchen',z:2})}
+ ${phone({w:480,x:690,y:'PHONE+70',src:'list',z:2})}
+ ${phone({w:580,x:250,y:'PHONE',src:'planner',z:3})}`});
 // 7 the website: desktop in a laptop, mobile site in a phone
 S.push({art:'middle-eastern',body:`${lockup(190,0,46,true)}${counter(7)}
  <div class="eyebrow-row" style="top:206px">${pill('On the web',C.sky)}</div>
  <h1 style="top:268px">Also at daddolo.com</h1>
  <p class="sub" style="top:CALC">The same recipes in your browser, on your laptop or your phone.</p>
  <div class="laptop" style="top:var(--lap)"><div class="lscreen"><div class="cam"></div><img src="raw/web_desktop.png"></div><div class="lbase"><div class="notch"></div></div></div>
- ${phone({w:300,x:712,y:'PHONE+70',src:'web_mobile',bg:'#a48cf4',z:4})}`});
+ ${phone({w:350,x:690,y:'PHONE+70',src:'web_mobile',bg:'#a48cf4',z:4})}`});
 // 8 call to action
 S.push({art:'everyday',cta:true,cardTop:'1035px',body:`${counter(8)}
  ${lockup(400,0,170,true)}
@@ -101,16 +101,16 @@ S.push({art:'everyday',cta:true,cardTop:'1035px',body:`${counter(8)}
 const html=s=>`<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:U;src:url(unbounded.woff2)}@font-face{font-family:P5;src:url(poppins-500.woff2)}@font-face{font-family:P6;src:url(poppins-600.woff2)}@font-face{font-family:R;src:url(nunito.woff2);font-weight:200 1000}
 *{margin:0;box-sizing:border-box}
-body{width:${W}px;height:${H}px;background:${C.purple};overflow:hidden;position:relative;font-family:P5;color:${C.ink}}
-.lock{position:absolute;text-align:center;z-index:5}.lock img{display:block;object-fit:contain}.slogan{display:inline-block;font-family:P5;color:${C.night};white-space:nowrap}
+body{width:${W}px;height:${H}px;background:${C.page};overflow:hidden;position:relative;font-family:P5;color:${C.ink}}
+.lock{position:absolute;text-align:center;z-index:5}.lock img{display:block;object-fit:contain}.slogan{display:inline-block;font-family:P5;color:${C.ink};white-space:nowrap}
 .count{position:absolute;top:66px;right:64px;font-family:P6;font-size:26px;letter-spacing:1px;color:${C.ink};z-index:5}.count span{color:#8a8298}
 .eyebrow-row{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:5}
 .pill{display:inline-block;font-family:P6;font-size:22px;letter-spacing:1.6px;text-transform:uppercase;padding:9px 22px 8px;border-radius:999px;border:2.5px solid ${C.ink};color:${C.ink}}
 .pill.big{font-size:30px;letter-spacing:.5px;text-transform:none;padding:16px 36px 15px}
 h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1.5px;text-wrap:balance;z-index:5}
 .sub{position:absolute;left:120px;right:120px;text-align:center;font-size:31px;line-height:1.35;color:${C.night};text-wrap:balance;z-index:5}
-.card{position:absolute;left:36px;right:36px;bottom:-80px;background:#fdf6f0;border:3px solid ${C.ink};border-radius:64px;overflow:hidden;z-index:1}
-.art{position:absolute;left:0;bottom:46px;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 140px)}
+.card{position:absolute;left:0;right:0;bottom:0;z-index:1}
+.art{position:absolute;left:0;bottom:-34px;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px)}
 .phone{position:absolute;background:#161616;box-shadow:0 28px 60px rgba(31,26,51,.24),0 4px 14px rgba(31,26,51,.12)}
 .screen{overflow:hidden;position:relative}
 .sb{display:flex;align-items:center;justify-content:space-between;font-family:P6;position:relative;z-index:2}
@@ -120,7 +120,7 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
 .wlab{font-family:R;font-weight:900;background:${C.lime};color:#161616;letter-spacing:.3px;white-space:nowrap}
 .wt{font-family:R;font-weight:900;line-height:1.15;letter-spacing:-.2px}
 .ilab{font-family:P5;color:#fff;text-shadow:0 1px 4px rgba(31,26,51,.55)}
-.zoom{position:absolute;left:40px;width:450px;height:188px;border-radius:34px;border:3px solid ${C.ink};overflow:hidden;z-index:6;box-shadow:0 20px 44px rgba(31,26,51,.24);background:${C.purple}}
+.zoom{position:absolute;left:22px;width:404px;height:169px;border-radius:34px;border:3px solid ${C.ink};overflow:hidden;z-index:6;box-shadow:0 20px 44px rgba(31,26,51,.24);background:${C.purple}}
 .zoomimg{position:absolute;inset:0;background:url(raw/home_real.png) no-repeat}
 .ring{position:absolute;border:5px solid ${C.ink};border-radius:50%;box-shadow:0 0 0 7px ${C.lime}}
 .laptop{position:absolute;left:70px;width:700px;z-index:3}
@@ -139,12 +139,12 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
   await pg.evaluate(async(Z)=>{await document.fonts.ready;
    for(const s of document.querySelectorAll('.slogan')){const w=+s.dataset.w;s.style.fontSize='20px';s.style.fontSize=(20*w/s.getBoundingClientRect().width)+'px';s.style.lineHeight=(parseFloat(s.style.fontSize)*15/12.5)+'px';}
    const R=document.documentElement.style;const h=document.querySelector('h1').getBoundingClientRect();R.setProperty('--sub',(h.bottom+22)+'px');
-   const p=document.querySelector('.sub').getBoundingClientRect();const top=Math.max(p.bottom+54,560);R.setProperty('--ph',top+'px');R.setProperty('--card',(top+130)+'px');R.setProperty('--lap',(top+10)+'px');R.setProperty('--ph2',(top+70)+'px');R.setProperty('--cta',(p.bottom+46)+'px');
+   const p=document.querySelector('.sub').getBoundingClientRect();const top=Math.max(p.bottom+44,540);R.setProperty('--ph',top+'px');R.setProperty('--card',(top+130)+'px');R.setProperty('--lap',(top+10)+'px');R.setProperty('--ph2',(top+70)+'px');R.setProperty('--cta',(p.bottom+46)+'px');
    const z=document.getElementById('zoom');if(z){ // close-up of the Home top bar, the lime + ringed
      const ph=document.querySelector('.phone').getBoundingClientRect();z.style.top=(ph.top+170)+'px';
      const zi=z.querySelector('.zoomimg');const sc=Z.sc;zi.style.backgroundSize=(Z.iw*sc)+'px auto';zi.style.backgroundPosition=(-Z.x0*sc)+'px '+(-Z.y0*sc)+'px';
      const r=z.querySelector('.ring');const cx=(Z.px-Z.x0)*sc,cy=(Z.py-Z.y0)*sc,rad=Z.r*sc;Object.assign(r.style,{left:(cx-rad)+'px',top:(cy-rad)+'px',width:2*rad+'px',height:2*rad+'px'});}
-  },{iw:1320,sc:450/870,x0:420,y0:125,px:1050,py:331,r:80});
+  },{iw:1320,sc:404/870,x0:420,y0:125,px:1050,py:331,r:80});
   await pg.waitForTimeout(300);
   await pg.screenshot({path:path.join(OUT,`daddolo-whats-new-${i+1}.png`)});}
  await b.close();})();

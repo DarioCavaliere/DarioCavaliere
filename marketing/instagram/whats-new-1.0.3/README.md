@@ -1,6 +1,6 @@
 # Instagram carousel: what's new in 1.0.3
 
-Eight slides, 1080 × 1350 (4:5), styled like the iPhone app: purple page, the lime logo centred with the tagline in night (brand guidelines p. 5: on purple the slogan is #1F1A33), one headline, an app screen in a phone with the same 9:41 status bar on every phone, and a kitchen illustration from `site/tools/card-art/` in a cream card along the bottom.
+Eight slides, 1080 × 1350 (4:5): cream page, the ink logo centred with the tagline (brand guidelines p. 5; ink is approved on light pages), one headline, a large app screen in a phone with the same 9:41 status bar on every phone, and a kitchen illustration from `site/tools/card-art/` along the bottom.
 
 1. Cover: what's new in Daddolo (real iPhone Home screenshot, `raw/home_real.png`)
 2. Dish of the day widget (Home Screen drawn from `mobile/src/widgets/DishOfDay.tsx`, with the real Pasta alla Norma photo)
