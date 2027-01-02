@@ -88,15 +88,14 @@ S.push({art:'indian',body:`${lockup(190,0,46,true)}${counter(6)}
 S.push({art:'middle-eastern',body:`${lockup(190,0,46,true)}${counter(7)}
  <div class="eyebrow-row" style="top:206px">${pill('On the web',C.sky)}</div>
  <h1 style="top:268px">Also at daddolo.com</h1>
- <p class="sub" style="top:CALC">The same recipes in your browser, on your laptop or your phone.</p>
+ <p class="sub" style="top:CALC">The same recipes, right in your browser.</p>
  <div class="laptop" style="top:var(--lap)"><div class="lscreen"><div class="cam"></div><img src="raw/web_desktop.png"></div><div class="lbase"><div class="notch"></div></div></div>
- ${phone({w:350,x:690,y:'PHONE+70',src:'web_mobile',bg:'#a48cf4',z:4})}`});
+`});
 // 8 call to action
-S.push({art:'everyday',cta:true,cardTop:'1035px',body:`${counter(8)}
- ${lockup(400,0,170,true)}
- <h1 style="top:470px;font-size:74px">Update or download it free</h1>
- <p class="sub" style="top:CALC">On the App Store, with no ads. Android is on the way.</p>
- <div class="cta" style="top:CTA"><img src="app-store-badge.svg" style="height:96px;display:block"><div class="pill big" style="background:${C.lime}">Link in bio</div></div>`});
+S.push({art:null,cta:true,body:`${counter(8)}
+ ${lockup(340,0,330,true)}
+ <h1 style="top:680px;font-size:70px">Update or download it free</h1>
+ <div class="cta" style="top:960px;flex-direction:column;gap:30px"><img src="app-store-badge.svg" style="height:100px;display:block"><div class="bio">Link in bio</div></div>`});
 
 const html=s=>`<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:U;src:url(unbounded.woff2)}@font-face{font-family:P5;src:url(poppins-500.woff2)}@font-face{font-family:P6;src:url(poppins-600.woff2)}@font-face{font-family:R;src:url(nunito.woff2);font-weight:200 1000}
@@ -110,7 +109,7 @@ body{width:${W}px;height:${H}px;background:${C.page};overflow:hidden;position:re
 h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1.5px;text-wrap:balance;z-index:5}
 .sub{position:absolute;left:120px;right:120px;text-align:center;font-size:31px;line-height:1.35;color:${C.night};text-wrap:balance;z-index:5}
 .card{position:absolute;left:0;right:0;bottom:0;z-index:1}
-.art{position:absolute;left:0;bottom:-34px;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px)}
+.art{position:absolute;left:0;bottom:-34px;width:100%;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px)}
 .phone{position:absolute;background:#161616;box-shadow:0 28px 60px rgba(31,26,51,.24),0 4px 14px rgba(31,26,51,.12)}
 .screen{overflow:hidden;position:relative}
 .sb{display:flex;align-items:center;justify-content:space-between;font-family:P6;position:relative;z-index:2}
@@ -123,14 +122,15 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
 .zoom{position:absolute;left:22px;width:404px;height:169px;border-radius:34px;border:3px solid ${C.ink};overflow:hidden;z-index:6;box-shadow:0 20px 44px rgba(31,26,51,.24);background:${C.purple}}
 .zoomimg{position:absolute;inset:0;background:url(raw/home_real.png) no-repeat}
 .ring{position:absolute;border:5px solid ${C.ink};border-radius:50%;box-shadow:0 0 0 7px ${C.lime}}
-.laptop{position:absolute;left:70px;width:700px;z-index:3}
+.laptop{position:absolute;left:135px;width:810px;z-index:3}
 .lscreen{position:relative;background:#161616;border-radius:26px 26px 0 0;padding:18px 18px 22px;box-shadow:0 24px 50px rgba(31,26,51,.22)}
 .lscreen img{display:block;width:100%;border-radius:4px}
 .cam{position:absolute;top:7px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#3a3a44}
 .lbase{position:relative;margin:0 -46px;height:22px;background:linear-gradient(#e7e2ef,#c9c2d6);border-radius:0 0 22px 22px;box-shadow:0 14px 26px rgba(31,26,51,.2)}
 .notch{position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:9px;background:#b3abc4;border-radius:0 0 10px 10px}
+.bio{font-family:P6;font-size:26px;color:${C.muted||'#3b3346'};letter-spacing:.02em}
 .cta{position:absolute;left:0;right:0;display:flex;gap:26px;justify-content:center;align-items:center;z-index:5}
-</style></head><body>${s.body}${card(s.art,s.cardTop||'var(--card)')}</body></html>`;
+</style></head><body>${s.body}${s.art?card(s.art,s.cardTop||'var(--card)'):''}</body></html>`;
 
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:1});
  for(let i=0;i<S.length;i++){
@@ -139,7 +139,7 @@ h1{position:absolute;left:70px;right:70px;text-align:center;font-family:U;font-w
   await pg.evaluate(async(Z)=>{await document.fonts.ready;
    for(const s of document.querySelectorAll('.slogan')){const w=+s.dataset.w;s.style.fontSize='20px';s.style.fontSize=(20*w/s.getBoundingClientRect().width)+'px';s.style.lineHeight=(parseFloat(s.style.fontSize)*15/12.5)+'px';}
    const R=document.documentElement.style;const h=document.querySelector('h1').getBoundingClientRect();R.setProperty('--sub',(h.bottom+22)+'px');
-   const p=document.querySelector('.sub').getBoundingClientRect();const top=Math.max(p.bottom+44,540);R.setProperty('--ph',top+'px');R.setProperty('--card',(top+130)+'px');R.setProperty('--lap',(top+10)+'px');R.setProperty('--ph2',(top+70)+'px');R.setProperty('--cta',(p.bottom+46)+'px');
+   const q=document.querySelector('.sub')||document.querySelector('h1');const p=q.getBoundingClientRect();const top=Math.max(p.bottom+44,540);R.setProperty('--ph',top+'px');R.setProperty('--card',(top+130)+'px');R.setProperty('--lap',(top+10)+'px');R.setProperty('--ph2',(top+70)+'px');R.setProperty('--cta',(p.bottom+46)+'px');
    const z=document.getElementById('zoom');if(z){ // close-up of the Home top bar, the lime + ringed
      const ph=document.querySelector('.phone').getBoundingClientRect();z.style.top=(ph.top+170)+'px';
      const zi=z.querySelector('.zoomimg');const sc=Z.sc;zi.style.backgroundSize=(Z.iw*sc)+'px auto';zi.style.backgroundPosition=(-Z.x0*sc)+'px '+(-Z.y0*sc)+'px';

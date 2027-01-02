@@ -8,8 +8,8 @@ Eight slides, 1080 × 1350 (4:5): cream page, the ink logo centred with the tagl
 4. Newest recipes first
 5. Share your recipe (the form the lime + opens, with a close-up of the + on Home)
 6. Also in Daddolo: planner, shopping list, kitchen
-7. Also at daddolo.com: the website on a laptop and a phone (lime logo, "Ciao!", recipe count hidden)
-8. Update or download it free, App Store badge, link in bio
+7. Also at daddolo.com: the website on a laptop (lime logo, "Ciao!", recipe count hidden)
+8. Update or download it free: logo, headline, App Store badge, "Link in bio"
 
 Texts come from the in-app "What's new" sheet (`mobile/src/ui/whatsnew.tsx`) and the App Store screenshots. No recipe count anywhere.
 `caption.txt` is the post caption. `make-carousel.js` made the slides from the raw app captures (same as the App Store ones), the fonts, `logo-ink.png` and the card-art illustrations.
