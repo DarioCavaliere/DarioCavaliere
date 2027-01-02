@@ -32,7 +32,7 @@ const homeScreen=sw=>{const u=sw/393;
  const ic=(n,img)=>`<div style="width:${colW}px;display:flex;flex-direction:column;align-items:center">${img||appIcon(n,I)}<div class="ilab" style="font-size:${11*u}px;margin-top:${5*u}px">${n}</div></div>`;
  const dd=`<img src="appicon.png" style="width:${I}px;height:${I}px;border-radius:${I*0.225}px;display:block;box-shadow:0 2px 6px rgba(31,26,51,.14)">`;
  const row=names=>`<div style="display:flex;gap:${gapX}px;margin-top:${20*u}px">${names.map(n=>ic(n)).join('')}</div>`;
- return `<div style="position:absolute;inset:0;background:linear-gradient(170deg,#f6b2ef 0%,#f9bcc9 45%,#ffc98f 100%)"></div>
+ return `<div style="position:absolute;inset:0;background:linear-gradient(170deg,#9b82ee 0%,#c98ad9 48%,#ee9a78 100%)"></div>
  <div style="position:relative;padding:${14*u}px ${27.5*u}px 0">
   <div class="widget" style="width:${338*u}px;height:${158*u}px;border-radius:${22*u}px;padding:${16*u}px;background:#fffdf8;display:flex;gap:${12*u}px">
    <div style="width:${124*u}px;height:${124*u}px;border-radius:${18*u}px;overflow:hidden;flex:none"><img src="norma.jpg" style="width:100%;height:100%;object-fit:cover"></div>
@@ -67,19 +67,18 @@ S.push({art:'everyday',lay:'split-r',body:`${chrome()}${swipe}
  ${phone({w:560,x:0,cls:'fit dev',y:0,src:'home_real',full:true})}${foot}`});
 S.push({art:'middle-eastern',lay:'split-l',body:`${chrome()}${swipe}
  ${head('New',C.pink,'Dish of the day <b>widget</b>','A new recipe on your Home Screen every morning.')}
- ${phone({w:560,x:0,cls:'fit dev',y:0,inner:homeScreen,bg:'#f6b2ef',sbColor:'#161616'})}${foot}`});
+ ${phone({w:560,x:0,cls:'fit dev',y:0,inner:homeScreen,bg:'#9b82ee',sbColor:'#ffffff'})}${foot}`});
 S.push({art:'italian',lay:'split-r',body:`${chrome()}${swipe}
  ${head('New',C.sky,'Cooking <b>guides</b>','Fresh pasta, risotto, ramen, gnocchi and leftovers, explained step by step.')}
  ${phone({w:560,x:0,cls:'fit dev',y:0,src:'guides'})}${foot}`});
 S.push({art:'japanese',lay:'split-l',body:`${chrome()}${swipe}
  ${head('New',C.orange,'Newest recipes <b>first</b>','The latest dishes now sit at the top of Home. Tap “Show all” for the full list.')}
- ${phone({w:560,x:0,cls:'fit dev',y:0,src:'newrec'})}${foot}`});
+ ${phone({w:560,x:0,cls:'fit dev',y:0,src:'newrec_c'})}${foot}`});
 S.push({art:'mexican',lay:'stack',body:`${chrome()}${swipe}
  ${head('New',C.lime,'<b>Share</b> your recipe','Tap the lime + at the top of Home to send us a dish you love.')}
  <div class="fan fit" data-top="vis">
  ${phone({w:500,x:0,y:0,src:'home_real',full:true,z:2})}
  <div class="ring" style="left:357.6px;top:101.5px;width:62.7px;height:62.7px;z-index:4"></div>
- <div class="tap" style="left:343.6px;top:190.2px">Tap +</div>
  <svg class="step" style="left:505px;top:470px" width="70" height="70" viewBox="0 0 70 70"><path d="M12 35h40M38 20l15 15-15 15" fill="none" stroke="#161616" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
  ${phone({w:500,x:580,y:0,src:'share',z:2})}</div>${foot}`});
 S.push({art:'indian',lay:'stack',body:`${chrome()}${swipe}
